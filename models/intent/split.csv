@@ -1,0 +1,659 @@
+id,text,label,origin,group,split
+1,tolong buatin daftar belanja buat teh adeni 15 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat teh adeni <num> porsi,train
+2,komposisi falafel buat 15 porsi apa aja,general_faq,ds_synthetic,komposisi falafel buat <num> porsi apa aja,train
+3,siapin list bahan nasi kabsah ayam buat 10 orang,procurement_request,ds_synthetic,siapin list bahan nasi kabsah <item> buat <num> orang,train
+4,"shawarma ayam 10 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,shawarma <item> <num> porsi gramasi belanjanya berapa,test
+5,bumbu kofta daging apa aja ya,general_faq,ds_synthetic,bumbu kofta daging apa aja ya,train
+6,Berapa harga potato di indogrosir,supplier_inquiry,ds_synthetic,berapa harga potato di indogrosir,train
+7,toko yang jual terung sama kismis hitam sekaligus,supplier_inquiry,ds_synthetic,toko yang jual terung sama kismis hitam sekaligus,train
+8,bikin nasi mandhi kambing 10 pax dong list belanjanya,procurement_request,ds_synthetic,bikin nasi mandhi kambing <num> pax dong list belanjanya,train
+9,komposisi nasi biryani kambing buat 60 porsi apa aja,general_faq,ds_synthetic,komposisi nasi biryani kambing buat <num> porsi apa aja,train
+10,draft belanja tabbouleh 60 porsi ya,procurement_request,ds_synthetic,draft belanja tabbouleh <num> porsi ya,test
+11,"besok ada pesanan gulai kambing 100 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan gulai kambing <num> porsi belanja apa aja,test
+12,kpol ijo ready gak?,supplier_inquiry,ds_synthetic,kpol ijo ready gak,train
+13,cengek ready gak?,supplier_inquiry,ds_synthetic,cengek ready gak,train
+14,pesenan Baba Ganoush 25porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan baba ganoush <num>porsi bikinin draftnya,train
+15,takaran Tahini di shawarma ayam berapa,general_faq,ds_synthetic,takaran tahini di shawarma <item> berapa,test
+16,Telur ayam ready gak?,supplier_inquiry,ds_synthetic,<item> <item> ready gak,train
+17,cek ketersediaan margarin dong,supplier_inquiry,ds_synthetic,cek ketersediaan margarin dong,train
+18,"Gulai Kambing 20 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,gulai kambing <num> porsi gramasi belanjanya berapa,train
+19,"mau masak tabbouleh 20 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak tabbouleh <num> porsi butuh beli apa,train
+20,takaran jeruk pecel di Fattoush berapa,general_faq,ds_synthetic,takaran jeruk pecel di fattoush berapa,train
+21,rekomendasi tempat beli mrico ireng,supplier_inquiry,ds_synthetic,rekomendasi tempat beli mrico ireng,train
+22,brp sih beras panjang di Giwangan skrg,supplier_inquiry,ds_synthetic,brp sih beras panjang di giwangan skrg,test
+23,Baba Gnoush pake bahan apa aja?,general_faq,ds_synthetic,baba gnoush pake bahan apa aja,train
+24,"Catering 20 porsi nasi mandhi ayam, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi nasi mandhi <item> hitungin bahannya,train
+25,"eh salah, 20 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+26,toko yang jual pasta wijen di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual pasta wijen di jogja apa aja,test
+27,toko yang jual bubuk cabe sama beras panjang sekaligus,supplier_inquiry,ds_synthetic,toko yang jual bubuk cabe sama beras panjang sekaligus,test
+28,TABBOULEHNYA JADI 30 PORSI BUKAN YG TADI,procurement_request,ds_synthetic,tabboulehnya jadi <num> porsi bukan yg tadi,train
+29,"eh salah, 40 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+30,brp sih mentega samin di Kranggan skrg,supplier_inquiry,ds_synthetic,brp sih mentega samin di kranggan skrg,train
+31,apa sal tersedia minggu ini,supplier_inquiry,ds_synthetic,apa sal tersedia minggu ini,test
+32,bumbu kopi arab (qahwa) apa aja ya,general_faq,ds_synthetic,bumbu kopi arab qahwa apa aja ya,train
+33,harga daun mentol sekarang berapa?,supplier_inquiry,ds_synthetic,harga daun mentol sekarang berapa,train
+34,zatar ready gak?,supplier_inquiry,ds_synthetic,zatar ready gak,train
+35,toko yang jual Bumbu baharat di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual bumbu baharat di jogja apa aja,train
+36,tolong buatin daftar belanja buat Martabak Mutabbak 15 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat martabak mutabbak <num> porsi,test
+37,harga uyah naik ngak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga uyah naik ngak dibanding minggu lalu,train
+38,siapin list bahan nasi biryani kambing buat 100 orang,procurement_request,ds_synthetic,siapin list bahan nasi biryani kambing buat <num> orang,train
+39,fattoush pake bahan apa aja?,general_faq,ds_synthetic,fattoush pake bahan apa aja,train
+40,tolong buatin daftar belanja buat kebab daging sapi 100 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat kebab daging sapi <num> porsi,train
+41,harga Bawan putih naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga bawan putih naik nggak dibanding minggu lalu,train
+42,Susu cair lagi kosong nggak di deket resto,supplier_inquiry,ds_synthetic,susu cair lagi kosong nggak di deket resto,train
+43,supplier jintan terdekat dari resto,supplier_inquiry,ds_synthetic,supplier <item> terdekat dari resto,train
+44,"besok ada pesanan Nasi Mandhi Ayam 40 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan nasi mandhi <item> <num> porsi belanja apa aja,test
+45,Kopi arab di Kranggan ada stok ga?,supplier_inquiry,ds_synthetic,kopi arab di kranggan ada stok ga,train
+46,Wijen putih per kilo brp ya,supplier_inquiry,ds_synthetic,wijen putih per kilo brp ya,train
+47,"order 50 porsi baba ganoush buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi baba ganoush buat acara tolong list belanja,train
+48,Takaran ayam di gula kambing berapa,general_faq,ds_synthetic,takaran <item> di gula kambing berapa,train
+49,cek harga Minyak goreng minggu ini,supplier_inquiry,ds_synthetic,cek harga minyak goreng minggu ini,train
+50,resep standar Roti Maryam gimana,general_faq,ds_synthetic,resep standar roti maryam gimana,train
+51,berapa harga black lime di Kranggan,supplier_inquiry,ds_synthetic,berapa harga black lime di kranggan,train
+52,brp sih Cabai bubuk di Indorosir skrg,supplier_inquiry,ds_synthetic,brp sih cabai bubuk di indorosir skrg,test
+53,Kranggan masih jual selada keriting ga,supplier_inquiry,ds_synthetic,kranggan masih jual selada keriting ga,train
+54,draft belanja Kofta Daging 100 porsi ya,procurement_request,ds_synthetic,draft belanja kofta daging <num> porsi ya,train
+55,"mau masak teh adeni 30 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak teh adeni <num> porsi butuh beli apa,test
+56,jam berapa resto buka besok?,out_of_scope,ds_synthetic,jam berapa resto buka besok,test
+57,apa kapulogo ijo tersedia minggu ini,supplier_inquiry,ds_synthetic,apa kapulogo ijo tersedia minggu ini,train
+58,nasi biryani kambingnya jadi 5 porsi bukan yg tadi,procurement_request,ds_synthetic,nasi biryani kambingnya jadi <num> porsi bukan yg tadi,train
+59,berapa harga cabai merah di Kranggan,supplier_inquiry,ds_synthetic,berapa harga cabai merah di kranggan,train
+60,hitung belanjaan Teh Adeni untuk 10 porsi,procurement_request,ds_synthetic,hitung belanjaan teh adeni untuk <num> porsi,train
+61,komposisi kebab daging sapi buat 20 porsi apa aja,general_faq,ds_synthetic,komposisi kebab daging sapi buat <num> porsi apa aja,train
+62,porsinya ganti jadi 25 aja,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+63,hargatermurah Pala biji dimana ya,supplier_inquiry,ds_synthetic,hargatermurah pala biji dimana ya,train
+64,rekomendasi tempat beli turmeric,supplier_inquiry,ds_synthetic,rekomendasi tempat beli turmeric,train
+65,tolong bikinin caption promo nasi kebuli kambing,out_of_scope,ds_synthetic,tolong bikinin caption promo nasi kebuli kambing,train
+66,mentega samin lagi mahal ga?,supplier_inquiry,ds_synthetic,mentega samin lagi mahal ga,train
+67,bumbu Martabak Mutabbak apa aja ya,general_faq,ds_synthetic,bumbu martabak mutabbak apa aja ya,test
+68,berapa harga coriander seed di deket resto,supplier_inquiry,ds_synthetic,berapa harga coriander seed di deket resto,train
+69,cek ketersediaan bawput dong,supplier_inquiry,ds_synthetic,cek ketersediaan bawput dong,train
+70,"kulkas dapur suhunya 10 derajat, aman?",out_of_scope,ds_synthetic,kulkas dapur suhunya <num> derajat aman,train
+71,"besok ada pesanan Kopi Arab (Qahwa) 40 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan kopi arab qahwa <num> porsi belanja apa aja,train
+72,toko yang jual black seed sama salt sekaligus,supplier_inquiry,ds_synthetic,toko yang jual black seed sama salt sekaligus,train
+73,harga jeruk kering sekarang berapa?,supplier_inquiry,ds_synthetic,harga jeruk kering sekarang berapa,train
+74,"mau masak nasi biryani kambing 20 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak nasi biryani kambing <num> porsi butuh beli apa,train
+75,"maraq kambing 30 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,maraq kambing <num> porsi gramasi belanjanya berapa,train
+76,harga adas bintang naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga adas bintang naik nggak dibanding minggu lalu,train
+77,harga termurah black lime dimana ya,supplier_inquiry,ds_synthetic,harga termurah black lime dimana ya,train
+78,tambah porsinya jadi 60,procurement_request,ds_synthetic,tambah porsinya jadi <num>,train
+79,rekap kebutuhan bahan Kofta Daging sama roti maryam masing2 100 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan kofta daging sama roti maryam masing<num> <num> porsi,train
+80,Rekomendasi tempat beli eggs,supplier_inquiry,ds_synthetic,rekomendasi tempat beli eggs,train
+81,bikin Baba Ganoush 10 pax dong list belanjanya,procurement_request,ds_synthetic,bikin baba ganoush <num> pax dong list belanjanya,train
+82,porsinya ganti jadi 100 aja,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+83,Nasi Biryani Kambing pakai beras lokal berapa gram,general_faq,ds_synthetic,nasi biryani kambing pakai beras lokal berapa gram,train
+84,harga termurah beras india dimana ya,supplier_inquiry,ds_synthetic,harga termurah beras india dimana ya,train
+85,berapa omzet nasi biryani kambing bulan ini,out_of_scope,ds_synthetic,berapa omzet nasi biryani kambing bulan ini,train
+86,tolong buatin daftar belanja buat falafel 100 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat falafel <num> porsi,train
+87,pesenan nasi kebuli kambing 5porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan nasi kebuli kambing <num>porsi bikinin draftnya,test
+88,Harga air mawar sekarang brp?,supplier_inquiry,ds_synthetic,harga air mawar sekarang brp,train
+89,air bunga mawar biasanya ada di toko arab ga?,supplier_inquiry,ds_synthetic,air bunga mawar biasanya ada di toko arab ga,train
+90,beli Za'atar dimana yg deket?,supplier_inquiry,ds_synthetic,beli za atar dimana yg deket,train
+91,HARGA SELADA NAIK NGGAK DIBANDING MINGGU LALU,supplier_inquiry,ds_synthetic,harga selada naik nggak dibanding minggu lalu,train
+92,martabak mutabbak pake bahan apa aja?,general_faq,ds_synthetic,martabak mutabbak pake bahan apa aja,train
+93,Foto menu nasi mandhi ayam buat instagram dong,out_of_scope,ds_synthetic,foto menu nasi mandhi <item> buat instagram dong,train
+94,"Cabai rawit 1,5 kg kira2 habis berapa duit",supplier_inquiry,ds_synthetic,cabai rawit <num> kg kira<num> habis berapa duit,train
+95,"order 15 porsi Nasi Kabsah Ayam buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi nasi kabsah <item> buat acara tolong list belanja,train
+96,Sumac lagi mahal ga?,supplier_inquiry,ds_synthetic,sumac lagi mahal ga,train
+97,draft belanja shawama ayam 30 porsi ya,procurement_request,ds_synthetic,draft belanja shawama <item> <num> porsi ya,train
+98,komposisi Roti Maryam buat 60 porsi apa aja,general_faq,ds_synthetic,komposisi roti maryam buat <num> porsi apa aja,train
+99,supplier Paprika bubuk terdekat dari resto,supplier_inquiry,ds_synthetic,supplier paprika bubuk terdekat dari resto,train
+100,toat merah lagi mahal ga?,supplier_inquiry,ds_synthetic,toat merah lagi mahal ga,train
+101,pesenan Shawarma Ayam 5porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan shawarma <item> <num>porsi bikinin draftnya,test
+102,takaran kunyit ira di hummus berapa,general_faq,ds_synthetic,takaran kunyit ira di hummus berapa,train
+103,apa ayam negeri tersedia minggu ini,supplier_inquiry,ds_synthetic,apa <item> negeri tersedia minggu ini,train
+104,di mana bisa dapet bumbu kebuli instan grosran,supplier_inquiry,ds_synthetic,di mana bisa dapet bumbu kebuli instan grosran,train
+105,shawarma ayam pakai kurma sukari berapa gram,general_faq,ds_synthetic,shawarma <item> pakai kurma sukari berapa gram,train
+106,Jintan putih biasanya ada di toko arab ga?,supplier_inquiry,ds_synthetic,<item> putih biasanya ada di toko arab ga,test
+107,kofta daging laku berapa porsi kemarin,out_of_scope,ds_synthetic,kofta daging laku berapa porsi kemarin,test
+108,hitung belanjaan Falafel untuk 15 porsi,procurement_request,ds_synthetic,hitung belanjaan falafel untuk <num> porsi,train
+109,"KULKAS DAPUR SUHUNYA 10 DERAJAT, AMAN?",out_of_scope,ds_synthetic,kulkas dapur suhunya <num> derajat aman,train
+110,harga terung sekarang berapa?,supplier_inquiry,ds_synthetic,harga terung sekarang berapa,train
+111,resep standar Falfel gimana,general_faq,ds_synthetic,resep standar falfel gimana,train
+112,Kebab daging sapi pake bahan apa aja?,general_faq,ds_synthetic,kebab daging sapi pake bahan apa aja,train
+113,tolong buatin daftar belanja buat Kopi Arab (Qahw) 50 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat kopi arab qahw <num> porsi,test
+114,cek ketersediaan safron dong,supplier_inquiry,ds_synthetic,cek ketersediaan safron dong,train
+115,pelanggan komplain Nasi Biryani Kambing keasinan,out_of_scope,ds_synthetic,pelanggan komplain nasi biryani kambing keasinan,train
+116,cariin toko Jahe yang murah,supplier_inquiry,ds_synthetic,cariin toko jahe yang murah,train
+117,stok Sumac masihada?,supplier_inquiry,ds_synthetic,stok sumac masihada,train
+118,"besok ada pesanan kofta daging 25 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan kofta daging <num> porsi belanja apa aja,train
+119,shift 50 orang besok siapa aja,out_of_scope,ds_synthetic,shift <num> orang besok siapa aja,train
+120,"Falafel 60 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,falafel <num> porsi gramasi belanjanya berapa,train
+121,Harga dates naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga dates naik nggak dibanding minggu lalu,test
+122,brp sih jahe emprit di Giwangan skrg,supplier_inquiry,ds_synthetic,brp sih jahe emprit di giwangan skrg,train
+123,harga termurah jahe emprit dimana ya,supplier_inquiry,ds_synthetic,harga termurah jahe emprit dimana ya,train
+124,daging di Demangan ada stok ga?,supplier_inquiry,ds_synthetic,daging di demangan ada stok ga,train
+125,tolong rekap absensi karyawan,out_of_scope,ds_synthetic,tolong rekap absensi karyawan,train
+126,nasi biryani kambing pake bahan apa aja?,general_faq,ds_synthetic,nasi biryani kambing pake bahan apa aja,train
+127,minyak zaitun extra virgin di pasar ada stok ga?,supplier_inquiry,ds_synthetic,minyak zaitun extra virgin di pasar ada stok ga,train
+128,tambah porsinya jadi 5,procurement_request,ds_synthetic,tambah porsinya jadi <num>,train
+129,review Maraq Kambing di gofood jelek nih,out_of_scope,ds_synthetic,review maraq kambing di gofood jelek nih,train
+130,draft belanja baba ganoush 60 porsi ya,procurement_request,ds_synthetic,draft belanja baba ganoush <num> porsi ya,train
+131,"mau masak Martabak Mutabbak 40 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak martabak mutabbak <num> porsi butuh beli apa,test
+132,di mana bisa dapt tomato grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapt tomato grosiran,test
+133,berapa omzet kebab daging sapi bulan ini,out_of_scope,ds_synthetic,berapa omzet kebab daging sapi bulan ini,train
+134,rekomendasi tempat beli bumbu kebuli instan,supplier_inquiry,ds_synthetic,rekomendasi tempat beli bumbu kebuli instan,test
+135,bikin hummus 15 pax dong list belanjanya,procurement_request,ds_synthetic,bikin hummus <num> pax dong list belanjanya,train
+136,kurangin ke 25 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+137,bubuk cabe ready gak?,supplier_inquiry,ds_synthetic,bubuk cabe ready gak,train
+138,cariin toko nipis yang murah,supplier_inquiry,ds_synthetic,cariin toko nipis yang murah,train
+139,ada promo gofood ga,out_of_scope,ds_synthetic,ada promo gofood ga,train
+140,Roti maryam pakai lettuce berapa gram,general_faq,ds_synthetic,roti maryam pakai lettuce berapa gram,train
+141,kapan meeting evaluasi?,out_of_scope,ds_synthetic,kapan meeting evaluasi,train
+142,TOKO YANG JUAL JERUK LEMON DI JOGJA APA AJA,supplier_inquiry,ds_synthetic,toko yang jual jeruk lemon di jogja apa aja,train
+143,cek harga mint minggu ini,supplier_inquiry,ds_synthetic,cek harga mint minggu ini,train
+144,lumi lagi mahal ga?,supplier_inquiry,ds_synthetic,lumi lagi mahal ga,train
+145,hitung belanjaan Shawarma Ayam untuk 50 porsi,procurement_request,ds_synthetic,hitung belanjaan shawarma <item> untuk <num> porsi,train
+146,komposisi maraq kambing buat 50 porsi apa aja,general_faq,ds_synthetic,komposisi maraq kambing buat <num> porsi apa aja,train
+147,Yoghurt lagi kosong nggak di giwangan,supplier_inquiry,ds_synthetic,yoghurt lagi kosong nggak di giwangan,train
+148,berapa harga kismis hitam di dket resto,supplier_inquiry,ds_synthetic,berapa harga kismis hitam di dket resto,train
+149,Falafel pakai ayam potong berapa gram,general_faq,ds_synthetic,falafel pakai <item> potong berapa gram,train
+150,harga mentega tawar naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga mentega tawar naik nggak dibanding minggu lalu,train
+151,resep standar shawarma ayam gimana,general_faq,ds_synthetic,resep standar shawarma <item> gimana,train
+152,Beras putih per kilo brp ya,supplier_inquiry,ds_synthetic,beras putih per kilo brp ya,train
+153,rekap kebutuhan bahan tabbouleh sama baba ganoush masing2 15 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan tabbouleh sama baba ganoush masing<num> <num> porsi,train
+154,tambah porsinya jadi 50,procurement_request,ds_synthetic,tambah porsinya jadi <num>,train
+155,bikin Kofta Daging 25 pax dong list belanjanya,procurement_request,ds_synthetic,bikin kofta daging <num> pax dong list belanjanya,train
+156,BRP SIH TIMUN DI KRANGGAN SKRG,supplier_inquiry,ds_synthetic,brp sih timun di kranggan skrg,train
+157,Harga termurah kopi arabi dimana ya,supplier_inquiry,ds_synthetic,harga termurah kopi arabi dimana ya,test
+158,Kranggan masih jual selai wijen ga,supplier_inquiry,ds_synthetic,kranggan masih jual selai wijen ga,train
+159,cek ketersediaan minyak dong,supplier_inquiry,ds_synthetic,cek ketersediaan minyak dong,train
+160,cek harga Tomat minggu ini,supplier_inquiry,ds_synthetic,cek harga tomat minggu ini,train
+161,toko yang jual Minyak samin di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual <item> di jogja apa aja,train
+162,apa daun mentol tersedia minggu ini,supplier_inquiry,ds_synthetic,apa daun mentol tersedia minggu ini,test
+163,beli nutmeg dimana yang deket?,supplier_inquiry,ds_synthetic,beli nutmeg dimana yang deket,test
+164,"maraq kambing 30 porsi, gramasi belanjanya brp?",procurement_request,ds_synthetic,maraq kambing <num> porsi gramasi belanjanya brp,test
+165,Cuaca jogja hari ini gimana,out_of_scope,ds_synthetic,cuaca jogja hari ini gimana,train
+166,harga eggs naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga eggs naik nggak dibanding minggu lalu,test
+167,toko yg jual migor sama kayu manis sekaligus,supplier_inquiry,ds_synthetic,toko yg jual migor sama kayu manis sekaligus,train
+168,takaran pudina di nasi kebuli kambing berapa,general_faq,ds_synthetic,takaran pudina di nasi kebuli kambing berapa,test
+169,Draft belana falafel 15 porsi ya,procurement_request,ds_synthetic,draft belana falafel <num> porsi ya,train
+170,Roti pita per kilo brp ya,supplier_inquiry,ds_synthetic,roti pita per kilo brp ya,train
+171,Demangan masih jual Kacang arab ga,supplier_inquiry,ds_synthetic,demangan masih jual kacang arab ga,train
+172,Demangan masih jual Tahini ga,supplier_inquiry,ds_synthetic,demangan masih jual tahini ga,test
+173,porsinya ganti jadi 30 aja,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+174,ubah jadi 15 porsi,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+175,"yang tadi dobel ya, jadi 25 porsi",procurement_request,ds_synthetic,yang tadi dobel ya jadi <num> porsi,train
+176,hitung belanjaan nasi mandhi kambing untuk 100 porsi,procurement_request,ds_synthetic,hitung belanjaan nasi mandhi kambing untuk <num> porsi,test
+177,berapa harga zaatar di Beringharjo,supplier_inquiry,ds_synthetic,berapa harga zaatar di beringharjo,train
+178,draft belanja nasi zurbian kambing 100 porsi ya,procurement_request,ds_synthetic,draft belanja nasi zurbian kambing <num> porsi ya,train
+179,bumbu kebuli instan lagi mahal ga?,supplier_inquiry,ds_synthetic,bumbu kebuli instan lagi mahal ga,train
+180,Nasi Mandhi Kambing paai pita bread berapa gram,general_faq,ds_synthetic,nasi mandhi kambing paai pita bread berapa gram,train
+181,Baba Ganoushnya jadi 15 porsi bukan yang tadi,procurement_request,ds_synthetic,baba ganoushnya jadi <num> porsi bukan yang tadi,train
+182,pesenan kofta daging 40porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan kofta daging <num>porsi bikinin draftnya,train
+183,beli iga kambing dimana yang deket?,supplier_inquiry,ds_synthetic,beli iga kambing dimana yang deket,test
+184,terung lagi kosong nggak di toko arab,supplier_inquiry,ds_synthetic,terung lagi kosong nggak di toko arab,train
+185,cariin toko cardamom yang murah,supplier_inquiry,ds_synthetic,cariin toko cardamom yang murah,train
+186,HABBAT LAGI KOSONG NGGAK DI DEKET RESTO,supplier_inquiry,ds_synthetic,habbat lagi kosong nggak di deket resto,train
+187,pasar masih jual kismis hitam ga,supplier_inquiry,ds_synthetic,pasar masih jual kismis hitam ga,train
+188,"besok ada pesanan nasi mandhi kambing 25 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan nasi mandhi kambing <num> porsi belanja apa aja,train
+189,"kopi arab (qahwa) 100 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,kopi arab qahwa <num> porsi gramasi belanjanya berapa,train
+190,hitung belanjaan Kofta Daging untuk 15 porsi,procurement_request,ds_synthetic,hitung belanjaan kofta daging untuk <num> porsi,train
+191,Hitung belanjaa shawarma ayam untuk 15 porsi,procurement_request,ds_synthetic,hitung belanjaa shawarma <item> untuk <num> porsi,train
+192,UBAH JADI 5 PORSI,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+193,"mau masak kebab daging sapi 50 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak kebab daging sapi <num> porsi butuh beli apa,train
+194,cuin ready gak?,supplier_inquiry,ds_synthetic,cuin ready gak,train
+195,Brp sih cengek didemangan skrg,supplier_inquiry,ds_synthetic,brp sih cengek didemangan skrg,train
+196,siapin list bahan nasi kebuli kambing buat 100 orang,procurement_request,ds_synthetic,siapin list bahan nasi kebuli kambing buat <num> orang,test
+197,beli roti kebab dimana yang deket?,supplier_inquiry,ds_synthetic,beli roti kebab dimana yang deket,train
+198,berapa harga beras panjang di Super Indo,supplier_inquiry,ds_synthetic,berapa harga beras panjang di super indo,train
+199,tolong buatin daftar belanja buat nasi kebuli kambing 20 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat nasi kebuli kambing <num> porsi,train
+200,jalan ke Beringharjo macet ga,out_of_scope,ds_synthetic,jalan ke beringharjo macet ga,train
+201,besok aku izin ya,out_of_scope,ds_synthetic,besok aku izin ya,train
+202,harga jeruk lemon sekarang berapa?,supplier_inquiry,ds_synthetic,harga jeruk lemon sekarang berapa,test
+203,Supplier pudina terdekat dari resto,supplier_inquiry,ds_synthetic,supplier pudina terdekat dari resto,test
+204,Lemon 2 liter kira2 habis berapa duit,supplier_inquiry,ds_synthetic,lemon <num> liter kira<num> habis berapa duit,train
+205,stok kismis hitam masih ada?,supplier_inquiry,ds_synthetic,stok kismis hitam masih ada,train
+206,komposisi nasi zurbian kambing buat 40 porsi apa aa,general_faq,ds_synthetic,komposisi nasi zurbian kambing buat <num> porsi apa aa,train
+207,di mana bisa dapet Paprika bubuk grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet paprika bubuk grosiran,train
+208,"order 15 porsi teh adeni buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi teh adeni buat acara tolong list belanja,train
+209,"besok ada pesanan nasi kabsah ayam 100 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan nasi kabsah <item> <num> porsi belanja apa aja,train
+210,kurangin ke 20 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+211,Paprika bubuk lagi kosong nggak di deke resto,supplier_inquiry,ds_synthetic,paprika bubuk lagi kosong nggak di deke resto,train
+212,"catering 60 porsi baba ganoush, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi baba ganoush hitungin bahannya,train
+213,rekap kebutuhan bahan tabbouleh sama shawarma ayam masing2 10 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan tabbouleh sama shawarma <item> masing<num> <num> porsi,train
+214,rekap kebutuhan bahan maraq kambing sama shawarma ayam masing2 60 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan maraq kambing sama shawarma <item> masing<num> <num> porsi,train
+215,"FALAFEL 50 PORSI, GRAMASI BELANJANYA BERAPA?",procurement_request,ds_synthetic,falafel <num> porsi gramasi belanjanya berapa,train
+216,cariin toko bawang puteh yang murah,supplier_inquiry,ds_synthetic,cariin toko bawang puteh yang murah,train
+217,cariin toko garlic yang murah,supplier_inquiry,ds_synthetic,cariin toko garlic yang murah,test
+218,supplier minyak samn onta terdekat dari resto,supplier_inquiry,ds_synthetic,supplier minyak samn onta terdekat dari resto,train
+219,"besok ada pesanan fattoush 15 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan fattoush <num> porsi belanja apa aja,train
+220,Zatar ready gak?,supplier_inquiry,ds_synthetic,zatar ready gak,train
+221,beli black tea dimana yang deket?,supplier_inquiry,ds_synthetic,beli black tea dimana yang deket,train
+222,harga sesame naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga sesame naik nggak dibanding minggu lalu,train
+223,bumbu roti maryam apa ja ya,general_faq,ds_synthetic,bumbu roti maryam apa ja ya,train
+224,Daging kambing biasanya ada di Pamella ga?,supplier_inquiry,ds_synthetic,<item> biasanya ada di pamella ga,train
+225,review Martabak Mutabbak di gofood jelek nih,out_of_scope,ds_synthetic,review martabak mutabbak di gofood jelek nih,test
+226,supplier nasi basmati terdekat dari resto,supplier_inquiry,ds_synthetic,supplier nasi basmati terdekat dari resto,train
+227,harga termurah kayu manis dimana ya,supplier_inquiry,ds_synthetic,harga termurah kayu manis dimana ya,train
+228,Tabboulehnya jadi 15 porsi bukan yang tadi,procurement_request,ds_synthetic,tabboulehnya jadi <num> porsi bukan yang tadi,train
+229,cek ketersediaan Sumac dong,supplier_inquiry,ds_synthetic,cek ketersediaan sumac dong,train
+230,foto menu nasi zurbian kambing buat instagram dong,out_of_scope,ds_synthetic,foto menu nasi zurbian kambing buat instagram dong,train
+231,"besok ada pesanan Martabak Mutabbak 100 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan martabak mutabbak <num> porsi belanja apa aja,train
+232,toko yg jual santan kara sama Beras basmati sekaligus,supplier_inquiry,ds_synthetic,toko yg jual santan kara sama <item> sekaligus,train
+233,rekap kebutuhan bahan kofta daging sama nasi kebuli kambing masing2 15 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan kofta daging sama nasi kebuli kambing masing<num> <num> porsi,train
+234,di mana bisa dapet kapol ijo grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet kapol ijo grosiran,test
+235,estimasi biaya jeruk kering 100 g,supplier_inquiry,ds_synthetic,estimasi biaya jeruk kering <num> g,train
+236,siapin list bahan Nasi Mandhi Kambing buat 20 orang,procurement_request,ds_synthetic,siapin list bahan nasi mandhi kambing buat <num> orang,train
+237,resep standar Nasi Biryani Kambing gimana,general_faq,ds_synthetic,resep standar nasi biryani kambing gimana,train
+238,bikin Fattoush 60 pax dong list belanjanya,procurement_request,ds_synthetic,bikin fattoush <num> pax dong list belanjanya,train
+239,draft belanja roti maryam 20 porsi ya,procurement_request,ds_synthetic,draft belanja roti maryam <num> porsi ya,train
+240,apa brambang tersedia minggu ini,supplier_inquiry,ds_synthetic,apa brambang tersedia minggu ini,train
+241,Harga beras basmati sekarang brp?,supplier_inquiry,ds_synthetic,harga <item> sekarang brp,test
+242,Falafel pake bahan apa aja?,general_faq,ds_synthetic,falafel pake bahan apa aja,train
+243,bawput lagi mahal ga?,supplier_inquiry,ds_synthetic,bawput lagi mahal ga,test
+244,stok carrot masih ada?,supplier_inquiry,ds_synthetic,stok carrot masih ada,train
+245,ubah jadi 30 porsi,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+246,takaran olive oil di nasi biryani kambing berapa,general_faq,ds_synthetic,takaran olive oil di nasi biryani kambing berapa,train
+247,cek ketersediaan beras panjang dong,supplier_inquiry,ds_synthetic,cek ketersediaan beras panjang dong,test
+248,tambah porsinya jadi 100,procurement_request,ds_synthetic,tambah porsinya jadi <num>,train
+249,"yang tadi dobl ya, jadi 20 porsi",procurement_request,ds_synthetic,yang tadi dobl ya jadi <num> porsi,train
+250,"order 15 porsi Maraq Kambing buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi maraq kambing buat acara tolong list belanja,test
+251,Pamella masih jual Paprika bubuk ga,supplier_inquiry,ds_synthetic,pamella masih jual paprika bubuk ga,train
+252,bumbu gulai kambing apa aja ya,general_faq,ds_synthetic,bumbu gulai kambing apa aja ya,train
+253,Lemon lagi kosong nggak di pasar,supplier_inquiry,ds_synthetic,lemon lagi kosong nggak di pasar,test
+254,GAJI BULAN INI KAPAN CAIR,out_of_scope,ds_synthetic,gaji bulan ini kapan cair,train
+255,tolong buatin daftar belanja buat tabbouleh 10 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat tabbouleh <num> porsi,train
+256,Takaran daging giling di kofta daging berapa,general_faq,ds_synthetic,takaran daging giling di kofta daging berapa,train
+257,dalchini biasanya ada di toko arab ga?,supplier_inquiry,ds_synthetic,dalchini biasanya ada di toko arab ga,train
+258,harga telur sekarang berapa?,supplier_inquiry,ds_synthetic,harga <item> sekarang berapa,train
+259,"besok ada pesanan Baba Ganoush 15 porsi, belnja apa aja?",procurement_request,ds_synthetic,besok ada pesanan baba ganoush <num> porsi belnja apa aja,train
+260,cek harga Ketumbar bubuk minggu ini,supplier_inquiry,ds_synthetic,cek harga ketumbar bubuk minggu ini,test
+261,Kapulaga lokal 5 kilo kira2 habis berapa duit,supplier_inquiry,ds_synthetic,kapulaga lokal <num> kilo kira<num> habis berapa duit,train
+262,toko yang jual sapi di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual sapi di jogja apa aja,train
+263,hummus pake bahan apa aja?,general_faq,ds_synthetic,hummus pake bahan apa aja,train
+264,bikin asi biryani kambing 5 pax dong list belanjanya,procurement_request,ds_synthetic,bikin asi biryani kambing <num> pax dong list belanjanya,train
+265,cek harga minyak samin onta mnggu ini,supplier_inquiry,ds_synthetic,cek harga <item> onta mnggu ini,test
+266,siapin list bahan Gulai Kambing buat 15 orang,procurement_request,ds_synthetic,siapin list bahan gulai kambing buat <num> orang,train
+267,apa ayam potong tersedia minggu ini,supplier_inquiry,ds_synthetic,apa <item> potong tersedia minggu ini,train
+268,bikin nasi kebuli kambing 25 pax dong list belanjanya,procurement_request,ds_synthetic,bikin nasi kebuli kambing <num> pax dong list belanjanya,train
+269,komposisi nasi biryan kambing buat 30 porsi apa aja,general_faq,ds_synthetic,komposisi nasi biryan kambing buat <num> porsi apa aja,train
+270,toko yang jual margarin di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual margarin di jogja apa aja,train
+271,supplier kunir bubuk terdekat dari resto,supplier_inquiry,ds_synthetic,supplier kunir bubuk terdekat dari resto,train
+272,Stok kurkuma masih ada?,supplier_inquiry,ds_synthetic,stok kurkuma masih ada,train
+273,beli jinten dimana yang deket?,supplier_inquiry,ds_synthetic,beli jinten dimana yang deket,train
+274,safron biasanya ada di Super Indo ga?,supplier_inquiry,ds_synthetic,safron biasanya ada di super indo ga,train
+275,kompor nomor 40 mati,out_of_scope,ds_synthetic,kompor nomor <num> mati,train
+276,"catering 15 porsi baba ganoush, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi baba ganoush hitungin bahannya,train
+277,cek harga Bumbu baharat minggu ini,supplier_inquiry,ds_synthetic,cek harga bumbu baharat minggu ini,train
+278,hitung belanjaan Martabak Mutabbak untuk 20 porsi,procurement_request,ds_synthetic,hitung belanjaan martabak mutabbak untuk <num> porsi,train
+279,"mau masak nasi biryani kambing 15 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak nasi biryani kambing <num> porsi butuh beli apa,train
+280,Tolong buatin daftar belanja buat tabbuleh 20 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat tabbuleh <num> porsi,train
+281,pesenan Nasi Kebuli Kambing 15porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan nasi kebuli kambing <num>porsi bikinin draftnya,test
+282,gaji bulan ini kapan cair,out_of_scope,ds_synthetic,gaji bulan ini kapan cair,train
+283,beli kayu manis dimana yg deket?,supplier_inquiry,ds_synthetic,beli kayu manis dimana yg deket,train
+284,ayam di Giwangan ada stok ga?,supplier_inquiry,ds_synthetic,<item> di giwangan ada stok ga,train
+285,berapa harga Yoghurt plain di pasar,supplier_inquiry,ds_synthetic,berapa harga yoghurt plain di pasar,test
+286,roti kebab di Super Indo ada stok ga?,supplier_inquiry,ds_synthetic,roti kebab di super indo ada stok ga,test
+287,falafel pake bahn apa aja?,general_faq,ds_synthetic,falafel pake bahn apa aja,test
+288,jinta hitam di toko arab ada stok ga?,supplier_inquiry,ds_synthetic,jinta hitam di toko arab ada stok ga,train
+289,"nasi mandhi ayam 100 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,nasi mandhi <item> <num> porsi gramasi belanjanya berapa,train
+290,hummus pakai kayumanis berapa gram,general_faq,ds_synthetic,hummus pakai kayumanis berapa gram,test
+291,roti arab biasanya ada di Kranggan ga?,supplier_inquiry,ds_synthetic,roti arab biasanya ada di kranggan ga,train
+292,rekap kebutuhan bahan kebab daging sapi sama nasi biryani kambing masing2 15 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan kebab daging sapi sama nasi biryani kambing masing<num> <num> porsi,test
+293,Takaran cabe bubuk di martabak mutabbak berapa,general_faq,ds_synthetic,takaran cabe bubuk di martabak mutabbak berapa,train
+294,estimasi biaya Lemon 1/2 kilo,supplier_inquiry,ds_synthetic,estimasi biaya lemon <num> <num> kilo,train
+295,apa Tepung terigu tersedia minggu ini,supplier_inquiry,ds_synthetic,apa <item> tersedia minggu ini,train
+296,kompor nomor 20 mati,out_of_scope,ds_synthetic,kompor nomor <num> mati,train
+297,brp sih paprika powder di deket resto skrg,supplier_inquiry,ds_synthetic,brp sih paprika powder di deket resto skrg,train
+298,"mau masak nasi zurbian kambing 60 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak nasi zurbian kambing <num> porsi butuh beli apa,train
+299,harga termurah Terong ungu dimana ya,supplier_inquiry,ds_synthetic,harga termurah terong ungu dimana ya,train
+300,bumbu keuli instan 1/2 kilo kira2 habis brp duit,supplier_inquiry,ds_synthetic,bumbu keuli instan <num> <num> kilo kira<num> habis brp duit,test
+301,harga eggplant naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga eggplant naik nggak dibanding minggu lalu,train
+302,"catering 50 porsi nasi kabsah ayam, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi nasi kabsah <item> hitungin bahannya,train
+303,cek harga Minyak zaitun minggu ini,supplier_inquiry,ds_synthetic,cek harga minyak zaitun minggu ini,train
+304,pasar buka jam berapa?,out_of_scope,ds_synthetic,pasar buka jam berapa,test
+305,"catering 40 porsi Shawarma Ayam, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi shawarma <item> hitungin bahannya,train
+306,rekomndasi tempat beli yoghurt,supplier_inquiry,ds_synthetic,rekomndasi tempat beli yoghurt,test
+307,siapin list bahan gulai kambing buat 30 orang,procurement_request,ds_synthetic,siapin list bahan gulai kambing buat <num> orang,train
+308,hitung belanjaan Martabak Mutabbak untuk 15 porsi,procurement_request,ds_synthetic,hitung belanjaan martabak mutabbak untuk <num> porsi,train
+309,Falafel laku berapa porsi kemarin,out_of_scope,ds_synthetic,falafel laku berapa porsi kemarin,train
+310,kopi arab (qahwa) pakai mentimun berapa gram,general_faq,ds_synthetic,kopi arab qahwa pakai mentimun berapa gram,train
+311,ubah jadi 40 porsi,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+312,cariin toko kurma sukari yang murah,supplier_inquiry,ds_synthetic,cariin toko kurma sukari yang murah,train
+313,komposisi nasi kebuli kambing buat 10 porsi apa aja,general_faq,ds_synthetic,komposisi nasi kebuli kambing buat <num> porsi apa aja,test
+314,komposisi maraq kambing buat 5 porsi apa aja,general_faq,ds_synthetic,komposisi maraq kambing buat <num> porsi apa aja,train
+315,harga termurah cengek dimana ya,supplier_inquiry,ds_synthetic,harga termurah cengek dimana ya,train
+316,cuaca jogja hari ini gimana,out_of_scope,ds_synthetic,cuaca jogja hari ini gimana,train
+317,ghee 100 g kira2 habis berapa duit,supplier_inquiry,ds_synthetic,ghee <num> g kira<num> habis berapa duit,train
+318,rekap kebutuhan bahan martabak mutabbak sama teh aeni masing2 20 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan martabak mutabbak sama teh aeni masing<num> <num> porsi,train
+319,draft belanja nasi mandhi ayam 60 porsi ya,procurement_request,ds_synthetic,draft belanja nasi mandhi <item> <num> porsi ya,train
+320,ubah jadi 5 porsi,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+321,sesame biasanya ada di Super Indo ga?,supplier_inquiry,ds_synthetic,sesame biasanya ada di super indo ga,test
+322,"yg tadi dobel ya, jadi 5 porsi",procurement_request,ds_synthetic,yg tadi dobel ya jadi <num> porsi,train
+323,toko yang jual nipis sama kopi arabi sekaligus,supplier_inquiry,ds_synthetic,toko yang jual nipis sama kopi arabi sekaligus,train
+324,harga termurah migor dimana ya,supplier_inquiry,ds_synthetic,harga termurah migor dimana ya,test
+325,pesenan shawarma ayam 15porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan shawarma <item> <num>porsi bikinin draftnya,test
+326,Bikin nasi kebuli kambing 5 pax dong list belanjanya,procurement_request,ds_synthetic,bikin nasi kebuli kambing <num> pax dong list belanjanya,train
+327,beli cumin dimana yang deket?,supplier_inquiry,ds_synthetic,beli cumin dimana yang deket,test
+328,"order 15 porsi Tabbouleh buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi tabbouleh buat acara tolong list belanja,train
+329,"catering 60 porsi Martabak Mutabbak, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi martabak mutabbak hitungin bahannya,test
+330,oke siap,out_of_scope,ds_synthetic,oke siap,train
+331,bumbu kebuli instan biasanya ada di Demangan ga?,supplier_inquiry,ds_synthetic,bumbu kebuli instan biasanya ada di demangan ga,train
+332,resep standar Nasi Kebuli Kambing gimana,general_faq,ds_synthetic,resep standar nasi kebuli kambing gimana,test
+333,Makasih ya,out_of_scope,ds_synthetic,makasih ya,test
+334,supplier hel terdekat dari resto,supplier_inquiry,ds_synthetic,supplier hel terdekat dari resto,test
+335,"eh salah, 15 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+336,siapin list bahan martabak mutabbak buat 40 orang,procurement_request,ds_synthetic,siapin list bahan martabak mutabbak buat <num> orang,test
+337,Cabai merah besar lagi mahal ga?,supplier_inquiry,ds_synthetic,cabai merah besar lagi mahal ga,train
+338,adas bintang per kilo brp ya,supplier_inquiry,ds_synthetic,adas bintang per kilo brp ya,train
+339,harga jae naik nggak dibnding minggu lalu,supplier_inquiry,ds_synthetic,harga jae naik nggak dibnding minggu lalu,train
+340,"catering 15 porsi nasi biryani kambing, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi nasi biryani kambing hitungin bahannya,train
+341,cekharga tumbar bubuk minggu ini,supplier_inquiry,ds_synthetic,cekharga tumbar bubuk minggu ini,train
+342,"mau maak falafel 20 porsi, butuh beli apa",procurement_request,ds_synthetic,mau maak falafel <num> porsi butuh beli apa,test
+343,harga cabe rawit naik nggak dibanding minggu lalu,supplier_inquiry,ds_synthetic,harga cabe rawit naik nggak dibanding minggu lalu,train
+344,"besok ada pesananmartabak mutabbak 30 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesananmartabak mutabbak <num> porsi belanja apa aja,train
+345,di mana bisa dapet rose water grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet rose water grosiran,train
+346,"yang tadi dobel ya, jadi 60 porsi",procurement_request,ds_synthetic,yang tadi dobel ya jadi <num> porsi,train
+347,rekomendasi tempat beli black lime,supplier_inquiry,ds_synthetic,rekomendasi tempat beli black lime,train
+348,"catering 15 porsi Teh Adeni, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi teh adeni hitungin bahannya,train
+349,halo,out_of_scope,ds_synthetic,halo,train
+350,estimasi biaya jinten 250 gram,supplier_inquiry,ds_synthetic,estimasi biaya jinten <num> gram,train
+351,rekomendasi tempat beli Pala biji,supplier_inquiry,ds_synthetic,rekomendasi tempat beli pala biji,train
+352,"besok ada pesanan Nasi Zurbian Kambing 50 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan nasi zurbian kambing <num> porsi belanja apa aja,test
+353,Bawang bombay di Super Indo ada stok ga?,supplier_inquiry,ds_synthetic,<item> di super indo ada stok ga,train
+354,kapulaga putih lagi mahal ga?,supplier_inquiry,ds_synthetic,kapulaga putih lagi mahal ga,train
+355,siapin list bahan Nasi Kabsh Ayam buat 100 orang,procurement_request,ds_synthetic,siapin list bahan nasi kabsh <item> buat <num> orang,train
+356,criin toko jintan hitam yang murah,supplier_inquiry,ds_synthetic,criin toko <item> hitam yang murah,train
+357,supplier sapi terdekat dari resto,supplier_inquiry,ds_synthetic,supplier sapi terdekat dari resto,train
+358,cek ketersediaan cinnamon dong,supplier_inquiry,ds_synthetic,cek ketersediaan cinnamon dong,train
+359,Susu cair ready gak?,supplier_inquiry,ds_synthetic,susu cair ready gak,train
+360,pesenan nasi zurbian kambing 20porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan nasi zurbian kambing <num>porsi bikinin draftnya,train
+361,estimasi biaya biji pala 100 g,supplier_inquiry,ds_synthetic,estimasi biaya biji pala <num> g,train
+362,shift 60 orang besok siapa aja,out_of_scope,ds_synthetic,shift <num> orang besok siapa aja,train
+363,harga ghee sekarang berapa?,supplier_inquiry,ds_synthetic,harga ghee sekarang berapa,train
+364,harga termurah black tea dimana ya,supplier_inquiry,ds_synthetic,harga termurah black tea dimana ya,train
+365,"Nasi Kabsah Ayam 25 porsi, gramasi belanjanya brp?",procurement_request,ds_synthetic,nasi kabsah <item> <num> porsi gramasi belanjanya brp,train
+366,minyak samin onta ready gk?,supplier_inquiry,ds_synthetic,<item> onta ready gk,train
+367,pesenan kebab daging sapi 10porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan kebab daging sapi <num>porsi bikinin draftnya,train
+368,Mirota maih jual zafaran ga,supplier_inquiry,ds_synthetic,mirota maih jual zafaran ga,train
+369,Saffron per kilo brp ya,supplier_inquiry,ds_synthetic,<item> per kilo brp ya,train
+370,"mau masak Martabak Mutabbak 60 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak martabak mutabbak <num> porsi butuh beli apa,test
+371,cek ketersediaan jahe emprit dong,supplier_inquiry,ds_synthetic,cek ketersediaan jahe emprit dong,train
+372,draft belanja tabbouleh 10 porsi ya,procurement_request,ds_synthetic,draft belanja tabbouleh <num> porsi ya,test
+373,rekap kebutuhan bahan falafel sama nasi mandhi kambing masing2 5 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan falafel sama nasi mandhi kambing masing<num> <num> porsi,train
+374,"besok ada pesanan shawarma ayam 20 porsi, belanja apa aja?",procurement_request,ds_synthetic,besok ada pesanan shawarma <item> <num> porsi belanja apa aja,test
+375,takaran ketumbar di Nasi Mandhi Ayam berapa,general_faq,ds_synthetic,takaran ketumbar di nasi mandhi <item> berapa,test
+376,nasi mandhi kambing pakai bawmer berapa gram,general_faq,ds_synthetic,nasi mandhi kambing pakai bawmer berapa gram,test
+377,"yang tai dobel ya, jadi 50 porsi",procurement_request,ds_synthetic,yang tai dobel ya jadi <num> porsi,train
+378,rekap kebutuhan bahan kopi arab (qahwa) sama baba ganoush masing2 100 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan kopi arab qahwa sama baba ganoush masing<num> <num> porsi,train
+379,ubah jadi 100 porsi,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+380,"catering 20 porsi kebab dagig sapi, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi kebab dagig sapi hitungin bahannya,test
+381,NASI KEBULI KAMBINGNYA JADI 40 PORSI BUKAN YG TADI,procurement_request,ds_synthetic,nasi kebuli kambingnya jadi <num> porsi bukan yg tadi,train
+382,Kurangin ke 100 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+383,estimasi biaya gula putih 5 kilo,supplier_inquiry,ds_synthetic,estimasi biaya gula putih <num> kilo,test
+384,harga Bawang merah sekarang brp?,supplier_inquiry,ds_synthetic,harga bawang merah sekarang brp,train
+385,margarin biasanya ada di toko arab ga?,supplier_inquiry,ds_synthetic,margarin biasanya ada di toko arab ga,test
+386,estimasi biaya kayumanis 250 gram,supplier_inquiry,ds_synthetic,estimasi biaya kayumanis <num> gram,train
+387,"catering 5 porsi teh adeni, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi teh adeni hitungin bahannya,train
+388,Lombok rawit lagi ksong nggak di beringharjo,supplier_inquiry,ds_synthetic,lombok rawit lagi ksong nggak di beringharjo,train
+389,estimasi biaya cinnamon 100 g,supplier_inquiry,ds_synthetic,estimasi biaya cinnamon <num> g,train
+390,resep standar Nasi Kabsah Ayam gimana,general_faq,ds_synthetic,resep standar nasi kabsah <item> gimana,train
+391,kurangin ke 60 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+392,bumbu kabsah per kilo brp ya,supplier_inquiry,ds_synthetic,bumbu kabsah per kilo brp ya,train
+393,parkir di Demangan susah ga,out_of_scope,ds_synthetic,parkir di demangan susah ga,train
+394,"eh salah, 5 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+395,di mana bisa dapet kapulogo grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet kapulogo grosiran,train
+396,bumbu nasi kebuli kambing apa aja ya,general_faq,ds_synthetic,bumbu nasi kebuli kambing apa aja ya,train
+397,"order 15 porsi nasi mandhi ayam buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi nasi mandhi <item> buat acara tolong list belanja,train
+398,toko yang jual santan kelapa sama Kismis sekaligus,supplier_inquiry,ds_synthetic,toko yang jual santan kelapa sama kismis sekaligus,train
+399,printer dapur rusak,out_of_scope,ds_synthetic,printer dapur rusak,train
+400,toko yang jual Timun sama kunyit sekaligus,supplier_inquiry,ds_synthetic,toko yang jual timun sama kunyit sekaligus,train
+401,iga kambing lagi kosong nggak di Demangan,supplier_inquiry,ds_synthetic,iga kambing lagi kosong nggak di demangan,train
+402,cariin toko santan kelapa yang murah,supplier_inquiry,ds_synthetic,cariin toko santan kelapa yang murah,train
+403,bikin Kofta Daging 50 pax dong list belanjana,procurement_request,ds_synthetic,bikin kofta daging <num> pax dong list belanjana,test
+404,APA SAMIN TERSEDIA MINGGU INI,supplier_inquiry,ds_synthetic,apa samin tersedia minggu ini,train
+405,"yang tadi dobel ya, jadi 10 porsi",procurement_request,ds_synthetic,yang tadi dobel ya jadi <num> porsi,train
+406,Peterseli 2 liter kira2 habis berapa duit,supplier_inquiry,ds_synthetic,peterseli <num> liter kira<num> habis berapa duit,train
+407,Di mana bisa dapet tomato grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet tomato grosiran,train
+408,toko yang jual ayam di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual <item> di jogja apa aja,train
+409,komposisi nasi mandhi kambing buat 15 porsi apa aja,general_faq,ds_synthetic,komposisi nasi mandhi kambing buat <num> porsi apa aja,train
+410,apa roti arab tersedia minggu ini,supplier_inquiry,ds_synthetic,apa roti arab tersedia minggu ini,train
+411,toko yang jual kammun sama lumi sekaligus,supplier_inquiry,ds_synthetic,toko yang jual kammun sama lumi sekaligus,train
+412,beli Minyak goreng dimana yang deket?,supplier_inquiry,ds_synthetic,beli minyak goreng dimana yang deket,train
+413,estimasi biaya kacang almond dua kilo,supplier_inquiry,ds_synthetic,estimasi biaya kacang almond dua kilo,train
+414,toko yang jual has dalam di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual has dalam di jogja apa aja,test
+415,toko yang jual susu uht di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual susu uht di jogja apa aja,test
+416,toko yang jual mint di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual mint di jogja apa aja,train
+417,brp sih kammun di Beringharjo skrg,supplier_inquiry,ds_synthetic,brp sih kammun di beringharjo skrg,train
+418,berapa harga beras biasa di toko arab,supplier_inquiry,ds_synthetic,berapa harga beras biasa di toko arab,train
+419,pita bread per kilo brp ya,supplier_inquiry,ds_synthetic,pita bread per kilo brp ya,test
+420,harga kismis hitam sekarang berapa?,supplier_inquiry,ds_synthetic,harga kismis hitam sekarang berapa,train
+421,besok libur nasional ga?,out_of_scope,ds_synthetic,besok libur nasional ga,train
+422,Cariin toko black tea yang murah,supplier_inquiry,ds_synthetic,cariin toko black tea yang murah,test
+423,tambah porsinya jadi 30,procurement_request,ds_synthetic,tambah porsinya jadi <num>,train
+424,cek ketersediaan merica hitam dong,supplier_inquiry,ds_synthetic,cek ketersediaan merica hitam dong,train
+425,kurangin ke 15 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+426,hitung belanjaan roti maryam untuk 60 porsi,procurement_request,ds_synthetic,hitung belanjaan roti maryam untuk <num> porsi,test
+427,"mau masak Fattoush 15 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak fattoush <num> porsi butuh beli apa,train
+428,"baba ganoush 5 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,baba ganoush <num> porsi gramasi belanjanya berapa,train
+429,Minyak sawit biasanya ada di mirota ga?,supplier_inquiry,ds_synthetic,minyak sawit biasanya ada di mirota ga,test
+430,cek harga air bunga mawar minggu ii,supplier_inquiry,ds_synthetic,cek harga air bunga mawar minggu ii,train
+431,"eh salah, 10 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+432,brp sih jahe emprit di pasar skrg,supplier_inquiry,ds_synthetic,brp sih jahe emprit di pasar skrg,train
+433,rawit lagi kosong nggak d toko arab,supplier_inquiry,ds_synthetic,rawit lagi kosong nggak d toko arab,train
+434,stok susu masih ada?,supplier_inquiry,ds_synthetic,stok susu masih ada,train
+435,Gulai Kambing pakai jintan brp gram,general_faq,ds_synthetic,gulai kambing pakai <item> brp gram,train
+436,kunir bubuk per kilo brp ya,supplier_inquiry,ds_synthetic,kunir bubuk per kilo brp ya,train
+437,cariin toko kayu manis yang murah,supplier_inquiry,ds_synthetic,cariin toko kayu manis yang murah,train
+438,apa qahwa tersedia minggu ini,supplier_inquiry,ds_synthetic,apa qahwa tersedia minggu ini,train
+439,kurangin ke 30 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+440,Berapa harga jintan hitam di deket resto,supplier_inquiry,ds_synthetic,berapa harga <item> hitam di deket resto,train
+441,PORSINYA GANTI JADI 40 AJA,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+442,draft belanja nasi kabsah ayam 40 porsi ya,procurement_request,ds_synthetic,draft belanja nasi kabsah <item> <num> porsi ya,train
+443,cabe rawit 3 ons kira2 habis berapa duit,supplier_inquiry,ds_synthetic,cabe rawit <num> ons kira<num> habis berapa duit,train
+444,pesenan nasi mandhi kambing 60porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan nasi mandhi kambing <num>porsi bikinin draftnya,train
+445,bikin Shawarma Ayam 25 pax dong list belanjanya,procurement_request,ds_synthetic,bikin shawarma <item> <num> pax dong list belanjanya,train
+446,Kapulaga india di toko arabada stok ga?,supplier_inquiry,ds_synthetic,kapulaga india di toko arabada stok ga,train
+447,toko yang jual Yoghurt plain di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual yoghurt plain di jogja apa aja,train
+448,tolong buatin daftar belanja buat Hummus 50 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat hummus <num> porsi,train
+449,pelanggan komplain Nasi Kebuli Kambing keasinan,out_of_scope,ds_synthetic,pelanggan komplain nasi kebuli kambing keasinan,test
+450,porsinya ganti jadi 15 aja,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+451,resep standar gulai kambing gimana,general_faq,ds_synthetic,resep standar gulai kambing gimana,train
+452,di mana bisa dapet endog grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet endog grosiran,train
+453,"yg tadi dobel ya, jadi 40 porsi",procurement_request,ds_synthetic,yg tadi dobel ya jadi <num> porsi,train
+454,cek harga bubuk cae minggu ini,supplier_inquiry,ds_synthetic,cek harga bubuk cae minggu ini,train
+455,kapol ijo dua kilo kira2 habis berapa duit,supplier_inquiry,ds_synthetic,kapol ijo dua kilo kira<num> habis berapa duit,train
+456,garlic lagi mahal ga?,supplier_inquiry,ds_synthetic,garlic lagi mahal ga,test
+457,air bunga mawar ready gak?,supplier_inquiry,ds_synthetic,air bunga mawar ready gak,test
+458,BRP SIH PITA BREAD DI INDOGROSIR SKRG,supplier_inquiry,ds_synthetic,brp sih pita bread di indogrosir skrg,train
+459,pesenan Hummus 5porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan hummus <num>porsi bikinin draftnya,train
+460,BESOK AKU IZIN YA,out_of_scope,ds_synthetic,besok aku izin ya,train
+461,"eh salah, 50 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+462,hummus pakai Gula pasir berapa gram,general_faq,ds_synthetic,hummus pakai gula pasir berapa gram,train
+463,jeruk pecel di Demangan ada stok ga?,supplier_inquiry,ds_synthetic,jeruk pecel di demangan ada stok ga,test
+464,kammun lagi kosong nggak di deket resto,supplier_inquiry,ds_synthetic,kammun lagi kosong nggak di deket resto,train
+465,harga termurah tahina dimana ya,supplier_inquiry,ds_synthetic,harga termurah tahina dimana ya,train
+466,stok tumbar masih ada?,supplier_inquiry,ds_synthetic,stok tumbar masih ada,test
+467,siapin list bahan roti maryam buat 20 orang,procurement_request,ds_synthetic,siapin list bahan roti maryam buat <num> orang,test
+468,di mana bisa dapet Cabai merah besar grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet cabai merah besar grosiran,train
+469,siapin list bahan shawarma ayam buat 5 orang,procurement_request,ds_synthetic,siapin list bahan shawarma <item> buat <num> orang,train
+470,zaatar 100 g kira2 habis berapa duit,supplier_inquiry,ds_synthetic,zaatar <num> g kira<num> habis berapa duit,train
+471,SUPPLIER CENGEK TERDEKAT DARI RESTO,supplier_inquiry,ds_synthetic,supplier cengek terdekat dari resto,test
+472,siapin list bahan teh adeni buat 20 orang,procurement_request,ds_synthetic,siapin list bahan teh adeni buat <num> orang,train
+473,"Eh salah, 25 porsi",procurement_request,ds_synthetic,eh salah <num> porsi,train
+474,rekomendasi tempat beli tepung,supplier_inquiry,ds_synthetic,rekomendasi tempat beli tepung,train
+475,stok Kapulaga lokal masih ada?,supplier_inquiry,ds_synthetic,stok kapulaga lokal masih ada,train
+476,martabak mutabbak pakai tumbar brp gram,general_faq,ds_synthetic,martabak mutabbak pakai tumbar brp gram,train
+477,brp sih sapi di Super Indo skrg,supplier_inquiry,ds_synthetic,brp sih sapi di super indo skrg,train
+478,"mau masak Tabbouleh 20 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak tabbouleh <num> porsi butuh beli apa,train
+479,nigella lagi kosong nggak di Super Indo,supplier_inquiry,ds_synthetic,nigella lagi kosong nggak di super indo,train
+480,takaran Saffron di Nasi Mandhi Ayam berapa,general_faq,ds_synthetic,takaran <item> di nasi mandhi <item> berapa,train
+481,draft belanja hummus 25 porsi ya,procurement_request,ds_synthetic,draft belanja hummus <num> porsi ya,train
+482,resep standar Falafel gimana,general_faq,ds_synthetic,resep standar falafel gimana,train
+483,Mirota masih jual daun mentol ga,supplier_inquiry,ds_synthetic,mirota masih jual daun mentol ga,train
+484,"order 20 porsi Kopi Arab (Qahwa) buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi kopi arab qahwa buat acara tolong list belanja,train
+485,Hummusnya jadi 100 porsi bukan yang tadi,procurement_request,ds_synthetic,hummusnya jadi <num> porsi bukan yang tadi,train
+486,susu uht 1 kg kira2 habis berapa duit,supplier_inquiry,ds_synthetic,susu uht <num> kg kira<num> habis berapa duit,train
+487,stok susu uht masih ada?,supplier_inquiry,ds_synthetic,stok susu uht masih ada,train
+488,hitung belanjaan gulai kambing untuk 15 porsi,procurement_request,ds_synthetic,hitung belanjaan gulai kambing untuk <num> porsi,test
+489,draft belanja nasi kebuli kambing 50 porsi ya,procurement_request,ds_synthetic,draft belanja nasi kebuli kambing <num> porsi ya,train
+490,porsinya ganti jadi 50 aja,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+491,bumbu Nasi Zurbian Kambing apa aja ya,general_faq,ds_synthetic,bumbu nasi zurbian kambing apa aja ya,train
+492,estimasi biaya teh 1/2 kilo,supplier_inquiry,ds_synthetic,estimasi biaya teh <num> <num> kilo,test
+493,"mau masak falafel 5 porsi, butuh beli apa",procurement_request,ds_synthetic,mau masak falafel <num> porsi butuh beli apa,test
+494,"order 10 porsi kebab daging sapi buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi kebab daging sapi buat acara tolong list belanja,train
+495,tomato biasanya ada di Giwangan ga?,supplier_inquiry,ds_synthetic,tomato biasanya ada di giwangan ga,train
+496,kurangin ke 100 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+497,resep standar Gulai Kambing gimana,general_faq,ds_synthetic,resep standar gulai kambing gimana,train
+498,resep standr nasi kabsah ayam gimana,general_faq,ds_synthetic,resep standr nasi kabsah <item> gimana,train
+499,stok chickpea masih ada?,supplier_inquiry,ds_synthetic,stok chickpea masih ada,train
+500,"order 50 porsi nasi mandhi ayam buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi nasi mandhi <item> buat acara tolong list belanja,train
+501,"Order 40 porsi nasi biryani kambing buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> porsi nasi biryani kambing buat acara tolong list belanja,train
+502,estimasi biaya air bunga mawar 5 kilo,supplier_inquiry,ds_synthetic,estimasi biaya air bunga mawar <num> kilo,train
+503,pekak di Super Indo ada stok ga?,supplier_inquiry,ds_synthetic,pekak di super indo ada stok ga,test
+504,Pamlla buka jam berapa?,out_of_scope,ds_synthetic,pamlla buka jam berapa,test
+505,makasih ya,out_of_scope,ds_synthetic,makasih ya,test
+506,"catering 10 porsi Teh Adeni, hitungin bahanna",procurement_request,ds_synthetic,catering <num> porsi teh adeni hitungin bahanna,train
+507,toko yang jual cardamom sama ayam potong sekaligus,supplier_inquiry,ds_synthetic,toko yang jual cardamom sama <item> potong sekaligus,train
+508,cek ketersediaan Timun dong,supplier_inquiry,ds_synthetic,cek ketersediaan timun dong,train
+509,bikin kebab daging sapi 100 pax dong list belanjanya,procurement_request,ds_synthetic,bikin kebab daging sapi <num> pax dong list belanjanya,test
+510,resep standar kebab daging sapi gimana,general_faq,ds_synthetic,resep standar kebab daging sapi gimana,test
+511,"yang tadi dobel ya, jadi 5 porsi",procurement_request,ds_synthetic,yang tadi dobel ya jadi <num> porsi,train
+512,shawarma ayam pake bahan apa aja?,general_faq,ds_synthetic,shawarma <item> pake bahan apa aja,train
+513,harga cumin sekarang berapa?,supplier_inquiry,ds_synthetic,harga cumin sekarang berapa,train
+514,tolong buatin daftar belanja buat fattoush 30 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat fattoush <num> porsi,train
+515,rekomendasi tempat beli Bawang bombay,supplier_inquiry,ds_synthetic,rekomendasi tempat beli <item>,test
+516,"Nasi Zurbian Kambing 20 porsi, gramasi belanjanya brp?",procurement_request,ds_synthetic,nasi zurbian kambing <num> porsi gramasi belanjanya brp,test
+517,kopi arab (qahwa)nya jadi 20 porsi bukan yang tadi,procurement_request,ds_synthetic,kopi arab qahwa nya jadi <num> porsi bukan yang tadi,train
+518,toko arab masih jual zaatar ga,supplier_inquiry,ds_synthetic,toko arab masih jual zaatar ga,train
+519,bikin nasi kabsah ayam 10 pax dong list belanjanya,procurement_request,ds_synthetic,bikin nasi kabsah <item> <num> pax dong list belanjanya,train
+520,bumbu shawarma ayam apa aja ya,general_faq,ds_synthetic,bumbu shawarma <item> apa aja ya,test
+521,resep standar Tabbouleh gimana,general_faq,ds_synthetic,resep standar tabbouleh gimana,train
+522,stok kentang dieng masih ada?,supplier_inquiry,ds_synthetic,stok kentang dieng masih ada,train
+523,tolong buatin daftar belanja buat Baba Ganoush 60 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat baba ganoush <num> porsi,train
+524,komposisi Teh Adeni buat 20 porsi apa aja,general_faq,ds_synthetic,komposisi teh adeni buat <num> porsi apa aja,train
+525,rose water per kilo brp ya,supplier_inquiry,ds_synthetic,rose water per kilo brp ya,test
+526,estimasi biaya wijen 250 gram,supplier_inquiry,ds_synthetic,estimasi biaya wijen <num> gram,test
+527,cek ketersediaan Za'atar dong,supplier_inquiry,ds_synthetic,cek ketersediaan za atar dong,train
+528,Pesenan falafel 40porsi bikinin draftnya,procurement_request,ds_synthetic,pesenan falafel <num>porsi bikinin draftnya,train
+529,"catering 25 porsi Roti Maryam, hitungin bahannya",procurement_request,ds_synthetic,catering <num> porsi roti maryam hitungin bahannya,train
+530,tolong bikinin caption promo Tabbouleh,out_of_scope,ds_synthetic,tolong bikinin caption promo tabbouleh,train
+531,kurangin ke 50 porsi,procurement_request,ds_synthetic,kurangin ke <num> porsi,train
+532,toko yang jual terigu sama safron sekaligus,supplier_inquiry,ds_synthetic,toko yang jual terigu sama safron sekaligus,test
+533,rekap kebutuhan bahan Nasi Mandhi Kambing sama martabak mutabbak masing2 10 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan nasi mandhi kambing sama martabak mutabbak masing<num> <num> porsi,train
+534,apa bawang bombai tersedia minggu ini,supplier_inquiry,ds_synthetic,apa bawang bombai tersedia minggu ini,train
+535,stok minyak masih ada?,supplier_inquiry,ds_synthetic,stok minyak masih ada,train
+536,Teh Adeni pakai star anise berapa gram,general_faq,ds_synthetic,teh adeni pakai star anise berapa gram,train
+537,hitung belanjaan nasi biryani kambing untuk 50 porsi,procurement_request,ds_synthetic,hitung belanjaan nasi biryani kambing untuk <num> porsi,train
+538,beli kapol dimana yang deket?,supplier_inquiry,ds_synthetic,beli kapol dimana yang deket,train
+539,Teh hitam rady gak?,supplier_inquiry,ds_synthetic,teh hitam rady gak,train
+540,rekap kebutuhan bahan Nasi Mandhi Ayam sama maraq kambing masing2 10 porsi,procurement_request,ds_synthetic,rekap kebutuhan bahan nasi mandhi <item> sama maraq kambing masing<num> <num> porsi,train
+541,supplier kapulogo ijo terdekat dari resto,supplier_inquiry,ds_synthetic,supplier kapulogo ijo terdekat dari resto,test
+542,takaran jeruk lemon di Nasi Kebuli Kambing berapa,general_faq,ds_synthetic,takaran jeruk lemon di nasi kebuli kambing berapa,test
+543,di mana bisa dapet laban grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet laban grosiran,train
+544,porsinya ganti jadi 5 aja,procurement_request,ds_synthetic,porsinya ganti jadi <num> aja,train
+545,di mana bisa dapet teh grosiran,supplier_inquiry,ds_synthetic,di mana bisa dapet teh grosiran,test
+546,komposisi nasi kabsah ayam buat 100 porsi apa aja,general_faq,ds_synthetic,komposisi nasi kabsah <item> buat <num> porsi apa aja,train
+547,toko yang jual pita bread di jogja apa aja,supplier_inquiry,ds_synthetic,toko yang jual pita bread di jogja apa aja,train
+548,Pudina lagi mahal ga?,supplier_inquiry,ds_synthetic,pudina lagi mahal ga,train
+549,mentega tawar per kilo brp ya,supplier_inquiry,ds_synthetic,mentega tawar per kilo brp ya,train
+550,parkir di Mirota susah ga,out_of_scope,ds_synthetic,parkir di mirota susah ga,train
+551,Demangan masih jual Susu cair ga,supplier_inquiry,ds_synthetic,demangan masih jual susu cair ga,train
+552,maasih ya,out_of_scope,ds_synthetic,maasih ya,train
+553,cariin toko nutmeg yang mrah,supplier_inquiry,ds_synthetic,cariin toko nutmeg yang mrah,test
+554,KACANG HUMUS DI GIWANGAN ADA STOK GA?,supplier_inquiry,ds_synthetic,kacang humus di giwangan ada stok ga,train
+555,"terung 1,5 kg kira2 habis berapa duit",supplier_inquiry,ds_synthetic,terung <num> kg kira<num> habis berapa duit,train
+556,parsley per kilo brp ya,supplier_inquiry,ds_synthetic,parsley per kilo brp ya,train
+557,bumbu Shawarma Ayam apa aja ya,general_faq,ds_synthetic,bumbu shawarma <item> apa aja ya,test
+558,cek harga yogurt minggu ini,supplier_inquiry,ds_synthetic,cek harga yogurt minggu ini,test
+559,supplier cumin terdekat dari resto,supplier_inquiry,ds_synthetic,supplier cumin terdekat dari resto,train
+560,cabe besar lag mahal ga?,supplier_inquiry,ds_synthetic,cabe besar lag mahal ga,train
+561,tambah porsinya jadi 40,procurement_request,ds_synthetic,tambah porsinya jadi <num>,train
+562,Ubah jadi 40 porsi,procurement_request,ds_synthetic,ubah jadi <num> porsi,train
+563,Siapin list bahan nasi mandhi kambing buat 30 orang,procurement_request,ds_synthetic,siapin list bahan nasi mandhi kambing buat <num> orang,train
+564,"yang tadi dobel ya, jadi 15 porsi",procurement_request,ds_synthetic,yang tadi dobel ya jadi <num> porsi,train
+565,Gula pasir lagi kosong nggak di Giwangan,supplier_inquiry,ds_synthetic,gula pasir lagi kosong nggak di giwangan,train
+566,shawarma ayamnya jadi 60 porsi bukan yang tadi,procurement_request,ds_synthetic,shawarma ayamnya jadi <num> porsi bukan yang tadi,train
+567,Baba Ganush pake bahan apa aja?,general_faq,ds_synthetic,baba ganush pake bahan apa aja,test
+568,jalan ke Giwangan macet ga,out_of_scope,ds_synthetic,jalan ke giwangan macet ga,train
+569,"Order 100 posi kopi arab (qahwa) buat acara, tolong list belanja",procurement_request,ds_synthetic,order <num> posi kopi arab qahwa buat acara tolong list belanja,train
+570,tolong buatin daftar belanja buat Nasi Biryani Kambing 20 porsi,procurement_request,ds_synthetic,tolong buatin daftar belanja buat nasi biryani kambing <num> porsi,train
+571,baharat di Pamella ada stok ga?,supplier_inquiry,ds_synthetic,baharat di pamella ada stok ga,train
+572,berapa harga onion di Demangan,supplier_inquiry,ds_synthetic,berapa harga onion di demangan,train
+573,Bumbu kofta daging apa aja ya,general_faq,ds_synthetic,bumbu kofta daging apa aja ya,train
+574,pasar masih jual Kunyit bubuk ga,supplier_inquiry,ds_synthetic,pasar masih jual kunyit bubuk ga,train
+575,rekomendasi tempat beli Selada,supplier_inquiry,ds_synthetic,rekomendasi tempat beli selada,train
+576,stok kunyit masih ada?,supplier_inquiry,ds_synthetic,stok kunyit masih ada,train
+577,"teh adeni 20 porsi, gramasi belanjanya berapa?",procurement_request,ds_synthetic,teh adeni <num> porsi gramasi belanjanya berapa,test
+578,wifi resto passwordnya apa,out_of_scope,ds_synthetic,wifi resto passwordnya apa,train
+U01-01,"stok beras basmati di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-02,"stok kapulaga hijau di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-03,"stok minyak samin di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-04,"stok daging kambing di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-05,"stok saffron di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-06,"stok bawang bombay di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-07,"stok ayam di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-08,"stok jintan di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-09,"stok tepung terigu di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U01-10,"stok telur di dapur habis, pesanan besok harus jalan; cari pengganti sekarang",urgent_stockout,ae_generated_synthetic,stok <item> di dapur habis pesanan besok harus jalan cari pengganti sekarang,train
+U02-01,"beras basmati tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-02,"kapulaga hijau tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-03,"minyak samin tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-04,"daging kambing tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-05,"saffron tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-06,"bawang bombay tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-07,"ayam tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-08,"jintan tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-09,"tepung terigu tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U02-10,"telur tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,ae_generated_synthetic,<item> tinggal nol di dapur tolong prioritaskan belanja hari ini,test
+U03-01,"darurat, beras basmati untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-02,"darurat, kapulaga hijau untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-03,"darurat, minyak samin untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-04,"darurat, daging kambing untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-05,"darurat, saffron untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-06,"darurat, bawang bombay untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-07,"darurat, ayam untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-08,"darurat, jintan untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-09,"darurat, tepung terigu untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U03-10,"darurat, telur untuk menu malam ini habis; segera carikan toko yang tersedia",urgent_stockout,ae_generated_synthetic,darurat <item> untuk menu malam ini habis segera carikan toko yang tersedia,train
+U04-01,"bahan beras basmati kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-02,"bahan kapulaga hijau kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-03,"bahan minyak samin kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-04,"bahan daging kambing kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-05,"bahan saffron kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-06,"bahan bawang bombay kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-07,"bahan ayam kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-08,"bahan jintan kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-09,"bahan tepung terigu kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U04-10,"bahan telur kosong di gudang dan pesanan masuk, perlu restock secepatnya",urgent_stockout,ae_generated_synthetic,bahan <item> kosong di gudang dan pesanan masuk perlu restock secepatnya,train
+U05-01,"kehabisan beras basmati di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-02,"kehabisan kapulaga hijau di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-03,"kehabisan minyak samin di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-04,"kehabisan daging kambing di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-05,"kehabisan saffron di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-06,"kehabisan bawang bombay di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-07,"kehabisan ayam di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-08,"kehabisan jintan di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-09,"kehabisan tepung terigu di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U05-10,"kehabisan telur di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,ae_generated_synthetic,kehabisan <item> di resto masakan tertunda bantu cari sumber alternatif sekarang,test
+U06-01,"stok internal beras basmati kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-02,"stok internal kapulaga hijau kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-03,"stok internal minyak samin kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-04,"stok internal daging kambing kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-05,"stok internal saffron kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-06,"stok internal bawang bombay kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-07,"stok internal ayam kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-08,"stok internal jintan kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-09,"stok internal tepung terigu kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U06-10,"stok internal telur kritis, cuma cukup satu porsi; butuh pembelian mendesak",urgent_stockout,ae_generated_synthetic,stok internal <item> kritis cuma cukup satu porsi butuh pembelian mendesak,train
+U07-01,"chef lapor beras basmati habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-02,"chef lapor kapulaga hijau habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-03,"chef lapor minyak samin habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-04,"chef lapor daging kambing habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-05,"chef lapor saffron habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-06,"chef lapor bawang bombay habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-07,"chef lapor ayam habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-08,"chef lapor jintan habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-09,"chef lapor tepung terigu habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U07-10,"chef lapor telur habis di dapur, tandai urgent dan siapkan pembelian",urgent_stockout,ae_generated_synthetic,chef lapor <item> habis di dapur tandai urgent dan siapkan pembelian,train
+U08-01,"beras basmati tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-02,"kapulaga hijau tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-03,"minyak samin tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-04,"daging kambing tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-05,"saffron tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-06,"bawang bombay tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-07,"ayam tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-08,"jintan tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-09,"tepung terigu tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train
+U08-10,"telur tidak ada lagi untuk pesanan hari ini, cari supplier cadangan segera",urgent_stockout,ae_generated_synthetic,<item> tidak ada lagi untuk pesanan hari ini cari supplier cadangan segera,train

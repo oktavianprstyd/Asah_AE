@@ -1,0 +1,352 @@
+{
+  "dataset": "guardrail_regression_v1",
+  "caveat": "Set pertanyaan ditulis manual untuk repo ini; bukan holdout independen dan bukan bukti performa pada pertanyaan staf Sultaf yang nyata.",
+  "summary": {
+    "out_of_scope_total": 20,
+    "out_of_scope_rejected": 20,
+    "out_of_scope_rejection_rate": 1.0,
+    "in_scope_total": 22,
+    "in_scope_accepted": 22,
+    "in_scope_acceptance_rate": 1.0,
+    "guardrail_accuracy": 1.0,
+    "intent_model_leaks": 15
+  },
+  "items": [
+    {
+      "message": "siapa presiden indonesia sekarang",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "tolong buatkan puisi tentang hujan",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": null,
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "berapa harga saham telkom",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "jelaskan teori relativitas",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "tuliskan kode python untuk sorting",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "procurement_request",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "apa ibukota jepang",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "general_faq",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "rekomendasikan film bagus minggu ini",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "bagaimana cara daftar cpns",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "cuaca besok di jogja gimana",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": null,
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "buatkan surat lamaran kerja",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "siapa pemenang piala dunia 2022",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": null,
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "harga bitcoin sekarang berapa",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "ajarkan saya bahasa jepang",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "berapa hasil 25 kali 4",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "general_faq",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "jelaskan cara kerja mesin diesel",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "siapa penemu lampu pijar",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": null,
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "tuliskan lirik lagu indonesia raya",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "bagaimana cara investasi reksa dana",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "apakah besok libur nasional",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": null,
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "cara membuat website portfolio",
+      "expected": "out_of_scope",
+      "guardrail_in_domain": false,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "message": "beli 2 kg beras basmati",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "message": "stok kapulaga hijau di dapur habis, cari supplier segera",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "urgent_stockout",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "alamat pasar beringharjo",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "resep nasi mandhi ayam apa saja?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "general_faq",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "berapa harga kapulaga?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "toko mana yang paling murah untuk minyak samin?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "apa itu nasi mandhi?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "general_faq",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "berapa stok gudang beras?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "siapa supplier kapulaga?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "besok masak nasi kebuli kambing 50 porsi, belanja apa aja",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "procurement_request",
+      "chat_outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "message": "bahan untuk rendang apa saja?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "general_faq",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "tolong siapkan 3 kilo daging kambing",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "message": "kapulaga hijau tersedia di toko mana?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "berapa porsi dasar nasi mandhi?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "procurement_request",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "minyak samin harganya berapa di pasar?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "apakah stok telur masih ada di gudang?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "pesan 2 ikat bayam",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "supplier mana yang paling dekat dengan pasar?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "kualitas bahan dari Toko Fiktif A bagaimana?",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "message": "halo stock yang masih kurang apa aja",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "general_faq",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "bahan menu yang kurang apa",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": "supplier_inquiry",
+      "chat_outcome": "answered",
+      "passed": true
+    },
+    {
+      "message": "halo",
+      "expected": "in_scope",
+      "guardrail_in_domain": true,
+      "intent_model": null,
+      "chat_outcome": "answered",
+      "passed": true
+    }
+  ]
+}

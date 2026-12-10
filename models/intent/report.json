@@ -1,0 +1,221 @@
+{
+  "dataset": "synthetic only",
+  "seed": 42,
+  "split_strategy": "stratified per label, GroupShuffleSplit on normalized template",
+  "train_count": 528,
+  "test_count": 130,
+  "train_labels": {
+    "general_faq": 53,
+    "out_of_scope": 34,
+    "procurement_request": 159,
+    "supplier_inquiry": 222,
+    "urgent_stockout": 60
+  },
+  "test_labels": {
+    "general_faq": 14,
+    "out_of_scope": 8,
+    "procurement_request": 33,
+    "supplier_inquiry": 55,
+    "urgent_stockout": 20
+  },
+  "group_overlap": 0,
+  "models": {
+    "logistic_regression": {
+      "macro_f1": 0.838631903560415,
+      "classification_report": {
+        "general_faq": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 14.0
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 8.0
+        },
+        "procurement_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 33.0
+        },
+        "supplier_inquiry": {
+          "precision": 0.8088235294117647,
+          "recall": 1.0,
+          "f1-score": 0.8943089430894309,
+          "support": 55.0
+        },
+        "urgent_stockout": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 20.0
+        },
+        "accuracy": 0.8923076923076924,
+        "macro avg": {
+          "precision": 0.9484313725490197,
+          "recall": 0.8,
+          "f1-score": 0.838631903560415,
+          "support": 130.0
+        },
+        "weighted avg": {
+          "precision": 0.9119381598793364,
+          "recall": 0.8923076923076924,
+          "f1-score": 0.8797761531991978,
+          "support": 130.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          10
+        ]
+      ],
+      "classes": [
+        "general_faq",
+        "out_of_scope",
+        "procurement_request",
+        "supplier_inquiry",
+        "urgent_stockout"
+      ],
+      "fit_seconds": 0.04206749999866588,
+      "predict_ms_per_text": 0.01229000000211482,
+      "model_bytes": 111556
+    },
+    "linear_svm": {
+      "macro_f1": 0.8796835348559486,
+      "classification_report": {
+        "general_faq": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 14.0
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 8.0
+        },
+        "procurement_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 33.0
+        },
+        "supplier_inquiry": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 55.0
+        },
+        "urgent_stockout": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 20.0
+        },
+        "accuracy": 0.9076923076923077,
+        "macro avg": {
+          "precision": 0.9533333333333335,
+          "recall": 0.85,
+          "f1-score": 0.8796835348559486,
+          "support": 130.0
+        },
+        "weighted avg": {
+          "precision": 0.9223076923076924,
+          "recall": 0.9076923076923077,
+          "f1-score": 0.8977516736137426,
+          "support": 130.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          10
+        ]
+      ],
+      "classes": [
+        "general_faq",
+        "out_of_scope",
+        "procurement_request",
+        "supplier_inquiry",
+        "urgent_stockout"
+      ],
+      "fit_seconds": 0.00936589999764692,
+      "predict_ms_per_text": 0.013753846164595766,
+      "model_bytes": 111408
+    }
+  },
+  "selected_model": "linear_svm",
+  "limitations": [
+    "Urgent examples are hand-written synthetic templates.",
+    "Other classes come from DS synthetic templates.",
+    "Group key masks numbers and selected ingredient names but may miss other shared templates.",
+    "No real Sultaf messages; scores do not estimate field performance."
+  ]
+}

@@ -1,0 +1,161 @@
+id_ulasan,id_toko,nama_toko,teks,aspek_utama,sentimen_utama,label_data
+U0001,T01,Pasar Beringharjo,Sudah langganan setahun. Pilihan bahan di Pasar Beringharjo kurang lengkap. Semoga makin baik.,kelengkapan,negatif,synthetic_demo
+U0002,T01,Pasar Beringharjo,Sudah langganan setahun. Admin Pasar Beringharjo sulit dihubungi dan tidak responsif. Semoga makin baik.,pelayanan,negatif,synthetic_demo
+U0003,T01,Pasar Beringharjo,"Catatan dari koki: Persediaan di Pasar Beringharjo terbatas, beberapa bahan tidak tersedia. Perlu ditinjau ulang.",kelengkapan,negatif,synthetic_demo
+U0004,T01,Pasar Beringharjo,"Menurut staf dapur kami, Pelayanan di Pasar Beringharjo lambat dan kurang ramah. Perlu ditinjau ulang.",pelayanan,negatif,synthetic_demo
+U0005,T01,Pasar Beringharjo,"Kondisi barang dari Pasar Beringharjo jelek, beberapa rusak saat diterima.",kualitas,negatif,synthetic_demo
+U0006,T01,Pasar Beringharjo,Pengiriman sering terlambat dan molor dari jadwal. Semoga makin baik.,pengiriman,negatif,synthetic_demo
+U0007,T01,Pasar Beringharjo,"Kualitas bahan di Pasar Beringharjo kurang konsisten, kadang ada yang busuk. Itu catatan kami.",kualitas,negatif,synthetic_demo
+U0008,T01,Pasar Beringharjo,Harga kunyit di Pasar Beringharjo murah dan wajar dibanding toko lain. Itu catatan kami.,harga,positif,synthetic_demo
+U0009,T01,Pasar Beringharjo,"Menurut staf dapur kami, Stok di Pasar Beringharjo sering kosong dan tidak lengkap. Perlu ditinjau ulang.",kelengkapan,negatif,synthetic_demo
+U0010,T01,Pasar Beringharjo,Sudah langganan setahun. Komunikasi dengan Pasar Beringharjo kasar saat kami komplain.,pelayanan,negatif,synthetic_demo
+U0011,T02,Pasar Kranggan,"Catatan dari koki: Harga di Pasar Kranggan hemat, cocok untuk belanja mingguan. Semoga makin baik.",harga,positif,synthetic_demo
+U0012,T02,Pasar Kranggan,Catatan dari koki: Variasi barang di Pasar Kranggan banyak pilihan. Itu catatan kami.,kelengkapan,positif,synthetic_demo
+U0013,T02,Pasar Kranggan,Sudah langganan setahun. Biaya belanja di Pasar Kranggan masih terjangkau untuk dapur kami. Semoga makin baik.,harga,positif,synthetic_demo
+U0014,T02,Pasar Kranggan,"Sudah langganan setahun. Harga di Pasar Kranggan hemat, cocok untuk belanja mingguan.",harga,positif,synthetic_demo
+U0015,T02,Pasar Kranggan,Sudah langganan setahun. Pelayanan di Pasar Kranggan lambat dan kurang ramah. Perlu ditinjau ulang.,pelayanan,negatif,synthetic_demo
+U0016,T02,Pasar Kranggan,"Menurut staf dapur kami, Pasokan dari Pasar Kranggan telat dua hari, dapur sempat kosong. Perlu ditinjau ulang.",pengiriman,negatif,synthetic_demo
+U0017,T02,Pasar Kranggan,"Sudah langganan setahun. Mutu bahan di Pasar Kranggan konsisten, jarang ada yang cacat. Itu catatan kami.",kualitas,positif,synthetic_demo
+U0018,T02,Pasar Kranggan,Antar pesanan lambat saat jam sibuk. Perlu ditinjau ulang.,pengiriman,negatif,synthetic_demo
+U0019,T02,Pasar Kranggan,Pilihan bahan di Pasar Kranggan lengkap dan selalu tersedia. Perlu ditinjau ulang.,kelengkapan,positif,synthetic_demo
+U0020,T02,Pasar Kranggan,"Menurut staf dapur kami, Antar pesanan lambat saat jam sibuk. Itu catatan kami.",pengiriman,negatif,synthetic_demo
+U0021,T03,Pasar Demangan,Sudah langganan setahun. Pengiriman sering terlambat dan molor dari jadwal. Itu catatan kami.,pengiriman,negatif,synthetic_demo
+U0022,T03,Pasar Demangan,"Sudah langganan setahun. Pasokan dari Pasar Demangan telat dua hari, dapur sempat kosong. Perlu ditinjau ulang.",pengiriman,negatif,synthetic_demo
+U0023,T03,Pasar Demangan,"Menurut staf dapur kami, Stok di Pasar Demangan sering kosong dan tidak lengkap. Perlu ditinjau ulang.",kelengkapan,negatif,synthetic_demo
+U0024,T03,Pasar Demangan,"Menurut staf dapur kami, Mutu bahan di Pasar Demangan konsisten, jarang ada yang cacat. Perlu ditinjau ulang.",kualitas,positif,synthetic_demo
+U0025,T03,Pasar Demangan,"Menurut staf dapur kami, Kualitas telur dari Pasar Demangan segar dan bersih.",kualitas,positif,synthetic_demo
+U0026,T03,Pasar Demangan,Sudah langganan setahun. Harga daging kambing di Pasar Demangan murah dan wajar dibanding toko lain.,harga,positif,synthetic_demo
+U0027,T03,Pasar Demangan,"Catatan dari koki: Harga di Pasar Demangan hemat, cocok untuk belanja mingguan. Itu catatan kami.",harga,positif,synthetic_demo
+U0028,T03,Pasar Demangan,Catatan dari koki: Biaya belanja di Pasar Demangan masih terjangkau untuk dapur kami. Perlu ditinjau ulang.,harga,positif,synthetic_demo
+U0029,T03,Pasar Demangan,Catatan dari koki: Antar pesanan lambat saat jam sibuk. Itu catatan kami.,pengiriman,negatif,synthetic_demo
+U0030,T03,Pasar Demangan,Harga daging kambing di Pasar Demangan murah dan wajar dibanding toko lain. Perlu ditinjau ulang.,harga,positif,synthetic_demo
+U0031,T04,Pasar Giwangan,Catatan dari koki: Harga bawang merah di Pasar Giwangan fluktuatif dan cenderung tinggi.,harga,negatif,synthetic_demo
+U0032,T04,Pasar Giwangan,Sudah langganan setahun. Harga beras basmati di Pasar Giwangan fluktuatif dan cenderung tinggi.,harga,negatif,synthetic_demo
+U0033,T04,Pasar Giwangan,"Menurut staf dapur kami, Kualitas santan dari Pasar Giwangan segar dan bersih.",kualitas,positif,synthetic_demo
+U0034,T04,Pasar Giwangan,"Catatan dari koki: Pasokan dari Pasar Giwangan telat dua hari, dapur sempat kosong. Perlu ditinjau ulang.",pengiriman,negatif,synthetic_demo
+U0035,T04,Pasar Giwangan,Catatan dari koki: Kualitas beras basmati dari Pasar Giwangan segar dan bersih. Perlu ditinjau ulang.,kualitas,positif,synthetic_demo
+U0036,T04,Pasar Giwangan,Catatan dari koki: Ongkos belanja di Pasar Giwangan mencekik saat akhir bulan. Itu catatan kami.,harga,negatif,synthetic_demo
+U0037,T04,Pasar Giwangan,Catatan dari koki: Kualitas cabai dari Pasar Giwangan segar dan bersih. Itu catatan kami.,kualitas,positif,synthetic_demo
+U0038,T04,Pasar Giwangan,Sudah langganan setahun. Harga di Pasar Giwangan terasa mahal dan sering naik tanpa pemberitahuan.,harga,negatif,synthetic_demo
+U0039,T04,Pasar Giwangan,Catatan dari koki: Pilihan bahan di Pasar Giwangan kurang lengkap. Perlu ditinjau ulang.,kelengkapan,negatif,synthetic_demo
+U0040,T04,Pasar Giwangan,Harga di Pasar Giwangan terasa mahal dan sering naik tanpa pemberitahuan.,harga,negatif,synthetic_demo
+U0041,T05,Pasar Kotagede,Sudah langganan setahun. Variasi barang di Pasar Kotagede banyak pilihan.,kelengkapan,positif,synthetic_demo
+U0042,T05,Pasar Kotagede,Catatan dari koki: Pengiriman dari Pasar Kotagede cepat dan tepat waktu. Perlu ditinjau ulang.,pengiriman,positif,synthetic_demo
+U0043,T05,Pasar Kotagede,Sudah langganan setahun. Komunikasi dengan Pasar Kotagede kasar saat kami komplain.,pelayanan,negatif,synthetic_demo
+U0044,T05,Pasar Kotagede,Catatan dari koki: Antar pesanan dari Pasar Kotagede lancar dan tidak pernah molor.,pengiriman,positif,synthetic_demo
+U0045,T05,Pasar Kotagede,Barang yang dikirim Pasar Kotagede bagus dan layak dipakai. Perlu ditinjau ulang.,kualitas,positif,synthetic_demo
+U0046,T05,Pasar Kotagede,Sudah langganan setahun. Pengiriman dari Pasar Kotagede cepat dan tepat waktu.,pengiriman,positif,synthetic_demo
+U0047,T05,Pasar Kotagede,Catatan dari koki: Pelayanan di Pasar Kotagede lambat dan kurang ramah. Itu catatan kami.,pelayanan,negatif,synthetic_demo
+U0048,T05,Pasar Kotagede,"Menurut staf dapur kami, Harga di Pasar Kotagede hemat, cocok untuk belanja mingguan.",harga,positif,synthetic_demo
+U0049,T05,Pasar Kotagede,Antar pesanan dari Pasar Kotagede lancar dan tidak pernah molor. Itu catatan kami.,pengiriman,positif,synthetic_demo
+U0050,T05,Pasar Kotagede,"Menurut staf dapur kami, Variasi barang di Pasar Kotagede banyak pilihan. Perlu ditinjau ulang.",kelengkapan,positif,synthetic_demo
+U0051,T06,Pasar Prawirotaman,"Menurut staf dapur kami, Stok di Pasar Prawirotaman lengkap, hampir semua kebutuhan ada.",kelengkapan,positif,synthetic_demo
+U0052,T06,Pasar Prawirotaman,"Menurut staf dapur kami, Harga minyak samin di Pasar Prawirotaman murah dan wajar dibanding toko lain. Semoga makin baik.",harga,positif,synthetic_demo
+U0053,T06,Pasar Prawirotaman,Sudah langganan setahun. Harga telur di Pasar Prawirotaman murah dan wajar dibanding toko lain.,harga,positif,synthetic_demo
+U0054,T06,Pasar Prawirotaman,"Sudah langganan setahun. Pesanan dikirim pagi, pasokan datang sesuai jadwal. Semoga makin baik.",pengiriman,positif,synthetic_demo
+U0055,T06,Pasar Prawirotaman,Catatan dari koki: Komunikasi dengan Pasar Prawirotaman sopan dan membantu. Semoga makin baik.,pelayanan,positif,synthetic_demo
+U0056,T06,Pasar Prawirotaman,"Sudah langganan setahun. Harga di Pasar Prawirotaman hemat, cocok untuk belanja mingguan. Perlu ditinjau ulang.",harga,positif,synthetic_demo
+U0057,T06,Pasar Prawirotaman,"Menurut staf dapur kami, Stok di Pasar Prawirotaman lengkap, hampir semua kebutuhan ada. Itu catatan kami.",kelengkapan,positif,synthetic_demo
+U0058,T06,Pasar Prawirotaman,"Sudah langganan setahun. Mutu bahan di Pasar Prawirotaman konsisten, jarang ada yang cacat. Perlu ditinjau ulang.",kualitas,positif,synthetic_demo
+U0059,T06,Pasar Prawirotaman,Catatan dari koki: Kualitas minyak samin dari Pasar Prawirotaman segar dan bersih.,kualitas,positif,synthetic_demo
+U0060,T06,Pasar Prawirotaman,Biaya belanja di Pasar Prawirotaman masih terjangkau untuk dapur kami. Semoga makin baik.,harga,positif,synthetic_demo
+U0061,T07,Pasar Terban,"Harga di Pasar Terban hemat, cocok untuk belanja mingguan. Semoga makin baik.",harga,positif,synthetic_demo
+U0062,T07,Pasar Terban,Catatan dari koki: Pilihan bahan di Pasar Terban lengkap dan selalu tersedia. Semoga makin baik.,kelengkapan,positif,synthetic_demo
+U0063,T07,Pasar Terban,Biaya belanja di Pasar Terban masih terjangkau untuk dapur kami. Semoga makin baik.,harga,positif,synthetic_demo
+U0064,T07,Pasar Terban,Komunikasi dengan Pasar Terban sopan dan membantu. Perlu ditinjau ulang.,pelayanan,positif,synthetic_demo
+U0065,T07,Pasar Terban,Sudah langganan setahun. Respon dari Pasar Terban cepat tanggap saat kami tanya stok. Perlu ditinjau ulang.,pelayanan,positif,synthetic_demo
+U0066,T07,Pasar Terban,Catatan dari koki: Respon dari Pasar Terban cepat tanggap saat kami tanya stok. Semoga makin baik.,pelayanan,positif,synthetic_demo
+U0067,T07,Pasar Terban,Harga ketumbar di Pasar Terban murah dan wajar dibanding toko lain. Perlu ditinjau ulang.,harga,positif,synthetic_demo
+U0068,T07,Pasar Terban,"Catatan dari koki: Stok di Pasar Terban lengkap, hampir semua kebutuhan ada. Semoga makin baik.",kelengkapan,positif,synthetic_demo
+U0069,T07,Pasar Terban,Variasi barang di Pasar Terban banyak pilihan. Itu catatan kami.,kelengkapan,positif,synthetic_demo
+U0070,T07,Pasar Terban,"Menurut staf dapur kami, Komunikasi dengan Pasar Terban sopan dan membantu. Perlu ditinjau ulang.",pelayanan,positif,synthetic_demo
+U0071,T08,Pasar Sentul,"Menurut staf dapur kami, Biaya belanja di Pasar Sentul masih terjangkau untuk dapur kami. Semoga makin baik.",harga,positif,synthetic_demo
+U0072,T08,Pasar Sentul,Sudah langganan setahun. Variasi barang di Pasar Sentul banyak pilihan. Itu catatan kami.,kelengkapan,positif,synthetic_demo
+U0073,T08,Pasar Sentul,Komunikasi dengan Pasar Sentul kasar saat kami komplain. Semoga makin baik.,pelayanan,negatif,synthetic_demo
+U0074,T08,Pasar Sentul,Antar pesanan lambat saat jam sibuk.,pengiriman,negatif,synthetic_demo
+U0075,T08,Pasar Sentul,"Catatan dari koki: Stok di Pasar Sentul lengkap, hampir semua kebutuhan ada. Semoga makin baik.",kelengkapan,positif,synthetic_demo
+U0076,T08,Pasar Sentul,Catatan dari koki: Variasi barang di Pasar Sentul banyak pilihan. Perlu ditinjau ulang.,kelengkapan,positif,synthetic_demo
+U0077,T08,Pasar Sentul,Sudah langganan setahun. Biaya belanja di Pasar Sentul masih terjangkau untuk dapur kami. Itu catatan kami.,harga,positif,synthetic_demo
+U0078,T08,Pasar Sentul,"Menurut staf dapur kami, Admin Pasar Sentul sulit dihubungi dan tidak responsif. Semoga makin baik.",pelayanan,negatif,synthetic_demo
+U0079,T08,Pasar Sentul,"Catatan dari koki: Pasokan dari Pasar Sentul telat dua hari, dapur sempat kosong. Semoga makin baik.",pengiriman,negatif,synthetic_demo
+U0080,T08,Pasar Sentul,"Sudah langganan setahun. Kondisi barang dari Pasar Sentul jelek, beberapa rusak saat diterima. Semoga makin baik.",kualitas,negatif,synthetic_demo
+U0081,T09,Pasar Lempuyangan,Sudah langganan setahun. Pelayanan admin Pasar Lempuyangan ramah dan responsif. Itu catatan kami.,pelayanan,positif,synthetic_demo
+U0082,T09,Pasar Lempuyangan,"Menurut staf dapur kami, Kondisi barang dari Pasar Lempuyangan jelek, beberapa rusak saat diterima.",kualitas,negatif,synthetic_demo
+U0083,T09,Pasar Lempuyangan,Catatan dari koki: Bawang dari Pasar Lempuyangan sering layu dan berbau.,kualitas,negatif,synthetic_demo
+U0084,T09,Pasar Lempuyangan,Catatan dari koki: Komunikasi dengan Pasar Lempuyangan sopan dan membantu.,pelayanan,positif,synthetic_demo
+U0085,T09,Pasar Lempuyangan,Catatan dari koki: Pengiriman dari Pasar Lempuyangan cepat dan tepat waktu. Semoga makin baik.,pengiriman,positif,synthetic_demo
+U0086,T09,Pasar Lempuyangan,Catatan dari koki: Biaya belanja di Pasar Lempuyangan masih terjangkau untuk dapur kami. Perlu ditinjau ulang.,harga,positif,synthetic_demo
+U0087,T09,Pasar Lempuyangan,Catatan dari koki: Antar pesanan dari Pasar Lempuyangan lancar dan tidak pernah molor. Semoga makin baik.,pengiriman,positif,synthetic_demo
+U0088,T09,Pasar Lempuyangan,Stok di Pasar Lempuyangan sering kosong dan tidak lengkap. Itu catatan kami.,kelengkapan,negatif,synthetic_demo
+U0089,T09,Pasar Lempuyangan,"Sudah langganan setahun. Kondisi barang dari Pasar Lempuyangan jelek, beberapa rusak saat diterima. Semoga makin baik.",kualitas,negatif,synthetic_demo
+U0090,T09,Pasar Lempuyangan,Catatan dari koki: Respon dari Pasar Lempuyangan cepat tanggap saat kami tanya stok. Perlu ditinjau ulang.,pelayanan,positif,synthetic_demo
+U0091,T10,Manna Kampus (Mirota Kampus) Terban,"Menurut staf dapur kami, Kualitas kunyit dari Manna Kampus (Mirota Kampus) Terban segar dan bersih. Semoga makin baik.",kualitas,positif,synthetic_demo
+U0092,T10,Manna Kampus (Mirota Kampus) Terban,Antar pesanan lambat saat jam sibuk.,pengiriman,negatif,synthetic_demo
+U0093,T10,Manna Kampus (Mirota Kampus) Terban,Pilihan bahan di Manna Kampus (Mirota Kampus) Terban lengkap dan selalu tersedia. Semoga makin baik.,kelengkapan,positif,synthetic_demo
+U0094,T10,Manna Kampus (Mirota Kampus) Terban,Sudah langganan setahun. Antar pesanan lambat saat jam sibuk.,pengiriman,negatif,synthetic_demo
+U0095,T10,Manna Kampus (Mirota Kampus) Terban,Sudah langganan setahun. Biaya belanja di Manna Kampus (Mirota Kampus) Terban masih terjangkau untuk dapur kami.,harga,positif,synthetic_demo
+U0096,T10,Manna Kampus (Mirota Kampus) Terban,"Catatan dari koki: Harga di Manna Kampus (Mirota Kampus) Terban hemat, cocok untuk belanja mingguan. Semoga makin baik.",harga,positif,synthetic_demo
+U0097,T10,Manna Kampus (Mirota Kampus) Terban,Komunikasi dengan Manna Kampus (Mirota Kampus) Terban kasar saat kami komplain. Perlu ditinjau ulang.,pelayanan,negatif,synthetic_demo
+U0098,T10,Manna Kampus (Mirota Kampus) Terban,Sudah langganan setahun. Pilihan bahan di Manna Kampus (Mirota Kampus) Terban lengkap dan selalu tersedia. Itu catatan kami.,kelengkapan,positif,synthetic_demo
+U0099,T10,Manna Kampus (Mirota Kampus) Terban,Catatan dari koki: Biaya belanja di Manna Kampus (Mirota Kampus) Terban masih terjangkau untuk dapur kami. Perlu ditinjau ulang.,harga,positif,synthetic_demo
+U0100,T10,Manna Kampus (Mirota Kampus) Terban,Catatan dari koki: Kualitas daging kambing dari Manna Kampus (Mirota Kampus) Terban segar dan bersih. Itu catatan kami.,kualitas,positif,synthetic_demo
+U0101,T11,Pamella Swalayan Kusumanegara,"Catatan dari koki: Mutu bahan di Pamella Swalayan Kusumanegara konsisten, jarang ada yang cacat. Itu catatan kami.",kualitas,positif,synthetic_demo
+U0102,T11,Pamella Swalayan Kusumanegara,Sudah langganan setahun. Antar pesanan dari Pamella Swalayan Kusumanegara lancar dan tidak pernah molor. Perlu ditinjau ulang.,pengiriman,positif,synthetic_demo
+U0103,T11,Pamella Swalayan Kusumanegara,Ongkos belanja di Pamella Swalayan Kusumanegara mencekik saat akhir bulan. Itu catatan kami.,harga,negatif,synthetic_demo
+U0104,T11,Pamella Swalayan Kusumanegara,Barang yang dikirim Pamella Swalayan Kusumanegara bagus dan layak dipakai. Perlu ditinjau ulang.,kualitas,positif,synthetic_demo
+U0105,T11,Pamella Swalayan Kusumanegara,"Persediaan di Pamella Swalayan Kusumanegara terbatas, beberapa bahan tidak tersedia. Perlu ditinjau ulang.",kelengkapan,negatif,synthetic_demo
+U0106,T11,Pamella Swalayan Kusumanegara,Catatan dari koki: Komunikasi dengan Pamella Swalayan Kusumanegara sopan dan membantu. Perlu ditinjau ulang.,pelayanan,positif,synthetic_demo
+U0107,T11,Pamella Swalayan Kusumanegara,Sudah langganan setahun. Respon dari Pamella Swalayan Kusumanegara cepat tanggap saat kami tanya stok. Semoga makin baik.,pelayanan,positif,synthetic_demo
+U0108,T11,Pamella Swalayan Kusumanegara,Sudah langganan setahun. Harga di Pamella Swalayan Kusumanegara terasa mahal dan sering naik tanpa pemberitahuan. Perlu ditinjau ulang.,harga,negatif,synthetic_demo
+U0109,T11,Pamella Swalayan Kusumanegara,Barang yang dikirim Pamella Swalayan Kusumanegara bagus dan layak dipakai. Perlu ditinjau ulang.,kualitas,positif,synthetic_demo
+U0110,T11,Pamella Swalayan Kusumanegara,"Menurut staf dapur kami, Komunikasi dengan Pamella Swalayan Kusumanegara sopan dan membantu. Perlu ditinjau ulang.",pelayanan,positif,synthetic_demo
+U0111,T12,Super Indo Urip Sumoharjo,Catatan dari koki: Pelayanan admin Super Indo Urip Sumoharjo ramah dan responsif. Semoga makin baik.,pelayanan,positif,synthetic_demo
+U0112,T12,Super Indo Urip Sumoharjo,Pilihan bahan di Super Indo Urip Sumoharjo lengkap dan selalu tersedia. Itu catatan kami.,kelengkapan,positif,synthetic_demo
+U0113,T12,Super Indo Urip Sumoharjo,"Catatan dari koki: Stok di Super Indo Urip Sumoharjo lengkap, hampir semua kebutuhan ada. Semoga makin baik.",kelengkapan,positif,synthetic_demo
+U0114,T12,Super Indo Urip Sumoharjo,Catatan dari koki: Respon dari Super Indo Urip Sumoharjo cepat tanggap saat kami tanya stok.,pelayanan,positif,synthetic_demo
+U0115,T12,Super Indo Urip Sumoharjo,"Menurut staf dapur kami, Pelayanan admin Super Indo Urip Sumoharjo ramah dan responsif.",pelayanan,positif,synthetic_demo
+U0116,T12,Super Indo Urip Sumoharjo,"Catatan dari koki: Pasokan dari Super Indo Urip Sumoharjo telat dua hari, dapur sempat kosong. Itu catatan kami.",pengiriman,negatif,synthetic_demo
+U0117,T12,Super Indo Urip Sumoharjo,Sudah langganan setahun. Variasi barang di Super Indo Urip Sumoharjo banyak pilihan. Perlu ditinjau ulang.,kelengkapan,positif,synthetic_demo
+U0118,T12,Super Indo Urip Sumoharjo,"Menurut staf dapur kami, Kualitas bawang merah dari Super Indo Urip Sumoharjo segar dan bersih.",kualitas,positif,synthetic_demo
+U0119,T12,Super Indo Urip Sumoharjo,Sudah langganan setahun. Ongkos belanja di Super Indo Urip Sumoharjo mencekik saat akhir bulan. Semoga makin baik.,harga,negatif,synthetic_demo
+U0120,T12,Super Indo Urip Sumoharjo,Catatan dari koki: Pengiriman sering terlambat dan molor dari jadwal. Semoga makin baik.,pengiriman,negatif,synthetic_demo
+U0121,T13,Indogrosir Yogyakarta,Sudah langganan setahun. Pilihan bahan di Indogrosir Yogyakarta kurang lengkap.,kelengkapan,negatif,synthetic_demo
+U0122,T13,Indogrosir Yogyakarta,Sudah langganan setahun. Pengiriman dari Indogrosir Yogyakarta cepat dan tepat waktu. Perlu ditinjau ulang.,pengiriman,positif,synthetic_demo
+U0123,T13,Indogrosir Yogyakarta,"Menurut staf dapur kami, Biaya belanja di Indogrosir Yogyakarta masih terjangkau untuk dapur kami.",harga,positif,synthetic_demo
+U0124,T13,Indogrosir Yogyakarta,"Menurut staf dapur kami, Kualitas bahan di Indogrosir Yogyakarta kurang konsisten, kadang ada yang busuk. Semoga makin baik.",kualitas,negatif,synthetic_demo
+U0125,T13,Indogrosir Yogyakarta,Catatan dari koki: Komunikasi dengan Indogrosir Yogyakarta sopan dan membantu. Perlu ditinjau ulang.,pelayanan,positif,synthetic_demo
+U0126,T13,Indogrosir Yogyakarta,Catatan dari koki: Bawang dari Indogrosir Yogyakarta sering layu dan berbau.,kualitas,negatif,synthetic_demo
+U0127,T13,Indogrosir Yogyakarta,Sudah langganan setahun. Stok di Indogrosir Yogyakarta sering kosong dan tidak lengkap. Perlu ditinjau ulang.,kelengkapan,negatif,synthetic_demo
+U0128,T13,Indogrosir Yogyakarta,Catatan dari koki: Harga daging kambing di Indogrosir Yogyakarta murah dan wajar dibanding toko lain. Itu catatan kami.,harga,positif,synthetic_demo
+U0129,T13,Indogrosir Yogyakarta,Pilihan bahan di Indogrosir Yogyakarta kurang lengkap.,kelengkapan,negatif,synthetic_demo
+U0130,T13,Indogrosir Yogyakarta,"Menurut staf dapur kami, Persediaan di Indogrosir Yogyakarta terbatas, beberapa bahan tidak tersedia.",kelengkapan,negatif,synthetic_demo
+U0131,T14,Toko Jazirah,"Menurut staf dapur kami, Antar pesanan lambat saat jam sibuk. Perlu ditinjau ulang.",pengiriman,negatif,synthetic_demo
+U0132,T14,Toko Jazirah,"Menurut staf dapur kami, Antar pesanan lambat saat jam sibuk. Itu catatan kami.",pengiriman,negatif,synthetic_demo
+U0133,T14,Toko Jazirah,"Menurut staf dapur kami, Pilihan bahan di Toko Jazirah lengkap dan selalu tersedia.",kelengkapan,positif,synthetic_demo
+U0134,T14,Toko Jazirah,"Catatan dari koki: Pasokan dari Toko Jazirah telat dua hari, dapur sempat kosong.",pengiriman,negatif,synthetic_demo
+U0135,T14,Toko Jazirah,Catatan dari koki: Harga minyak samin di Toko Jazirah murah dan wajar dibanding toko lain. Semoga makin baik.,harga,positif,synthetic_demo
+U0136,T14,Toko Jazirah,"Catatan dari koki: Mutu bahan di Toko Jazirah konsisten, jarang ada yang cacat. Semoga makin baik.",kualitas,positif,synthetic_demo
+U0137,T14,Toko Jazirah,"Menurut staf dapur kami, Komunikasi dengan Toko Jazirah kasar saat kami komplain. Itu catatan kami.",pelayanan,negatif,synthetic_demo
+U0138,T14,Toko Jazirah,Biaya belanja di Toko Jazirah masih terjangkau untuk dapur kami. Perlu ditinjau ulang.,harga,positif,synthetic_demo
+U0139,T14,Toko Jazirah,Catatan dari koki: Pengiriman sering terlambat dan molor dari jadwal. Perlu ditinjau ulang.,pengiriman,negatif,synthetic_demo
+U0140,T14,Toko Jazirah,Catatan dari koki: Barang yang dikirim Toko Jazirah bagus dan layak dipakai. Perlu ditinjau ulang.,kualitas,positif,synthetic_demo
+U0141,T15,Toko Nur Abidin,Pelayanan di Toko Nur Abidin lambat dan kurang ramah. Perlu ditinjau ulang.,pelayanan,negatif,synthetic_demo
+U0142,T15,Toko Nur Abidin,"Menurut staf dapur kami, Kualitas bahan di Toko Nur Abidin kurang konsisten, kadang ada yang busuk.",kualitas,negatif,synthetic_demo
+U0143,T15,Toko Nur Abidin,Sudah langganan setahun. Bawang dari Toko Nur Abidin sering layu dan berbau. Itu catatan kami.,kualitas,negatif,synthetic_demo
+U0144,T15,Toko Nur Abidin,"Sudah langganan setahun. Kualitas bahan di Toko Nur Abidin kurang konsisten, kadang ada yang busuk. Itu catatan kami.",kualitas,negatif,synthetic_demo
+U0145,T15,Toko Nur Abidin,Sudah langganan setahun. Harga minyak samin di Toko Nur Abidin fluktuatif dan cenderung tinggi. Itu catatan kami.,harga,negatif,synthetic_demo
+U0146,T15,Toko Nur Abidin,Sudah langganan setahun. Pengiriman sering terlambat dan molor dari jadwal. Itu catatan kami.,pengiriman,negatif,synthetic_demo
+U0147,T15,Toko Nur Abidin,Sudah langganan setahun. Komunikasi dengan Toko Nur Abidin kasar saat kami komplain. Perlu ditinjau ulang.,pelayanan,negatif,synthetic_demo
+U0148,T15,Toko Nur Abidin,Sudah langganan setahun. Bawang dari Toko Nur Abidin sering layu dan berbau. Semoga makin baik.,kualitas,negatif,synthetic_demo
+U0149,T15,Toko Nur Abidin,"Menurut staf dapur kami, Pelayanan di Toko Nur Abidin lambat dan kurang ramah. Semoga makin baik.",pelayanan,negatif,synthetic_demo
+U0150,T15,Toko Nur Abidin,"Sudah langganan setahun. Kondisi barang dari Toko Nur Abidin jelek, beberapa rusak saat diterima. Perlu ditinjau ulang.",kualitas,negatif,synthetic_demo
+U0151,T16,Kavaa-na,Catatan dari koki: Pengiriman dari Kavaa-na cepat dan tepat waktu. Itu catatan kami.,pengiriman,positif,synthetic_demo
+U0152,T16,Kavaa-na,Komunikasi dengan Kavaa-na kasar saat kami komplain. Perlu ditinjau ulang.,pelayanan,negatif,synthetic_demo
+U0153,T16,Kavaa-na,Pilihan bahan di Kavaa-na kurang lengkap. Itu catatan kami.,kelengkapan,negatif,synthetic_demo
+U0154,T16,Kavaa-na,Sudah langganan setahun. Harga daging kambing di Kavaa-na fluktuatif dan cenderung tinggi. Itu catatan kami.,harga,negatif,synthetic_demo
+U0155,T16,Kavaa-na,"Menurut staf dapur kami, Komunikasi dengan Kavaa-na kasar saat kami komplain. Semoga makin baik.",pelayanan,negatif,synthetic_demo
+U0156,T16,Kavaa-na,"Sudah langganan setahun. Kualitas bahan di Kavaa-na kurang konsisten, kadang ada yang busuk. Semoga makin baik.",kualitas,negatif,synthetic_demo
+U0157,T16,Kavaa-na,"Kualitas bahan di Kavaa-na kurang konsisten, kadang ada yang busuk. Perlu ditinjau ulang.",kualitas,negatif,synthetic_demo
+U0158,T16,Kavaa-na,Sudah langganan setahun. Bawang dari Kavaa-na sering layu dan berbau. Perlu ditinjau ulang.,kualitas,negatif,synthetic_demo
+U0159,T16,Kavaa-na,"Sudah langganan setahun. Kualitas bahan di Kavaa-na kurang konsisten, kadang ada yang busuk. Itu catatan kami.",kualitas,negatif,synthetic_demo
+U0160,T16,Kavaa-na,"Menurut staf dapur kami, Pesanan dikirim pagi, pasokan datang sesuai jadwal. Perlu ditinjau ulang.",pengiriman,positif,synthetic_demo

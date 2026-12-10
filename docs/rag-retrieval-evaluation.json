@@ -1,0 +1,132 @@
+[
+  {
+    "question": "spesifikasi beras basmati",
+    "expected_source_id": "bahan:B001",
+    "top1": "penawaran:T01:B001",
+    "top5": [
+      "penawaran:T01:B001",
+      "bahan:B001",
+      "penawaran:T13:B001",
+      "bahan:B002",
+      "penawaran:T15:B001"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "alias kapulaga hijau",
+    "expected_source_id": "bahan:B006",
+    "top1": "bahan:B006",
+    "top5": [
+      "bahan:B006",
+      "penawaran:T01:B006",
+      "penawaran:T14:B006",
+      "bahan:B007",
+      "penawaran:T15:B006"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "bahan minyak samin",
+    "expected_source_id": "bahan:B022",
+    "top1": "bahan:B022",
+    "top5": [
+      "bahan:B022",
+      "resep:R019",
+      "penawaran:T01:B022",
+      "resep:R001",
+      "resep:R002"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "resep nasi kebuli kambing",
+    "expected_source_id": "resep:R001",
+    "top1": "resep:R001",
+    "top5": [
+      "resep:R001",
+      "resep:R018",
+      "resep:R004",
+      "resep:R019",
+      "resep:R003"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "komposisi nasi mandhi ayam",
+    "expected_source_id": "resep:R002",
+    "top1": "resep:R002",
+    "top5": [
+      "resep:R002",
+      "resep:R019",
+      "resep:R003",
+      "bahan:B005",
+      "resep:R001"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "resep roti maryam",
+    "expected_source_id": "resep:R011",
+    "top1": "resep:R011",
+    "top5": [
+      "resep:R011",
+      "bahan:B056",
+      "resep:R016",
+      "resep:R020",
+      "resep:R001"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "resep falafel",
+    "expected_source_id": "resep:R008",
+    "top1": "resep:R008",
+    "top5": [
+      "resep:R008",
+      "resep:R001",
+      "resep:R011",
+      "resep:R015",
+      "resep:R017"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "alamat Pasar Beringharjo",
+    "expected_source_id": "toko:T01",
+    "top1": "toko:T01",
+    "top5": [
+      "toko:T01",
+      "toko:T05",
+      "toko:T02",
+      "toko:T09",
+      "toko:T07"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "alamat Pasar Kranggan",
+    "expected_source_id": "toko:T02",
+    "top1": "toko:T02",
+    "top5": [
+      "toko:T02",
+      "toko:T05",
+      "toko:T09",
+      "toko:T07",
+      "toko:T03"
+    ],
+    "hit_at_5": true
+  },
+  {
+    "question": "harga beras basmati di Pasar Beringharjo",
+    "expected_source_id": "penawaran:T01:B001",
+    "top1": "penawaran:T01:B001",
+    "top5": [
+      "penawaran:T01:B001",
+      "penawaran:T13:B001",
+      "penawaran:T14:B001",
+      "bahan:B001",
+      "penawaran:T15:B001"
+    ],
+    "hit_at_5": true
+  }
+]

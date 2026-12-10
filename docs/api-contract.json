@@ -1,0 +1,2044 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sultaf Gen AI Service API",
+    "version": "0.7.0",
+    "description": "Usulan kontrak FastAPI milik Oktavian untuk Express, disusun dari Tech Stack Master Plan A26-CS130. Perlu persetujuan Gurat sebelum final. Layanan ini tidak menyimpan transaksi pengadaan."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "FastAPI lokal; URL deploy diatur lewat GENAI_SERVICE_URL."
+    }
+  ],
+  "security": [
+    {
+      "ServiceToken": []
+    }
+  ],
+  "paths": {
+    "/api/v1/procurement/generate": {
+      "post": {
+        "operationId": "generateProcurementDraft",
+        "summary": "Ubah kebutuhan koki menjadi draft belanja terstruktur",
+        "description": "Express mengirim snapshot katalog, resep terkurasi DS, dan penawaran supplier. AI tidak boleh mengarang ID, gramasi resep, harga, atau toko. Koki meninjau draft sebelum Express menyimpan permintaan. Maksimum 15 detik; UI menyediakan input manual saat gagal.",
+        "tags": [
+          "Procurement"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRequest"
+              },
+              "example": {
+                "message": "Siapkan bahan Nasi Mandhi untuk 20 porsi besok",
+                "catalog": [
+                  {
+                    "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+                    "nama_bahan": "Kapulaga",
+                    "satuan": "g",
+                    "spesifikasi": "Kapulaga hijau utuh"
+                  }
+                ],
+                "recipes": [
+                  {
+                    "recipe_id": "nasi-mandhi",
+                    "menu_name": "Nasi Mandhi",
+                    "base_portions": 10,
+                    "ingredients": [
+                      {
+                        "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+                        "quantity": 25,
+                        "unit": "g"
+                      }
+                    ]
+                  }
+                ],
+                "supplier_offers": [
+                  {
+                    "id_toko": "a5ddaaae-d284-4dfd-8c07-3086b7df55fb",
+                    "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+                    "nama_toko": "Toko Rempah A",
+                    "unit": "g",
+                    "price_per_unit_idr": 300,
+                    "available": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Draft atau alasan klarifikasi; bukan transaksi tersimpan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateResponse"
+                },
+                "example": {
+                  "outcome": "draft_ready",
+                  "intent": "procurement_request",
+                  "assistant_message": "Tinjau bahan, jumlah, toko, dan biaya sebelum mengirim.",
+                  "draft_items": [
+                    {
+                      "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+                      "quantity": 50,
+                      "unit": "g",
+                      "id_toko": "a5ddaaae-d284-4dfd-8c07-3086b7df55fb",
+                      "estimated_cost_idr": 15000,
+                      "source_recipe_id": "nasi-mandhi",
+                      "note": ""
+                    }
+                  ],
+                  "unmatched_mentions": [],
+                  "source_catalog_ids": [
+                    "6d6f6a76-82aa-4f0b-a035-b2585920b243"
+                  ],
+                  "total_estimated_cost_idr": 15000,
+                  "generation_mode": "gemini"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/Timeout"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/intent/route": {
+      "post": {
+        "operationId": "routeIntent",
+        "summary": "Klasifikasikan empat intent dan tandai pesan di luar konteks",
+        "description": "Empat label sesuai Tech Stack Master Plan. Untuk pesan di luar konteks, in_scope=false dan intent=null.",
+        "tags": [
+          "Intent"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              },
+              "example": {
+                "message": "Kapulaga habis di dapur"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Intent berhasil diklasifikasikan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntentResponse"
+                },
+                "example": {
+                  "in_scope": true,
+                  "intent": "urgent_stockout",
+                  "confidence": 0.91
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "504": {
+            "$ref": "#/components/responses/Timeout"
+          }
+        }
+      }
+    },
+    "/api/v1/sentiment/analyze": {
+      "post": {
+        "operationId": "analyzeSentiment",
+        "summary": "Analisis sentimen ulasan bahan atau menu",
+        "description": "Model dua kelas (TF-IDF + Logistic Regression) dari ulasan sintetis. 503 bila artefak belum ada.",
+        "tags": [
+          "Sentiment"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              },
+              "example": {
+                "message": "Aroma kapulaga dari supplier ini bagus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Intent berhasil diklasifikasikan.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentimentResponse"
+                },
+                "example": {
+                  "label": "positive",
+                  "confidence": 0.86
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable",
+            "description": "Artefak model sentimen belum tersedia"
+          },
+          "504": {
+            "$ref": "#/components/responses/Timeout"
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/search": {
+      "post": {
+        "operationId": "searchKnowledge",
+        "summary": "Cari sumber dataset sintetis dan dokumen knowledge draft dengan BM25 + Chroma",
+        "tags": [
+          "Knowledge"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Hasil retrieval dengan source ID; belum menghasilkan jawaban RAG.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "results",
+                    "data_label"
+                  ],
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "source_id",
+                          "source_type",
+                          "content",
+                          "score"
+                        ],
+                        "properties": {
+                          "source_id": {
+                            "type": "string"
+                          },
+                          "source_type": {
+                            "type": "string",
+                            "enum": [
+                              "catalog",
+                              "recipe",
+                              "supplier",
+                              "knowledge"
+                            ]
+                          },
+                          "content": {
+                            "type": "string"
+                          },
+                          "score": {
+                            "type": "number"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "draft",
+                              "approved",
+                              "synthetic"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "data_label": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Request tidak valid"
+          },
+          "503": {
+            "description": "Layanan tidak tersedia"
+          }
+        }
+      }
+    },
+    "/api/v1/chat/respond": {
+      "post": {
+        "operationId": "respondToChat",
+        "summary": "Router chat untuk draft belanja dan jawaban berbasis sumber",
+        "description": "Express memanggil endpoint ini. Untuk demo sintetis tanpa context, AE_USE_SYNTHETIC_DEMO=1 harus diaktifkan secara eksplisit. Jawaban sumber merujuk source_id; tugas/pembelian tetap perlu konfirmasi manusia. data_label membedakan data demo dan context caller.",
+        "tags": [
+          "Chat"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Hasil chat, draft opsional, dan source IDs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "description": "Korelasi respons dengan audit log AE",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Request tidak valid"
+          },
+          "503": {
+            "description": "Layanan tidak tersedia"
+          }
+        }
+      }
+    },
+    "/api/v1/chat/logs": {
+      "get": {
+        "operationId": "getChatLogs",
+        "summary": "Baca metadata audit chat terbaru",
+        "description": "Hanya untuk backend dengan X-Service-Token. Tidak menyimpan pesan, jawaban, atau kredensial. Jangan panggil langsung dari browser FE.",
+        "tags": [
+          "Chat"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Log metadata terbaru",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatLogsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Limit tidak valid"
+          },
+          "503": {
+            "description": "Penyimpanan audit tidak tersedia"
+          }
+        }
+      }
+    },
+    "/api/v1/chat/misses": {
+      "get": {
+        "operationId": "getChatMisses",
+        "summary": "Baca jawaban yang perlu ditinjau",
+        "description": "Mencatat klarifikasi, jawaban di luar konteks, dan fallback. Teks pesan hanya disimpan bila GENAI_MISS_LOG_TEXT=1 atau AE_USE_SYNTHETIC_DEMO=1.",
+        "tags": [
+          "Chat"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar miss terbaru",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMissesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Limit tidak valid"
+          },
+          "503": {
+            "description": "Penyimpanan audit tidak tersedia"
+          }
+        }
+      }
+    },
+    "/api/v1/supplier/assess": {
+      "post": {
+        "operationId": "assessSuppliers",
+        "summary": "Skor aspek supplier berbobot",
+        "description": "Skor dihitung lokal dari ulasan sintetis; Gemini hanya menulis narasi dan angka yang tidak ada di payload ditolak. Bobot aspek dapat diatur caller.",
+        "tags": [
+          "Supplier"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierAssessRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Peringkat supplier dan narasi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierAssessResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Bobot atau parameter tidak valid"
+          },
+          "503": {
+            "description": "Data ulasan belum tersedia"
+          }
+        }
+      }
+    },
+    "/api/v1/supplier/recommend": {
+      "post": {
+        "operationId": "recommendSuppliers",
+        "summary": "Rekomendasi cepat supplier untuk satu bahan",
+        "description": "Menggabungkan harga penawaran valid dan skor aspek supplier. Angka dihitung lokal; keputusan pembelian tetap milik manusia.",
+        "tags": [
+          "Supplier"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierRecommendRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Opsi supplier terurut",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierRecommendResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Parameter tidak valid"
+          }
+        }
+      }
+    },
+    "/api/v1/actions/execute": {
+      "post": {
+        "operationId": "executeQuickAction",
+        "summary": "Jalankan quick action setelah konfirmasi",
+        "description": "Aksi dari quick_actions pada respons chat. confirmed=false ditolak; tiket sekali pakai dan kedaluwarsa. Tanpa kredensial Telegram, pengiriman hanya mock dengan preview.",
+        "tags": [
+          "Chat"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionExecuteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Hasil eksekusi aksi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Aksi tidak valid, kedaluwarsa, atau belum dikonfirmasi"
+          },
+          "429": {
+            "description": "Kuota permintaan dibatasi"
+          }
+        }
+      }
+    },
+    "/api/v1/assistant/interpret": {
+      "post": {
+        "operationId": "interpretAssistantMessage",
+        "summary": "Tulis ulang permintaan chat yang belum tertangani",
+        "tags": ["Chat"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/InterpretRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rute yang disarankan dan pertanyaan mandiri",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Interpretation" }
+              }
+            }
+          },
+          "401": { "description": "Token tidak valid" },
+          "422": { "description": "Request tidak valid" },
+          "429": { "description": "Kuota permintaan dibatasi" },
+          "503": { "description": "Token layanan belum dikonfigurasi" }
+        }
+      }
+    },
+    "/api/v1/assistant/knowledge": {
+      "post": {
+        "operationId": "answerAssistantKnowledge",
+        "summary": "Jawaban RAG dari katalog, resep, atau panduan",
+        "tags": ["Chat"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/KnowledgeSearchRequest" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Jawaban dengan sumber atau penjelasan bahwa sumber tidak ditemukan",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ChatResponse" } }
+            }
+          },
+          "401": { "description": "Token tidak valid" },
+          "422": { "description": "Request atau jenis sumber tidak valid" },
+          "429": { "description": "Kuota permintaan dibatasi" },
+          "503": { "description": "Token layanan belum dikonfigurasi" }
+        }
+      }
+    },
+    "/api/v1/assistant/turn": {
+      "post": {
+        "operationId": "assistantTurn",
+        "summary": "Satu giliran percakapan + state asisten",
+        "description": "State sesi (menu, porsi, tahap) disimpan di memori AE; Express tetap pemilik riwayat permanen. Jawaban memuat ringkasan konteks dan saran langkah berikutnya.",
+        "tags": [
+          "Chat"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Respons chat beserta state sesi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "": "#/components/schemas/AssistantTurnResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Request tidak valid"
+          },
+          "429": {
+            "description": "Kuota permintaan dibatasi"
+          }
+        }
+      }
+    },
+    "/api/v1/stock/forecast": {
+      "post": {
+        "operationId": "forecastStock",
+        "summary": "Proyeksi stok dan rekomendasi beli",
+        "description": "Model outflow dari histori sintetis; membandingkan moving average vs regresi linier dengan split waktu. Proyeksi mengasumsikan tanpa restock.",
+        "tags": [
+          "Inventory"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "": "#/components/schemas/StockForecastRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Proyeksi per bahan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "": "#/components/schemas/StockForecastResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token tidak valid"
+          },
+          "422": {
+            "description": "Parameter tidak valid"
+          },
+          "503": {
+            "description": "Histori stok belum tersedia"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ServiceToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Service-Token",
+        "description": "Rahasia server-to-server dari environment; tidak dikirim browser."
+      }
+    },
+    "schemas": {
+      "TextRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Trim spasi; tolak pesan kosong dengan 422."
+          }
+        }
+      },
+      "InterpretRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message"],
+        "properties": {
+          "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "routing_mode": { "type": "string", "enum": ["legacy", "actions"], "default": "legacy" },
+          "recent_requests": {
+            "type": "array",
+            "maxItems": 6,
+            "items": { "type": "string", "minLength": 1, "maxLength": 500 }
+          }
+        }
+      },
+      "Interpretation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["route"],
+        "properties": {
+          "route": {
+            "type": "string",
+            "enum": ["database", "purchase", "knowledge", "clarify", "out_of_scope", "unavailable"]
+          },
+          "message": { "type": "string", "maxLength": 1000, "default": "" },
+          "action": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["catalog", "available", "empty", "low", "stock", "menu_impact", "menu_list",
+              "supplier", "orders", "incoming", "usage", "draft", "knowledge", "forecast",
+              "menu_sales", "greeting", "telegram", "clarify", "out_of_scope", "unavailable"]
+          },
+          "source_type": { "type": "string", "nullable": true, "enum": ["catalog", "recipe", "knowledge"] }
+        }
+      },
+      "KnowledgeSearchRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "recipe",
+              "supplier",
+              "knowledge"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "approved",
+              "synthetic"
+            ]
+          }
+        }
+      },
+      "CatalogItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_bahan",
+          "nama_bahan",
+          "satuan"
+        ],
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "bahan_baku.id_bahan"
+          },
+          "nama_bahan": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "satuan": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "spesifikasi": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sebutan lain bahan dari katalog; opsional, untuk pencocokan teks."
+          }
+        }
+      },
+      "RecipeIngredient": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_bahan",
+          "quantity",
+          "unit"
+        ],
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        }
+      },
+      "Recipe": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recipe_id",
+          "menu_name",
+          "base_portions",
+          "ingredients"
+        ],
+        "properties": {
+          "recipe_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "menu_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "base_portions": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ingredients": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/RecipeIngredient"
+            }
+          }
+        }
+      },
+      "SupplierOffer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_toko",
+          "id_bahan",
+          "nama_toko",
+          "unit",
+          "price_per_unit_idr",
+          "available"
+        ],
+        "properties": {
+          "id_toko": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nama_toko": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "price_per_unit_idr": {
+            "type": "number",
+            "minimum": 0
+          },
+          "available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GenerateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message",
+          "catalog"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Instruksi koki, termasuk menu atau jumlah porsi bila relevan."
+          },
+          "catalog": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            },
+            "description": "Snapshot katalog aktif; id_bahan harus unik."
+          },
+          "recipes": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/Recipe"
+            },
+            "description": "Formula resep terkurasi DS; ingredient ID harus ada di katalog. Kosong bila belum tersedia."
+          },
+          "supplier_offers": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "$ref": "#/components/schemas/SupplierOffer"
+            },
+            "description": "Penawaran aktif dari database; ID bahan dan toko harus valid. Kosong bila belum tersedia."
+          }
+        }
+      },
+      "DraftItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_bahan",
+          "quantity",
+          "unit",
+          "id_toko",
+          "estimated_cost_idr",
+          "source_recipe_id",
+          "note"
+        ],
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Harus ada dalam catalog request."
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "nullable": true,
+            "description": "null bila jumlah belum jelas."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Satuan katalog setelah konversi yang valid."
+          },
+          "id_toko": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "null bila tidak ada offer cocok."
+          },
+          "estimated_cost_idr": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true,
+            "description": "null bila harga atau jumlah tidak tersedia."
+          },
+          "source_recipe_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "null bila tidak berasal dari resep."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "GenerateResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "generation_mode",
+          "intent",
+          "assistant_message",
+          "draft_items",
+          "unmatched_mentions",
+          "source_catalog_ids",
+          "total_estimated_cost_idr"
+        ],
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "draft_ready",
+              "needs_clarification",
+              "answered",
+              "out_of_scope"
+            ],
+            "description": "draft_ready hanya bila bahan dan jumlah jelas."
+          },
+          "generation_mode": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "deterministic_fallback",
+              "deepseek"
+            ],
+            "description": "Asal interpretasi. Gemini hanya memilih bahan atau resep; perhitungan tetap lokal."
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "procurement_request",
+              "supplier_inquiry",
+              "urgent_stockout",
+              "general_faq",
+              "inventory_status"
+            ],
+            "nullable": true,
+            "description": "null bila out_of_scope."
+          },
+          "assistant_message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "draft_items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DraftItem"
+            }
+          },
+          "unmatched_mentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_catalog_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "total_estimated_cost_idr": {
+            "type": "number",
+            "minimum": 0,
+            "nullable": true,
+            "description": "null bila satu atau lebih estimasi item tidak tersedia."
+          }
+        }
+      },
+      "IntentResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "in_scope",
+          "intent",
+          "confidence"
+        ],
+        "properties": {
+          "in_scope": {
+            "type": "boolean"
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "procurement_request",
+              "supplier_inquiry",
+              "urgent_stockout",
+              "general_faq",
+              "inventory_status"
+            ],
+            "nullable": true,
+            "description": "Wajib null bila in_scope=false."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "SentimentResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "confidence"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "UNAUTHORIZED",
+                  "VALIDATION_ERROR",
+                  "RATE_LIMITED",
+                  "SERVICE_UNAVAILABLE",
+                  "TIMEOUT"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          }
+        }
+      },
+      "ChatRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            }
+          },
+          "recipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recipe"
+            }
+          },
+          "supplier_offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplierOffer"
+            }
+          },
+          "has_active_draft": {
+            "type": "boolean",
+            "default": false
+          },
+          "session_id": {
+            "type": "string",
+            "nullable": true,
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "Kunci singkat untuk mengedit draft sebelumnya; Express tetap pemilik riwayat."
+          }
+        }
+      },
+      "ChatSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "score"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          }
+        }
+      },
+      "ChatResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome",
+          "intent",
+          "answer",
+          "sources",
+          "draft",
+          "generation_mode",
+          "data_label",
+          "request_id"
+        ],
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "draft_ready",
+              "needs_clarification",
+              "answered",
+              "out_of_scope"
+            ]
+          },
+          "intent": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "procurement_request",
+              "supplier_inquiry",
+              "urgent_stockout",
+              "general_faq",
+              "inventory_status"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatSource"
+            }
+          },
+          "draft": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GenerateResponse"
+              }
+            ],
+            "nullable": true
+          },
+          "generation_mode": {
+            "type": "string",
+            "enum": [
+              "deterministic_fallback",
+              "extractive_fallback",
+              "gemini",
+              "gemini_rag",
+              "no_source",
+              "rule",
+              "structured_data",
+              "deepseek"
+            ]
+          },
+          "data_label": {
+            "type": "string",
+            "enum": [
+              "none",
+              "synthetic_demo",
+              "caller_context"
+            ],
+            "description": "synthetic_demo hanya untuk data handoff demo; caller_context untuk katalog yang dikirim backend; none bila belum ada data."
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "ID dari server untuk menghubungkan respons dengan log AE."
+          },
+          "quick_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuickAction"
+            },
+            "default": [],
+            "description": "Tombol aksi yang hanya berjalan setelah pengguna mengonfirmasi."
+          }
+        }
+      },
+      "ChatLogEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "created_at",
+          "intent",
+          "outcome",
+          "generation_mode",
+          "source_ids",
+          "draft_item_count",
+          "latency_ms",
+          "http_status"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "intent": {
+            "type": "string",
+            "nullable": true
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "generation_mode": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "draft_item_count": {
+            "type": "integer"
+          },
+          "latency_ms": {
+            "type": "integer"
+          },
+          "http_status": {
+            "type": "integer"
+          }
+        }
+      },
+      "ChatLogsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "logs"
+        ],
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatLogEntry"
+            }
+          }
+        }
+      },
+      "QuickAction": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "requires_confirmation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "telegram_summary",
+              "supplier_assess",
+              "supplier_recommend"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "requires_confirmation": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "ActionExecuteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ActionResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "kind",
+          "status",
+          "detail"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "mocked",
+              "failed",
+              "completed"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          }
+        }
+      },
+      "AspectBreakdown": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mentions",
+          "score",
+          "weight",
+          "weighted"
+        ],
+        "properties": {
+          "mentions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "score": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "weighted": {
+            "type": "number"
+          }
+        }
+      },
+      "SupplierAssessment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_toko",
+          "nama_toko",
+          "review_count",
+          "composite",
+          "label",
+          "aspects"
+        ],
+        "properties": {
+          "id_toko": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "nama_toko": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "review_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "composite": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "label": {
+            "type": "string"
+          },
+          "aspects": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AspectBreakdown"
+            }
+          }
+        }
+      },
+      "SupplierAssessRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "supplier_ids",
+          "weights",
+          "top"
+        ],
+        "properties": {
+          "supplier_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "nullable": true
+          },
+          "weights": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "nullable": true
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        }
+      },
+      "SupplierAssessResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ranking",
+          "recommendation",
+          "generation_mode",
+          "data_label"
+        ],
+        "properties": {
+          "ranking": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplierAssessment"
+            }
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "generation_mode": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "template",
+              "deepseek"
+            ]
+          },
+          "data_label": {
+            "type": "string",
+            "default": "synthetic_demo"
+          }
+        }
+      },
+      "SupplierOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_toko",
+          "nama_toko",
+          "harga_per_satuan",
+          "satuan_harga",
+          "harga_per_satuan_baku",
+          "composite",
+          "skor_akhir",
+          "alasan"
+        ],
+        "properties": {
+          "id_toko": {
+            "type": "string"
+          },
+          "nama_toko": {
+            "type": "string"
+          },
+          "harga_per_satuan": {
+            "type": "number",
+            "minimum": 0
+          },
+          "satuan_harga": {
+            "type": "string"
+          },
+          "harga_per_satuan_baku": {
+            "type": "number",
+            "minimum": 0
+          },
+          "composite": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "skor_akhir": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "alasan": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SupplierRecommendRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_bahan"
+        ],
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3
+          }
+        }
+      },
+      "SupplierRecommendResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_bahan",
+          "nama_bahan",
+          "options",
+          "data_label"
+        ],
+        "properties": {
+          "id_bahan": {
+            "type": "string"
+          },
+          "nama_bahan": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplierOption"
+            }
+          },
+          "data_label": {
+            "type": "string",
+            "default": "synthetic_demo"
+          }
+        }
+      },
+      "ChatMissEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "created_at",
+          "intent",
+          "outcome",
+          "generation_mode",
+          "reason",
+          "message_text",
+          "message_chars"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "intent": {
+            "type": "string",
+            "nullable": true
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "generation_mode": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "message_text": {
+            "type": "string",
+            "nullable": true
+          },
+          "message_chars": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ChatMissesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "misses",
+          "text_capture"
+        ],
+        "properties": {
+          "misses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatMissEntry"
+            }
+          },
+          "text_capture": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AssistantTurnResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "response",
+          "state"
+        ],
+        "properties": {
+          "response": {
+            "": "#/components/schemas/ChatResponse"
+          },
+          "state": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "menu_id, menu_name, portions, stage untuk sesi ini"
+          }
+        }
+      },
+      "StockForecastRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "maxLength": 20,
+            "nullable": true
+          },
+          "material_names": {
+            "type": "array",
+            "items": { "type": "string" },
+            "maxItems": 500,
+            "nullable": true,
+            "description": "Nama katalog yang diikutkan sebelum ranking; daftar kosong tidak memilih bahan."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          },
+          "horizon_hari": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 7
+          }
+        }
+      },
+      "StockForecastItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id_bahan",
+          "nama_bahan",
+          "satuan",
+          "stok_sekarang",
+          "stok_minimum",
+          "proyeksi",
+          "proyeksi_akhir",
+          "hari_habis",
+          "status",
+          "rekomendasi_beli",
+          "rata_keluar_7"
+        ],
+        "properties": {
+          "id_bahan": {
+            "type": "string"
+          },
+          "nama_bahan": {
+            "type": "string"
+          },
+          "satuan": {
+            "type": "string"
+          },
+          "stok_sekarang": {
+            "type": "number",
+            "minimum": 0
+          },
+          "stok_minimum": {
+            "type": "number",
+            "minimum": 0
+          },
+          "proyeksi": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "proyeksi_akhir": {
+            "type": "number",
+            "minimum": 0
+          },
+          "hari_habis": {
+            "type": "integer",
+            "nullable": true
+          },
+          "status": {
+            "type": "string"
+          },
+          "rekomendasi_beli": {
+            "type": "number",
+            "minimum": 0
+          },
+          "rata_keluar_7": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "StockForecastResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "model_terpilih",
+          "metrik",
+          "horizon_hari",
+          "data_label",
+          "jumlah_bahan"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "": "#/components/schemas/StockForecastItem"
+            }
+          },
+          "model_terpilih": {
+            "type": "string"
+          },
+          "metrik": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "horizon_hari": {
+            "type": "integer"
+          },
+          "data_label": {
+            "type": "string"
+          },
+          "jumlah_bahan": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "X-Service-Token hilang atau salah.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": {
+                "code": "UNAUTHORIZED",
+                "message": "Akses layanan ditolak."
+              }
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Request tidak sesuai skema atau referensi ID tidak valid.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": {
+                "code": "VALIDATION_ERROR",
+                "message": "message wajib diisi."
+              }
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Penyedia AI tidak tersedia atau kuota habis.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": {
+                "code": "SERVICE_UNAVAILABLE",
+                "message": "Layanan AI sedang sibuk. Gunakan input manual."
+              }
+            }
+          }
+        }
+      },
+      "Timeout": {
+        "description": "Pemrosesan AI melewati 15 detik.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": {
+                "code": "TIMEOUT",
+                "message": "Layanan AI terlalu lama merespons. Gunakan input manual."
+              }
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Kuota AI dibatasi; UI beralih ke input manual.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": {
+                "code": "RATE_LIMITED",
+                "message": "Layanan AI sedang sibuk. Gunakan input manual."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Procurement"
+    },
+    {
+      "name": "Intent"
+    },
+    {
+      "name": "Sentiment"
+    }
+  ]
+}

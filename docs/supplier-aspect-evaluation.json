@@ -1,0 +1,256 @@
+{
+  "dataset": "gold_ulasan_v1",
+  "caveat": "25 kalimat tulis tangan; lexicon disesuaikan dengan set ini, jadi ini uji kewajaran, bukan benchmark independen. Korpus ulasan 160 baris sepenuhnya sintetis.",
+  "summary": {
+    "total": 25,
+    "correct": 25,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_aspect_accuracy": {
+      "harga": 1.0,
+      "kualitas": 1.0,
+      "pengiriman": 1.0,
+      "pelayanan": 1.0,
+      "kelengkapan": 1.0
+    }
+  },
+  "supplier_ranking": [
+    {
+      "id_toko": "T07",
+      "nama_toko": "Pasar Terban",
+      "composite": 100.0,
+      "label": "sangat baik",
+      "review_count": 10
+    },
+    {
+      "id_toko": "T06",
+      "nama_toko": "Pasar Prawirotaman",
+      "composite": 92.5,
+      "label": "sangat baik",
+      "review_count": 10
+    },
+    {
+      "id_toko": "T05",
+      "nama_toko": "Pasar Kotagede",
+      "composite": 85.0,
+      "label": "sangat baik",
+      "review_count": 10
+    },
+    {
+      "id_toko": "T12",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "composite": 72.5,
+      "label": "baik",
+      "review_count": 10
+    },
+    {
+      "id_toko": "T13",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "composite": 66.0,
+      "label": "baik",
+      "review_count": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "G01",
+      "teks": "Harga cabai di sana lumayan murah dibanding pasar.",
+      "aspek": "harga",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G02",
+      "teks": "Harga rempahnya naik terus sampai bikin boros.",
+      "aspek": "harga",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G03",
+      "teks": "Biaya kirim ke dapur kami sangat terjangkau.",
+      "aspek": "harga",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G04",
+      "teks": "Ongkos antar terlalu mahal untuk pesanan kecil.",
+      "aspek": "harga",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G05",
+      "teks": "Bahan yang datang masih segar dan bersih.",
+      "aspek": "kualitas",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G06",
+      "teks": "Bawang yang dikirim banyak yang busuk dan berjamur.",
+      "aspek": "kualitas",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G07",
+      "teks": "Mutu bahan konsisten dari bulan ke bulan.",
+      "aspek": "kualitas",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G08",
+      "teks": "Kondisi barang sering rusak saat diterima.",
+      "aspek": "kualitas",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G09",
+      "teks": "Pesanan dikirim cepat, pagi sudah sampai.",
+      "aspek": "pengiriman",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G10",
+      "teks": "Pengiriman sering terlambat dua hari.",
+      "aspek": "pengiriman",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G11",
+      "teks": "Pasokan datang tepat waktu sesuai jadwal.",
+      "aspek": "pengiriman",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G12",
+      "teks": "Antar pesanan lambat sekali saat ramai.",
+      "aspek": "pengiriman",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G13",
+      "teks": "Pelayanan adminnya ramah dan cepat tanggap.",
+      "aspek": "pelayanan",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G14",
+      "teks": "Admin sulit dihubungi dan tidak responsif.",
+      "aspek": "pelayanan",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G15",
+      "teks": "Respon pemasok sopan dan membantu.",
+      "aspek": "pelayanan",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G16",
+      "teks": "Komunikasi dengan supplier ini kurang ramah.",
+      "aspek": "pelayanan",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G17",
+      "teks": "Pilihan bahan di toko itu lengkap.",
+      "aspek": "kelengkapan",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G18",
+      "teks": "Stok sering kosong untuk rempah utama.",
+      "aspek": "kelengkapan",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G19",
+      "teks": "Variasi barang lengkap, hampir semua ada.",
+      "aspek": "kelengkapan",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G20",
+      "teks": "Persediaan terbatas dan sering tidak tersedia.",
+      "aspek": "kelengkapan",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G21",
+      "teks": "Harganya tidak mahal untuk ukuran pasar.",
+      "aspek": "harga",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G22",
+      "teks": "Kualitasnya tidak jelek, masih layak dipakai.",
+      "aspek": "kualitas",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    },
+    {
+      "id": "G23",
+      "teks": "Pengiriman tidak tepat waktu.",
+      "aspek": "pengiriman",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G24",
+      "teks": "Stok tidak lengkap saat akhir pekan.",
+      "aspek": "kelengkapan",
+      "harapan": "negatif",
+      "prediksi": "negatif",
+      "passed": true
+    },
+    {
+      "id": "G25",
+      "teks": "Pelayanannya bukan yang terbaik, tapi cukup sopan.",
+      "aspek": "pelayanan",
+      "harapan": "positif",
+      "prediksi": "positif",
+      "passed": true
+    }
+  ]
+}

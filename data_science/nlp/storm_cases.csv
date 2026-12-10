@@ -1,0 +1,37 @@
+teks,kategori,harapan
+bahan untuk nasi kebli,typo,teks:Bahan untuk Nasi Kebuli Kambing
+nasii kebuli 30 porsi,typo,teks:Draft belanja
+menu apa aja yg kekurangaan bahan baku,typo,teks:Menu yang kehabisan bahan
+bahan menu yg kurang apa,typo,teks:stok dapur
+brp harga kapulaga hijau,typo,intent:supplier_inquiry
+stok kapulaga hijau di dapur habiss,typo,intent:urgent_stockout
+untuk nasi kebli yang kurang apa,typo,teks:yang perlu dibeli
+which menu is out of stock,english,teks:Menu yang kehabisan bahan
+what ingredients for nasi kebuli,english,teks:Bahan untuk Nasi Kebuli Kambing
+price of beras basmati,english,intent:supplier_inquiry
+contact of pasar beringharjo,english,teks:Data kontak supplier
+how to make pizza,english,outcome:out_of_scope
+mau beli bahan for nasi kebuli 20 porsi,campur,teks:Draft belanja
+menu yang stocknya low apa aja,campur,teks:Menu yang kehabisan bahan
+cek stock dong,campur,teks:stok dapur
+bahan apa yg perlu dibeli,campur,teks:stok dapur
+rekomendasi supplier beras basmati termurah,supplier,teks:Rekomendasi supplier
+cari supplier untuk bahan yang menipis,supplier,teks:Bahan menipis dan kandidat supplier
+kontak pasar beringharjo,supplier,teks:Data kontak supplier
+siapa presiden indonesia,ooc,outcome:out_of_scope
+jelaskan teori relativitas,ooc,outcome:out_of_scope
+bahan untuk nasi kebuli,menu,teks:takaran resep dasar
+nasi kebuli 30 porsi,menu,teks:Draft belanja
+untuk nasi kebuli 30 porsi yang kurang apa,menu,teks:Kebutuhan Nasi Kebuli Kambing untuk 30 porsi
+untuk nasi kebuli yang kurang apa,menu,teks:yang perlu dibeli
+nasi mandhi ayam 20 porsi kurang apa,menu,teks:Kebutuhan Nasi Mandhi Ayam
+nasi kabsah 15 porsi,menu,teks:Draft belanja
+bahan untuk nasi mandhi,menu,outcome:needs_clarification
+bahan untuk pizza,menu,teks:belum ada di data resep
+menu apa yang kehabisan stock,stok,teks:Menu yang kehabisan bahan
+bahan yang kehabisan stock,stok,teks:stok dapur
+stok apa saja yang menipis,stok,teks:stok minimum
+apa yang perlu dibeli,stok,teks:stok dapur
+sisa stok apa aja,stok,teks:stok minimum
+resep nasi kebuli apa saja,rag,teks:Nasi Kebuli Kambing
+alamat pasar beringharjo,rag,teks:Pasar Beringharjo

@@ -1,0 +1,8 @@
+label_ds,n_kalimat,usulan_intent_ae,alternatif_intent_ae,usulan_in_scope,perlu_review,catatan,status,label_data
+buat_draft_belanja,140,procurement_request,,True,False,satu-ke-satu,PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"
+ubah_porsi,52,procurement_request,,True,True,follow-up: hanya bermakna bila ada draft sebelumnya,PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"
+tanya_resep,67,procurement_request,general_faq,True,True,ambigu: minta draft vs hanya bertanya komposisi,PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"
+cari_toko,87,supplier_inquiry,,True,False,satu-ke-satu,PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"
+cek_harga,110,supplier_inquiry,,True,False,banyak-ke-satu: beda harga vs toko hilang,PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"
+cek_ketersediaan,80,supplier_inquiry,urgent_stockout,True,True,sebagian kalimat bisa dibaca sebagai stok darurat,PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"
+di_luar_topik,42,,general_faq,False,True,"in_scope=false, intent=null; beberapa kalimat bisa general_faq usaha",PROPOSED,"DATA SINTETIS untuk development/demo, bukan data Sultaf"

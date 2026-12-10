@@ -1,0 +1,341 @@
+{
+  "dataset": "routing_storm_v1",
+  "caveat": "Kalimat ditulis manual untuk repo ini (typo, Inggris, campuran). Bukan benchmark independen dan bukan bukti performa pada pengguna asli.",
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "accuracy": 1.0,
+    "per_category": {
+      "campur": {
+        "total": 4,
+        "passed": 4,
+        "accuracy": 1.0
+      },
+      "english": {
+        "total": 5,
+        "passed": 5,
+        "accuracy": 1.0
+      },
+      "menu": {
+        "total": 8,
+        "passed": 8,
+        "accuracy": 1.0
+      },
+      "ooc": {
+        "total": 2,
+        "passed": 2,
+        "accuracy": 1.0
+      },
+      "rag": {
+        "total": 2,
+        "passed": 2,
+        "accuracy": 1.0
+      },
+      "stok": {
+        "total": 5,
+        "passed": 5,
+        "accuracy": 1.0
+      },
+      "supplier": {
+        "total": 3,
+        "passed": 3,
+        "accuracy": 1.0
+      },
+      "typo": {
+        "total": 7,
+        "passed": 7,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "items": [
+    {
+      "teks": "bahan untuk nasi kebli",
+      "kategori": "typo",
+      "harapan": "teks:Bahan untuk Nasi Kebuli Kambing",
+      "intent": "procurement_request",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "nasii kebuli 30 porsi",
+      "kategori": "typo",
+      "harapan": "teks:Draft belanja",
+      "intent": "procurement_request",
+      "outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "teks": "menu apa aja yg kekurangaan bahan baku",
+      "kategori": "typo",
+      "harapan": "teks:Menu yang kehabisan bahan",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "bahan menu yg kurang apa",
+      "kategori": "typo",
+      "harapan": "teks:stok dapur",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "brp harga kapulaga hijau",
+      "kategori": "typo",
+      "harapan": "intent:supplier_inquiry",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "stok kapulaga hijau di dapur habiss",
+      "kategori": "typo",
+      "harapan": "intent:urgent_stockout",
+      "intent": "urgent_stockout",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "untuk nasi kebli yang kurang apa",
+      "kategori": "typo",
+      "harapan": "teks:yang perlu dibeli",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "which menu is out of stock",
+      "kategori": "english",
+      "harapan": "teks:Menu yang kehabisan bahan",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "what ingredients for nasi kebuli",
+      "kategori": "english",
+      "harapan": "teks:Bahan untuk Nasi Kebuli Kambing",
+      "intent": "procurement_request",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "price of beras basmati",
+      "kategori": "english",
+      "harapan": "intent:supplier_inquiry",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "contact of pasar beringharjo",
+      "kategori": "english",
+      "harapan": "teks:Data kontak supplier",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "how to make pizza",
+      "kategori": "english",
+      "harapan": "outcome:out_of_scope",
+      "intent": null,
+      "outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "teks": "mau beli bahan for nasi kebuli 20 porsi",
+      "kategori": "campur",
+      "harapan": "teks:Draft belanja",
+      "intent": "procurement_request",
+      "outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "teks": "menu yang stocknya low apa aja",
+      "kategori": "campur",
+      "harapan": "teks:Menu yang kehabisan bahan",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "cek stock dong",
+      "kategori": "campur",
+      "harapan": "teks:stok dapur",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "bahan apa yg perlu dibeli",
+      "kategori": "campur",
+      "harapan": "teks:stok dapur",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "rekomendasi supplier beras basmati termurah",
+      "kategori": "supplier",
+      "harapan": "teks:Rekomendasi supplier",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "cari supplier untuk bahan yang menipis",
+      "kategori": "supplier",
+      "harapan": "teks:Bahan menipis dan kandidat supplier",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "kontak pasar beringharjo",
+      "kategori": "supplier",
+      "harapan": "teks:Data kontak supplier",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "siapa presiden indonesia",
+      "kategori": "ooc",
+      "harapan": "outcome:out_of_scope",
+      "intent": null,
+      "outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "teks": "jelaskan teori relativitas",
+      "kategori": "ooc",
+      "harapan": "outcome:out_of_scope",
+      "intent": null,
+      "outcome": "out_of_scope",
+      "passed": true
+    },
+    {
+      "teks": "bahan untuk nasi kebuli",
+      "kategori": "menu",
+      "harapan": "teks:takaran resep dasar",
+      "intent": "procurement_request",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "nasi kebuli 30 porsi",
+      "kategori": "menu",
+      "harapan": "teks:Draft belanja",
+      "intent": "procurement_request",
+      "outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "teks": "untuk nasi kebuli 30 porsi yang kurang apa",
+      "kategori": "menu",
+      "harapan": "teks:Kebutuhan Nasi Kebuli Kambing untuk 30 porsi",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "untuk nasi kebuli yang kurang apa",
+      "kategori": "menu",
+      "harapan": "teks:yang perlu dibeli",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "nasi mandhi ayam 20 porsi kurang apa",
+      "kategori": "menu",
+      "harapan": "teks:Kebutuhan Nasi Mandhi Ayam",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "nasi kabsah 15 porsi",
+      "kategori": "menu",
+      "harapan": "teks:Draft belanja",
+      "intent": "procurement_request",
+      "outcome": "draft_ready",
+      "passed": true
+    },
+    {
+      "teks": "bahan untuk nasi mandhi",
+      "kategori": "menu",
+      "harapan": "outcome:needs_clarification",
+      "intent": "procurement_request",
+      "outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "teks": "bahan untuk pizza",
+      "kategori": "menu",
+      "harapan": "teks:belum ada di data resep",
+      "intent": "procurement_request",
+      "outcome": "needs_clarification",
+      "passed": true
+    },
+    {
+      "teks": "menu apa yang kehabisan stock",
+      "kategori": "stok",
+      "harapan": "teks:Menu yang kehabisan bahan",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "bahan yang kehabisan stock",
+      "kategori": "stok",
+      "harapan": "teks:stok dapur",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "stok apa saja yang menipis",
+      "kategori": "stok",
+      "harapan": "teks:stok minimum",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "apa yang perlu dibeli",
+      "kategori": "stok",
+      "harapan": "teks:stok dapur",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "sisa stok apa aja",
+      "kategori": "stok",
+      "harapan": "teks:stok minimum",
+      "intent": "inventory_status",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "resep nasi kebuli apa saja",
+      "kategori": "rag",
+      "harapan": "teks:Nasi Kebuli Kambing",
+      "intent": "general_faq",
+      "outcome": "answered",
+      "passed": true
+    },
+    {
+      "teks": "alamat pasar beringharjo",
+      "kategori": "rag",
+      "harapan": "teks:Pasar Beringharjo",
+      "intent": "supplier_inquiry",
+      "outcome": "answered",
+      "passed": true
+    }
+  ]
+}

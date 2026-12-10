@@ -1,0 +1,17 @@
+{
+  "dataset": "intent_split_frozen_v1",
+  "label_data": "synthetic_demo",
+  "test_rows": 130,
+  "classes": [
+    "general_faq",
+    "out_of_scope",
+    "procurement_request",
+    "supplier_inquiry",
+    "urgent_stockout"
+  ],
+  "caveat": "Split sintetis yang sudah dipakai pengembangan; ROC-AUC ini melengkapi metrik di sprint2-intent-report, bukan holdout baru.",
+  "roc_auc_ovr_macro": {
+    "logistic_regression": 0.9908,
+    "linear_svm": 0.9951
+  }
+}

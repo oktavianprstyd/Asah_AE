@@ -1,0 +1,158 @@
+{
+  "dataset": "histori_stok_synthetic_v1",
+  "label_data": "synthetic_demo",
+  "caveat": "120 hari simulasi per bahan, dibuat mundur dari stok saat ini. Bukan histori belanja Sultaf; angka hanya membuktikan pipeline berjalan.",
+  "summary": {
+    "rows": 7320,
+    "materials": 61,
+    "history_days": 120,
+    "models": [
+      "moving_average",
+      "linear_regression"
+    ],
+    "best_model": "linear_regression",
+    "mean_mae": {
+      "moving_average": 99.97,
+      "linear_regression": 88.5
+    },
+    "mean_rmse": {
+      "moving_average": 124.67,
+      "linear_regression": 105.56
+    },
+    "improvement_vs_baseline_pct": 11.5
+  },
+  "top_urgent": [
+    {
+      "nama_bahan": "Beras basmati",
+      "stok_sekarang": 0.0,
+      "hari_habis": 0,
+      "rekomendasi_beli": 4500.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Daging kambing",
+      "stok_sekarang": 0.0,
+      "hari_habis": 0,
+      "rekomendasi_beli": 4500.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Minyak zaitun",
+      "stok_sekarang": 220.5,
+      "hari_habis": 1,
+      "rekomendasi_beli": 3300.0,
+      "satuan": "ml"
+    },
+    {
+      "nama_bahan": "Kapulaga hijau",
+      "stok_sekarang": 204.3,
+      "hari_habis": 1,
+      "rekomendasi_beli": 3000.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Wortel",
+      "stok_sekarang": 254.5,
+      "hari_habis": 1,
+      "rekomendasi_beli": 3000.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Ayam broiler",
+      "stok_sekarang": 437.2,
+      "hari_habis": 2,
+      "rekomendasi_beli": 4000.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Bumbu baharat",
+      "stok_sekarang": 1563.0,
+      "hari_habis": 5,
+      "rekomendasi_beli": 3500.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Kapulaga lokal",
+      "stok_sekarang": 2195.7,
+      "hari_habis": 6,
+      "rekomendasi_beli": 4000.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Pala biji",
+      "stok_sekarang": 2468.2,
+      "hari_habis": 6,
+      "rekomendasi_beli": 3800.0,
+      "satuan": "g"
+    },
+    {
+      "nama_bahan": "Daging sapi",
+      "stok_sekarang": 3383.7,
+      "hari_habis": null,
+      "rekomendasi_beli": 4200.0,
+      "satuan": "g"
+    }
+  ],
+  "per_material_sample": [
+    {
+      "id_bahan": "B056",
+      "mae_moving_average": 0.78,
+      "mae_linear_regression": 0.62,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B047",
+      "mae_moving_average": 1.11,
+      "mae_linear_regression": 0.91,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B061",
+      "mae_moving_average": 74.58,
+      "mae_linear_regression": 50.89,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B048",
+      "mae_moving_average": 42.75,
+      "mae_linear_regression": 52.01,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B024",
+      "mae_moving_average": 72.58,
+      "mae_linear_regression": 54.17,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B042",
+      "mae_moving_average": 96.33,
+      "mae_linear_regression": 54.96,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B035",
+      "mae_moving_average": 68.74,
+      "mae_linear_regression": 57.53,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B052",
+      "mae_moving_average": 86.53,
+      "mae_linear_regression": 64.63,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B038",
+      "mae_moving_average": 93.81,
+      "mae_linear_regression": 68.35,
+      "test_size": 22
+    },
+    {
+      "id_bahan": "B059",
+      "mae_moving_average": 92.93,
+      "mae_linear_regression": 68.93,
+      "test_size": 22
+    }
+  ]
+}

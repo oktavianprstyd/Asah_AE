@@ -1,0 +1,28 @@
+# Native (venv + systemd) untuk VPS 1 GB: hemat RAM.
+# Salin ke /etc/systemd/system/ae-sultaf.service, sesuaikan path.
+[Unit]
+Description=Sultaf AE FastAPI
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ae
+Group=ae
+WorkingDirectory=/opt/sultaf-ae
+EnvironmentFile=/etc/ae-sultaf.env
+Environment=PYTHONPATH=/opt/sultaf-ae
+ExecStart=/opt/sultaf-ae/.venv/bin/python -m uvicorn ai_service.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+
+# Hardening dasar
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/sultaf-ae/.local_data /opt/sultaf-ae/.local_chroma
+
+[Install]
+WantedBy=multi-user.target

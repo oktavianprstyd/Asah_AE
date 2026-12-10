@@ -1,0 +1,128 @@
+{
+  "paket": "paket_ai_engineer",
+  "versi": "0.1.0",
+  "label_data": "DATA SINTETIS untuk development/demo, bukan data Sultaf",
+  "sumber": "data_science/ run_pipeline.py (branch ds/kemal-data-audit)",
+  "ringkasan": {
+    "katalog": 61,
+    "resep": 20,
+    "komposisi_terkirim": 210,
+    "penawaran_total": 436,
+    "penawaran_terkirim": 393,
+    "penawaran_tersedia": 362,
+    "intent": 578,
+    "intent_per_label": {
+      "buat_draft_belanja": 140,
+      "cek_harga": 110,
+      "cari_toko": 87,
+      "cek_ketersediaan": 80,
+      "tanya_resep": 67,
+      "ubah_porsi": 52,
+      "di_luar_topik": 42
+    },
+    "kasus_uji_baris": 304,
+    "kasus_uji_case": 45,
+    "hasil_rekonsiliasi": {
+      "COCOK": 279,
+      "KONSISTEN": 23,
+      "TIDAK_COCOK": 1,
+      "TIDAK_BISA_DIVERIFIKASI": 1
+    },
+    "dilewati": {
+      "komposisi": 1,
+      "penawaran": 43
+    }
+  },
+  "files": [
+    {
+      "file": "01_katalog_resep/katalog_bahan.csv",
+      "bytes": 8954,
+      "baris_data": 61,
+      "sha256": "948036d5352f995535b3528fcce2a50ec53935298be611ba3b8b24a1f186de92"
+    },
+    {
+      "file": "01_katalog_resep/komposisi_resep.csv",
+      "bytes": 18002,
+      "baris_data": 211,
+      "sha256": "c2eeffa008d9d25db26fb28c958d2c07d8a64a3d8b8aa8598a03a637e2999119"
+    },
+    {
+      "file": "01_katalog_resep/resep_standar.csv",
+      "bytes": 1790,
+      "baris_data": 20,
+      "sha256": "250b0f90193582827c958a9e57ab3c243f65a93d1ac77d04743ef6c2155cf384"
+    },
+    {
+      "file": "02_toko_harga/penawaran_terkini.csv",
+      "bytes": 80205,
+      "baris_data": 436,
+      "sha256": "79c93a25ea6d69e46db6590ae6f89bc50ede39c64b3e5beda27609f959a6cfef"
+    },
+    {
+      "file": "02_toko_harga/toko.csv",
+      "bytes": 5013,
+      "baris_data": 16,
+      "sha256": "58cb048217ca69502893d8e1a9d874f29d5dc5811e24627bfdaaa094e815e027"
+    },
+    {
+      "file": "03_intent/intent_berlabel.csv",
+      "bytes": 118749,
+      "baris_data": 578,
+      "sha256": "cfabbdef8cbba80d6a658a2ae3c5fcba6981946017eef1bef3ef2dfc9a5ee15f"
+    },
+    {
+      "file": "03_intent/pemetaan_intent_ds_ke_ae.csv",
+      "bytes": 1216,
+      "baris_data": 7,
+      "sha256": "e47c00705f4dcc73f9218c49dd49b03da53c6b758a3a5ca3375b3df4dbb24bf1"
+    },
+    {
+      "file": "04_evaluasi/kasus_uji_draft_ASLI.csv",
+      "bytes": 41166,
+      "baris_data": 304,
+      "sha256": "b8c46143e9b7f0afd27309f3aab248461bb01cf0ee623fca7a3852cf21cf6ef7"
+    },
+    {
+      "file": "04_evaluasi/kasus_uji_usulan_revisi.csv",
+      "bytes": 696,
+      "baris_data": 1,
+      "sha256": "31d1cb5cddc55269a0c9d2804a953c376794367b128b6ad065b7b9daef7dee06"
+    },
+    {
+      "file": "04_evaluasi/rekonsiliasi_kasus_uji.csv",
+      "bytes": 60355,
+      "baris_data": 304,
+      "sha256": "5f2397a40e3a7b31665188ba4ffe9841ac0d0c57aeddf26987c17855376c316e"
+    },
+    {
+      "file": "05_format_api_ae/baris_tidak_dikirim.csv",
+      "bytes": 6117,
+      "baris_data": 44,
+      "sha256": "fa9bc3ab5cb12aa48d37726d31320de10992b8f6172ce0aea916978c838fdf90"
+    },
+    {
+      "file": "05_format_api_ae/contoh_request_TC001.json",
+      "bytes": 142984,
+      "baris_data": null,
+      "sha256": "c4f3f6fc209ef72c0c7820fc063f286287a87b9fed39e78aa97161d98e8ada7e"
+    },
+    {
+      "file": "05_format_api_ae/generate_context.json",
+      "bytes": 142909,
+      "baris_data": null,
+      "sha256": "e9ad3f6947935e16f9bc523965c9d6fac3f5effadc7e72fa80d04200777847f2"
+    },
+    {
+      "file": "05_format_api_ae/id_mapping_kode_ke_uuid.csv",
+      "bytes": 12384,
+      "baris_data": 77,
+      "sha256": "8eb6d99012c5321645128a6fbc3a2b9f3569557f938753ccca7841a4db41c99d"
+    },
+    {
+      "file": "README.md",
+      "bytes": 12388,
+      "baris_data": null,
+      "sha256": "471d208d4fc02a39f1a285ffd134e0fe19c6bb723084dfb60ea13f12c6d6b788"
+    }
+  ]
+}

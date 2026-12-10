@@ -1,0 +1,71 @@
+{
+  "dataset": "ulasan_supplier_synthetic_v1",
+  "label_data": "synthetic_demo",
+  "caveat": "Ulasan sintetis; split dikelompokkan per toko agar tidak bocor template. Bukan bukti performa pada ulasan pelanggan Sultaf yang nyata.",
+  "split": {
+    "train_rows": 120,
+    "test_rows": 40,
+    "test_shops": [
+      "T01",
+      "T06",
+      "T11",
+      "T16"
+    ],
+    "train_shops": [
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T12",
+      "T13",
+      "T14",
+      "T15"
+    ]
+  },
+  "model": "tfidf_word_1_2 + logistic_regression",
+  "accuracy": 0.95,
+  "classification": {
+    "negatif": {
+      "precision": 0.9091,
+      "recall": 1.0,
+      "f1-score": 0.9524,
+      "support": 20.0
+    },
+    "positif": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9474,
+      "support": 20.0
+    },
+    "macro avg": {
+      "precision": 0.9545,
+      "recall": 0.95,
+      "f1-score": 0.9499,
+      "support": 40.0
+    },
+    "weighted avg": {
+      "precision": 0.9545,
+      "recall": 0.95,
+      "f1-score": 0.9499,
+      "support": 40.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      20,
+      0
+    ],
+    [
+      2,
+      18
+    ]
+  ],
+  "labels": [
+    "negatif",
+    "positif"
+  ]
+}

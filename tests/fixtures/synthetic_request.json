@@ -1,0 +1,41 @@
+{
+  "message": "Siapkan bahan Nasi Mandhi untuk 20 porsi besok",
+  "catalog": [
+    {
+      "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+      "nama_bahan": "Kapulaga",
+      "satuan": "g",
+      "spesifikasi": "Contoh sintetis, bukan spesifikasi Sultaf"
+    },
+    {
+      "id_bahan": "ca386450-18bb-4742-9c7c-5e611edc2327",
+      "nama_bahan": "Kayu manis",
+      "satuan": "g",
+      "spesifikasi": "Contoh sintetis, bukan spesifikasi Sultaf"
+    }
+  ],
+  "recipes": [
+    {
+      "recipe_id": "nasi-mandhi-sintetis",
+      "menu_name": "Nasi Mandhi",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+          "quantity": 25,
+          "unit": "g"
+        }
+      ]
+    }
+  ],
+  "supplier_offers": [
+    {
+      "id_toko": "a5ddaaae-d284-4dfd-8c07-3086b7df55fb",
+      "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
+      "nama_toko": "Toko Fiktif A",
+      "unit": "g",
+      "price_per_unit_idr": 300,
+      "available": true
+    }
+  ]
+}

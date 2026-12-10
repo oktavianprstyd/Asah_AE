@@ -1,0 +1,17 @@
+id_toko,nama_toko,kontak_wa,telepon,email,jam_operasional,catatan,label_data
+T01,Pasar Beringharjo,0812-0000-0001,(0274) 0000001,t01@contoh-sintetis.id,05.30-16.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T02,Pasar Kranggan,0812-0000-0002,(0274) 0000002,t02@contoh-sintetis.id,07.00-18.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T03,Pasar Demangan,0812-0000-0003,(0274) 0000003,t03@contoh-sintetis.id,06.00-15.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T04,Pasar Giwangan,0812-0000-0004,(0274) 0000004,t04@contoh-sintetis.id,06.00-17.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T05,Pasar Kotagede,0812-0000-0005,(0274) 0000005,t05@contoh-sintetis.id,05.30-16.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T06,Pasar Prawirotaman,0812-0000-0006,(0274) 0000006,t06@contoh-sintetis.id,07.00-18.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T07,Pasar Terban,0812-0000-0007,(0274) 0000007,t07@contoh-sintetis.id,06.00-15.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T08,Pasar Sentul,0812-0000-0008,(0274) 0000008,t08@contoh-sintetis.id,06.00-17.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T09,Pasar Lempuyangan,0812-0000-0009,(0274) 0000009,t09@contoh-sintetis.id,05.30-16.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T10,Manna Kampus (Mirota Kampus) Terban,0812-0000-0010,(0274) 0000010,t10@contoh-sintetis.id,07.00-18.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T11,Pamella Swalayan Kusumanegara,0812-0000-0011,(0274) 0000011,t11@contoh-sintetis.id,06.00-15.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T12,Super Indo Urip Sumoharjo,0812-0000-0012,(0274) 0000012,t12@contoh-sintetis.id,06.00-17.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T13,Indogrosir Yogyakarta,0812-0000-0013,(0274) 0000013,t13@contoh-sintetis.id,05.30-16.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T14,Toko Jazirah,0812-0000-0014,(0274) 0000014,t14@contoh-sintetis.id,07.00-18.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T15,Toko Nur Abidin,0812-0000-0015,(0274) 0000015,t15@contoh-sintetis.id,06.00-15.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo
+T16,Kavaa-na,0812-0000-0016,(0274) 0000016,t16@contoh-sintetis.id,06.00-17.00,Kontak fiktif untuk demo RAG; bukan kontak supplier Sultaf.,synthetic_demo

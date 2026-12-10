@@ -1,0 +1,131 @@
+id,text,true_label,logistic_regression,linear_svm
+15,takaran Tahini di shawarma ayam berapa,general_faq,general_faq,general_faq
+67,bumbu Martabak Mutabbak apa aja ya,general_faq,general_faq,general_faq
+168,takaran pudina di nasi kebuli kambing berapa,general_faq,general_faq,general_faq
+287,falafel pake bahn apa aja?,general_faq,general_faq,general_faq
+290,hummus pakai kayumanis berapa gram,general_faq,general_faq,general_faq
+313,komposisi nasi kebuli kambing buat 10 porsi apa aja,general_faq,general_faq,general_faq
+332,resep standar Nasi Kebuli Kambing gimana,general_faq,general_faq,general_faq
+375,takaran ketumbar di Nasi Mandhi Ayam berapa,general_faq,general_faq,general_faq
+376,nasi mandhi kambing pakai bawmer berapa gram,general_faq,general_faq,general_faq
+510,resep standar kebab daging sapi gimana,general_faq,general_faq,general_faq
+520,bumbu shawarma ayam apa aja ya,general_faq,general_faq,general_faq
+542,takaran jeruk lemon di Nasi Kebuli Kambing berapa,general_faq,general_faq,general_faq
+557,bumbu Shawarma Ayam apa aja ya,general_faq,general_faq,general_faq
+567,Baba Ganush pake bahan apa aja?,general_faq,general_faq,general_faq
+56,jam berapa resto buka besok?,out_of_scope,out_of_scope,out_of_scope
+107,kofta daging laku berapa porsi kemarin,out_of_scope,out_of_scope,out_of_scope
+225,review Martabak Mutabbak di gofood jelek nih,out_of_scope,out_of_scope,out_of_scope
+304,pasar buka jam berapa?,out_of_scope,supplier_inquiry,supplier_inquiry
+333,Makasih ya,out_of_scope,supplier_inquiry,out_of_scope
+449,pelanggan komplain Nasi Kebuli Kambing keasinan,out_of_scope,out_of_scope,out_of_scope
+504,Pamlla buka jam berapa?,out_of_scope,general_faq,general_faq
+505,makasih ya,out_of_scope,supplier_inquiry,out_of_scope
+4,"shawarma ayam 10 porsi, gramasi belanjanya berapa?",procurement_request,procurement_request,procurement_request
+10,draft belanja tabbouleh 60 porsi ya,procurement_request,procurement_request,procurement_request
+11,"besok ada pesanan gulai kambing 100 porsi, belanja apa aja?",procurement_request,procurement_request,procurement_request
+36,tolong buatin daftar belanja buat Martabak Mutabbak 15 porsi,procurement_request,procurement_request,procurement_request
+44,"besok ada pesanan Nasi Mandhi Ayam 40 porsi, belanja apa aja?",procurement_request,procurement_request,procurement_request
+55,"mau masak teh adeni 30 porsi, butuh beli apa",procurement_request,procurement_request,procurement_request
+87,pesenan nasi kebuli kambing 5porsi bikinin draftnya,procurement_request,procurement_request,procurement_request
+101,pesenan Shawarma Ayam 5porsi bikinin draftnya,procurement_request,procurement_request,procurement_request
+113,tolong buatin daftar belanja buat Kopi Arab (Qahw) 50 porsi,procurement_request,procurement_request,procurement_request
+131,"mau masak Martabak Mutabbak 40 porsi, butuh beli apa",procurement_request,procurement_request,procurement_request
+164,"maraq kambing 30 porsi, gramasi belanjanya brp?",procurement_request,procurement_request,procurement_request
+176,hitung belanjaan nasi mandhi kambing untuk 100 porsi,procurement_request,procurement_request,procurement_request
+196,siapin list bahan nasi kebuli kambing buat 100 orang,procurement_request,procurement_request,procurement_request
+250,"order 15 porsi Maraq Kambing buat acara, tolong list belanja",procurement_request,procurement_request,procurement_request
+281,pesenan Nasi Kebuli Kambing 15porsi bikinin draftnya,procurement_request,procurement_request,procurement_request
+292,rekap kebutuhan bahan kebab daging sapi sama nasi biryani kambing masing2 15 porsi,procurement_request,procurement_request,procurement_request
+325,pesenan shawarma ayam 15porsi bikinin draftnya,procurement_request,procurement_request,procurement_request
+329,"catering 60 porsi Martabak Mutabbak, hitungin bahannya",procurement_request,procurement_request,procurement_request
+336,siapin list bahan martabak mutabbak buat 40 orang,procurement_request,procurement_request,procurement_request
+342,"mau maak falafel 20 porsi, butuh beli apa",procurement_request,procurement_request,procurement_request
+352,"besok ada pesanan Nasi Zurbian Kambing 50 porsi, belanja apa aja?",procurement_request,procurement_request,procurement_request
+370,"mau masak Martabak Mutabbak 60 porsi, butuh beli apa",procurement_request,procurement_request,procurement_request
+372,draft belanja tabbouleh 10 porsi ya,procurement_request,procurement_request,procurement_request
+374,"besok ada pesanan shawarma ayam 20 porsi, belanja apa aja?",procurement_request,procurement_request,procurement_request
+380,"catering 20 porsi kebab dagig sapi, hitungin bahannya",procurement_request,procurement_request,procurement_request
+403,bikin Kofta Daging 50 pax dong list belanjana,procurement_request,procurement_request,procurement_request
+426,hitung belanjaan roti maryam untuk 60 porsi,procurement_request,procurement_request,procurement_request
+467,siapin list bahan roti maryam buat 20 orang,procurement_request,procurement_request,procurement_request
+488,hitung belanjaan gulai kambing untuk 15 porsi,procurement_request,procurement_request,procurement_request
+493,"mau masak falafel 5 porsi, butuh beli apa",procurement_request,procurement_request,procurement_request
+509,bikin kebab daging sapi 100 pax dong list belanjanya,procurement_request,procurement_request,procurement_request
+516,"Nasi Zurbian Kambing 20 porsi, gramasi belanjanya brp?",procurement_request,procurement_request,procurement_request
+577,"teh adeni 20 porsi, gramasi belanjanya berapa?",procurement_request,procurement_request,procurement_request
+22,brp sih beras panjang di Giwangan skrg,supplier_inquiry,supplier_inquiry,supplier_inquiry
+26,toko yang jual pasta wijen di jogja apa aja,supplier_inquiry,supplier_inquiry,supplier_inquiry
+27,toko yang jual bubuk cabe sama beras panjang sekaligus,supplier_inquiry,supplier_inquiry,supplier_inquiry
+31,apa sal tersedia minggu ini,supplier_inquiry,supplier_inquiry,supplier_inquiry
+52,brp sih Cabai bubuk di Indorosir skrg,supplier_inquiry,supplier_inquiry,supplier_inquiry
+106,Jintan putih biasanya ada di toko arab ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+121,Harga dates naik nggak dibanding minggu lalu,supplier_inquiry,supplier_inquiry,supplier_inquiry
+132,di mana bisa dapt tomato grosiran,supplier_inquiry,supplier_inquiry,supplier_inquiry
+134,rekomendasi tempat beli bumbu kebuli instan,supplier_inquiry,supplier_inquiry,supplier_inquiry
+157,Harga termurah kopi arabi dimana ya,supplier_inquiry,supplier_inquiry,supplier_inquiry
+162,apa daun mentol tersedia minggu ini,supplier_inquiry,supplier_inquiry,supplier_inquiry
+163,beli nutmeg dimana yang deket?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+166,harga eggs naik nggak dibanding minggu lalu,supplier_inquiry,supplier_inquiry,supplier_inquiry
+172,Demangan masih jual Tahini ga,supplier_inquiry,supplier_inquiry,supplier_inquiry
+183,beli iga kambing dimana yang deket?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+202,harga jeruk lemon sekarang berapa?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+203,Supplier pudina terdekat dari resto,supplier_inquiry,supplier_inquiry,supplier_inquiry
+217,cariin toko garlic yang murah,supplier_inquiry,supplier_inquiry,supplier_inquiry
+234,di mana bisa dapet kapol ijo grosiran,supplier_inquiry,supplier_inquiry,supplier_inquiry
+241,Harga beras basmati sekarang brp?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+243,bawput lagi mahal ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+247,cek ketersediaan beras panjang dong,supplier_inquiry,supplier_inquiry,supplier_inquiry
+253,Lemon lagi kosong nggak di pasar,supplier_inquiry,supplier_inquiry,supplier_inquiry
+260,cek harga Ketumbar bubuk minggu ini,supplier_inquiry,supplier_inquiry,supplier_inquiry
+265,cek harga minyak samin onta mnggu ini,supplier_inquiry,supplier_inquiry,supplier_inquiry
+285,berapa harga Yoghurt plain di pasar,supplier_inquiry,supplier_inquiry,supplier_inquiry
+286,roti kebab di Super Indo ada stok ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+300,bumbu keuli instan 1/2 kilo kira2 habis brp duit,supplier_inquiry,supplier_inquiry,supplier_inquiry
+306,rekomndasi tempat beli yoghurt,supplier_inquiry,supplier_inquiry,supplier_inquiry
+321,sesame biasanya ada di Super Indo ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+324,harga termurah migor dimana ya,supplier_inquiry,supplier_inquiry,supplier_inquiry
+327,beli cumin dimana yang deket?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+334,supplier hel terdekat dari resto,supplier_inquiry,supplier_inquiry,supplier_inquiry
+383,estimasi biaya gula putih 5 kilo,supplier_inquiry,supplier_inquiry,supplier_inquiry
+385,margarin biasanya ada di toko arab ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+414,toko yang jual has dalam di jogja apa aja,supplier_inquiry,supplier_inquiry,supplier_inquiry
+415,toko yang jual susu uht di jogja apa aja,supplier_inquiry,supplier_inquiry,supplier_inquiry
+419,pita bread per kilo brp ya,supplier_inquiry,supplier_inquiry,supplier_inquiry
+422,Cariin toko black tea yang murah,supplier_inquiry,supplier_inquiry,supplier_inquiry
+429,Minyak sawit biasanya ada di mirota ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+456,garlic lagi mahal ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+457,air bunga mawar ready gak?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+463,jeruk pecel di Demangan ada stok ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+466,stok tumbar masih ada?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+471,SUPPLIER CENGEK TERDEKAT DARI RESTO,supplier_inquiry,supplier_inquiry,supplier_inquiry
+492,estimasi biaya teh 1/2 kilo,supplier_inquiry,supplier_inquiry,supplier_inquiry
+503,pekak di Super Indo ada stok ga?,supplier_inquiry,supplier_inquiry,supplier_inquiry
+515,rekomendasi tempat beli Bawang bombay,supplier_inquiry,supplier_inquiry,supplier_inquiry
+525,rose water per kilo brp ya,supplier_inquiry,supplier_inquiry,supplier_inquiry
+526,estimasi biaya wijen 250 gram,supplier_inquiry,supplier_inquiry,supplier_inquiry
+532,toko yang jual terigu sama safron sekaligus,supplier_inquiry,supplier_inquiry,supplier_inquiry
+541,supplier kapulogo ijo terdekat dari resto,supplier_inquiry,supplier_inquiry,supplier_inquiry
+545,di mana bisa dapet teh grosiran,supplier_inquiry,supplier_inquiry,supplier_inquiry
+553,cariin toko nutmeg yang mrah,supplier_inquiry,supplier_inquiry,supplier_inquiry
+558,cek harga yogurt minggu ini,supplier_inquiry,supplier_inquiry,supplier_inquiry
+U02-01,"beras basmati tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-02,"kapulaga hijau tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-03,"minyak samin tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-04,"daging kambing tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-05,"saffron tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-06,"bawang bombay tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-07,"ayam tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-08,"jintan tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-09,"tepung terigu tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U02-10,"telur tinggal nol di dapur, tolong prioritaskan belanja hari ini",urgent_stockout,urgent_stockout,urgent_stockout
+U05-01,"kehabisan beras basmati di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-02,"kehabisan kapulaga hijau di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-03,"kehabisan minyak samin di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-04,"kehabisan daging kambing di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-05,"kehabisan saffron di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-06,"kehabisan bawang bombay di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-07,"kehabisan ayam di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-08,"kehabisan jintan di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-09,"kehabisan tepung terigu di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry
+U05-10,"kehabisan telur di resto, masakan tertunda; bantu cari sumber alternatif sekarang",urgent_stockout,supplier_inquiry,supplier_inquiry

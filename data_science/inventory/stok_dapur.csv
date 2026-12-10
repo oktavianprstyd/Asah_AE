@@ -1,0 +1,62 @@
+id_bahan,nama_bahan,kategori,satuan,stok_saat_ini,stok_minimum,tanggal_update,label_data
+B001,Beras basmati,bahan_pokok_impor,g,0.0,4500,2026-12-07,synthetic_demo
+B002,Beras putih,bahan_pokok,g,11601.0,3500,2026-12-07,synthetic_demo
+B003,Daging kambing,daging,g,0.0,4500,2026-12-07,synthetic_demo
+B004,Daging sapi,daging,g,3383.7,4250,2026-12-07,synthetic_demo
+B005,Ayam broiler,unggas,g,437.2,4000,2026-12-07,synthetic_demo
+B006,Kapulaga hijau,rempah_impor,g,204.3,3000,2026-12-07,synthetic_demo
+B007,Kapulaga lokal,rempah,g,2195.7,4000,2026-12-07,synthetic_demo
+B008,Kayu manis batang,rempah,g,7692.4,4500,2026-12-07,synthetic_demo
+B009,Cengkeh,rempah,g,8527.4,3000,2026-12-07,synthetic_demo
+B010,Jintan putih,rempah,g,5227.6,3750,2026-12-07,synthetic_demo
+B011,Ketumbar biji,rempah,g,9784.1,3250,2026-12-07,synthetic_demo
+B012,Lada hitam,rempah,g,5373.7,3750,2026-12-07,synthetic_demo
+B013,Kunyit bubuk,rempah,g,3135.0,2500,2026-12-07,synthetic_demo
+B014,Pala biji,rempah,g,2468.2,3750,2026-12-07,synthetic_demo
+B015,Bunga lawang,rempah,g,11341.8,3750,2026-12-07,synthetic_demo
+B016,Loomi (lemon kering),rempah_impor,g,2369.8,3000,2026-12-07,synthetic_demo
+B017,Saffron,rempah_impor,g,5948.8,3500,2026-12-07,synthetic_demo
+B018,Bumbu baharat,rempah_impor,g,1563.0,3500,2026-12-07,synthetic_demo
+B019,Sumac,rempah_impor,g,13218.0,4250,2026-12-07,synthetic_demo
+B020,Za'atar,rempah_impor,g,14731.6,4250,2026-12-07,synthetic_demo
+B021,Paprika bubuk,rempah,g,7250.7,3500,2026-12-07,synthetic_demo
+B022,Minyak samin,minyak_lemak,g,6364.3,2750,2026-12-07,synthetic_demo
+B023,Minyak zaitun,minyak_lemak,ml,220.5,3250,2026-12-07,synthetic_demo
+B024,Minyak goreng,minyak_lemak,ml,4235.1,2250,2026-12-07,synthetic_demo
+B025,Bawang bombay,sayur,g,10481.2,3750,2026-12-07,synthetic_demo
+B026,Bawang putih,sayur,g,5662.9,4500,2026-12-07,synthetic_demo
+B027,Bawang merah,sayur,g,14264.4,4500,2026-12-07,synthetic_demo
+B028,Tomat,sayur,g,5674.7,2500,2026-12-07,synthetic_demo
+B029,Wortel,sayur,g,254.5,3000,2026-12-07,synthetic_demo
+B030,Kentang,sayur,g,8174.8,4250,2026-12-07,synthetic_demo
+B031,Cabai merah besar,sayur,g,6756.6,3000,2026-12-07,synthetic_demo
+B032,Cabai rawit,sayur,g,11781.0,4500,2026-12-07,synthetic_demo
+B033,Jeruk nipis,buah,g,15648.8,4500,2026-12-07,synthetic_demo
+B034,Lemon,buah,g,10276.4,3000,2026-12-07,synthetic_demo
+B035,Kacang arab,kacang_biji,g,7526.9,2750,2026-12-07,synthetic_demo
+B036,Tahini,olahan_impor,g,10120.5,4000,2026-12-07,synthetic_demo
+B037,Wijen putih,kacang_biji,g,3754.5,2750,2026-12-07,synthetic_demo
+B038,Kismis,buah_kering,g,5145.8,2500,2026-12-07,synthetic_demo
+B039,Almond,kacang_biji,g,8039.3,2750,2026-12-07,synthetic_demo
+B040,Kurma,buah_kering,g,8228.2,4500,2026-12-07,synthetic_demo
+B041,Terong ungu,sayur,g,7431.4,3000,2026-12-07,synthetic_demo
+B042,Peterseli,sayur_daun,g,8574.8,2750,2026-12-07,synthetic_demo
+B043,Daun mint,sayur_daun,g,12970.1,3750,2026-12-07,synthetic_demo
+B044,Timun,sayur,g,10290.9,3250,2026-12-07,synthetic_demo
+B045,Selada,sayur_daun,g,4003.7,2750,2026-12-07,synthetic_demo
+B046,Tepung terigu,bahan_pokok,g,9673.6,3000,2026-12-07,synthetic_demo
+B047,Telur ayam,unggas,butir,98.7,35,2026-12-07,synthetic_demo
+B048,Susu cair,susu_olahan,ml,3335.7,1750,2026-12-07,synthetic_demo
+B049,Yoghurt plain,susu_olahan,g,10946.4,3250,2026-12-07,synthetic_demo
+B050,Mentega,minyak_lemak,g,11163.3,3500,2026-12-07,synthetic_demo
+B051,Gula pasir,bahan_pokok,g,7569.8,4250,2026-12-07,synthetic_demo
+B052,Garam,bahan_pokok,g,8285.8,2750,2026-12-07,synthetic_demo
+B053,Teh hitam,minuman,g,5180.7,4000,2026-12-07,synthetic_demo
+B054,Kopi arab,minuman,g,11798.3,4750,2026-12-07,synthetic_demo
+B055,Jahe,sayur,g,4133.2,2750,2026-12-07,synthetic_demo
+B056,Roti pita,roti,lembar,65.8,20,2026-12-07,synthetic_demo
+B057,Habbatussauda,rempah_impor,g,8104.4,4750,2026-12-07,synthetic_demo
+B058,Ketumbar bubuk,rempah,g,7006.3,3000,2026-12-07,synthetic_demo
+B059,Cabai bubuk,rempah,g,10352.2,3000,2026-12-07,synthetic_demo
+B060,Santan,bahan_pokok,ml,8590.1,2750,2026-12-07,synthetic_demo
+B061,Air mawar,olahan_impor,ml,6496.3,2000,2026-12-07,synthetic_demo

@@ -1,0 +1,26 @@
+id_ulasan,teks,aspek,sentimen
+G01,"Harga cabai di sana lumayan murah dibanding pasar.",harga,positif
+G02,"Harga rempahnya naik terus sampai bikin boros.",harga,negatif
+G03,"Biaya kirim ke dapur kami sangat terjangkau.",harga,positif
+G04,"Ongkos antar terlalu mahal untuk pesanan kecil.",harga,negatif
+G05,"Bahan yang datang masih segar dan bersih.",kualitas,positif
+G06,"Bawang yang dikirim banyak yang busuk dan berjamur.",kualitas,negatif
+G07,"Mutu bahan konsisten dari bulan ke bulan.",kualitas,positif
+G08,"Kondisi barang sering rusak saat diterima.",kualitas,negatif
+G09,"Pesanan dikirim cepat, pagi sudah sampai.",pengiriman,positif
+G10,"Pengiriman sering terlambat dua hari.",pengiriman,negatif
+G11,"Pasokan datang tepat waktu sesuai jadwal.",pengiriman,positif
+G12,"Antar pesanan lambat sekali saat ramai.",pengiriman,negatif
+G13,"Pelayanan adminnya ramah dan cepat tanggap.",pelayanan,positif
+G14,"Admin sulit dihubungi dan tidak responsif.",pelayanan,negatif
+G15,"Respon pemasok sopan dan membantu.",pelayanan,positif
+G16,"Komunikasi dengan supplier ini kurang ramah.",pelayanan,negatif
+G17,"Pilihan bahan di toko itu lengkap.",kelengkapan,positif
+G18,"Stok sering kosong untuk rempah utama.",kelengkapan,negatif
+G19,"Variasi barang lengkap, hampir semua ada.",kelengkapan,positif
+G20,"Persediaan terbatas dan sering tidak tersedia.",kelengkapan,negatif
+G21,"Harganya tidak mahal untuk ukuran pasar.",harga,positif
+G22,"Kualitasnya tidak jelek, masih layak dipakai.",kualitas,positif
+G23,"Pengiriman tidak tepat waktu.",pengiriman,negatif
+G24,"Stok tidak lengkap saat akhir pekan.",kelengkapan,negatif
+G25,"Pelayanannya bukan yang terbaik, tapi cukup sopan.",pelayanan,positif

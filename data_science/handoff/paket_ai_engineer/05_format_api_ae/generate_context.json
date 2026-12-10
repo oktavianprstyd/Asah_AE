@@ -1,0 +1,4708 @@
+{
+  "catalog": [
+    {
+      "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+      "nama_bahan": "Beras basmati",
+      "satuan": "g",
+      "spesifikasi": "Long grain, impor India/Pakistan, kemasan 1-5 kg"
+    },
+    {
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_bahan": "Beras putih",
+      "satuan": "g",
+      "spesifikasi": "Beras medium/premium lokal"
+    },
+    {
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_bahan": "Daging kambing",
+      "satuan": "g",
+      "spesifikasi": "Potongan campur paha/iga, segar"
+    },
+    {
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_bahan": "Daging sapi",
+      "satuan": "g",
+      "spesifikasi": "Potongan has luar / giling, segar"
+    },
+    {
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_bahan": "Ayam broiler",
+      "satuan": "g",
+      "spesifikasi": "Karkas utuh 1-1,2 kg, dipotong"
+    },
+    {
+      "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+      "nama_bahan": "Kapulaga hijau",
+      "satuan": "g",
+      "spesifikasi": "Biji utuh hijau, impor India/Guatemala"
+    },
+    {
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_bahan": "Kapulaga lokal",
+      "satuan": "g",
+      "spesifikasi": "Biji utuh putih, lokal"
+    },
+    {
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_bahan": "Kayu manis batang",
+      "satuan": "g",
+      "spesifikasi": "Batang/kulit kering"
+    },
+    {
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_bahan": "Cengkeh",
+      "satuan": "g",
+      "spesifikasi": "Bunga kering utuh"
+    },
+    {
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_bahan": "Jintan putih",
+      "satuan": "g",
+      "spesifikasi": "Biji utuh"
+    },
+    {
+      "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+      "nama_bahan": "Ketumbar biji",
+      "satuan": "g",
+      "spesifikasi": "Biji utuh kering"
+    },
+    {
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_bahan": "Lada hitam",
+      "satuan": "g",
+      "spesifikasi": "Butiran utuh"
+    },
+    {
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_bahan": "Kunyit bubuk",
+      "satuan": "g",
+      "spesifikasi": "Bubuk kering"
+    },
+    {
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_bahan": "Pala biji",
+      "satuan": "g",
+      "spesifikasi": "Biji utuh tanpa fuli"
+    },
+    {
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_bahan": "Bunga lawang",
+      "satuan": "g",
+      "spesifikasi": "Utuh kering"
+    },
+    {
+      "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+      "nama_bahan": "Loomi (lemon kering)",
+      "satuan": "g",
+      "spesifikasi": "Utuh kering, impor Timur Tengah"
+    },
+    {
+      "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+      "nama_bahan": "Saffron",
+      "satuan": "g",
+      "spesifikasi": "Benang, impor Iran/Spanyol"
+    },
+    {
+      "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+      "nama_bahan": "Bumbu baharat",
+      "satuan": "g",
+      "spesifikasi": "Bubuk campuran rempah Timur Tengah"
+    },
+    {
+      "id_bahan": "24f1557c-b38e-572f-b40e-f76e4fed885c",
+      "nama_bahan": "Sumac",
+      "satuan": "g",
+      "spesifikasi": "Bubuk merah asam"
+    },
+    {
+      "id_bahan": "75fd84b5-1c32-58a8-9800-68d2d9d35cbf",
+      "nama_bahan": "Za'atar",
+      "satuan": "g",
+      "spesifikasi": "Campuran thyme, wijen, sumac"
+    },
+    {
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_bahan": "Paprika bubuk",
+      "satuan": "g",
+      "spesifikasi": "Bubuk, kemasan botol"
+    },
+    {
+      "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+      "nama_bahan": "Minyak samin",
+      "satuan": "g",
+      "spesifikasi": "Ghee/samin kaleng 1-2 kg"
+    },
+    {
+      "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+      "nama_bahan": "Minyak zaitun",
+      "satuan": "ml",
+      "spesifikasi": "Extra virgin / pomace, botol"
+    },
+    {
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_bahan": "Minyak goreng",
+      "satuan": "ml",
+      "spesifikasi": "Sawit kemasan"
+    },
+    {
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_bahan": "Bawang bombay",
+      "satuan": "g",
+      "spesifikasi": "Ukuran sedang, kuning"
+    },
+    {
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_bahan": "Bawang putih",
+      "satuan": "g",
+      "spesifikasi": "Kating/sinco, kupas belum"
+    },
+    {
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_bahan": "Bawang merah",
+      "satuan": "g",
+      "spesifikasi": "Lokal Brebes/Nganjuk"
+    },
+    {
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_bahan": "Tomat",
+      "satuan": "g",
+      "spesifikasi": "Tomat sayur segar"
+    },
+    {
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_bahan": "Wortel",
+      "satuan": "g",
+      "spesifikasi": "Segar"
+    },
+    {
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_bahan": "Kentang",
+      "satuan": "g",
+      "spesifikasi": "Kentang sayur ukuran sedang"
+    },
+    {
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_bahan": "Cabai merah besar",
+      "satuan": "g",
+      "spesifikasi": "Segar"
+    },
+    {
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_bahan": "Cabai rawit",
+      "satuan": "g",
+      "spesifikasi": "Rawit merah/hijau segar"
+    },
+    {
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_bahan": "Jeruk nipis",
+      "satuan": "g",
+      "spesifikasi": ""
+    },
+    {
+      "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+      "nama_bahan": "Lemon",
+      "satuan": "g",
+      "spesifikasi": "Segar"
+    },
+    {
+      "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+      "nama_bahan": "Kacang arab",
+      "satuan": "g",
+      "spesifikasi": "Kering, impor"
+    },
+    {
+      "id_bahan": "e66ff747-ab50-57a8-a064-917915148f5d",
+      "nama_bahan": "Tahini",
+      "satuan": "g",
+      "spesifikasi": "Pasta wijen, jar 250-500 g"
+    },
+    {
+      "id_bahan": "387e3b9c-9394-5db5-bf04-b07c7025496f",
+      "nama_bahan": "Wijen putih",
+      "satuan": "g",
+      "spesifikasi": "Biji sangrai/mentah"
+    },
+    {
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_bahan": "Kismis",
+      "satuan": "g",
+      "spesifikasi": "Kering, curah"
+    },
+    {
+      "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+      "nama_bahan": "Almond",
+      "satuan": "g",
+      "spesifikasi": "Utuh/slice tanpa kulit"
+    },
+    {
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_bahan": "Kurma",
+      "satuan": "g",
+      "spesifikasi": "Kurma curah/kotak"
+    },
+    {
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_bahan": "Terong ungu",
+      "satuan": "g",
+      "spesifikasi": "Segar"
+    },
+    {
+      "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+      "nama_bahan": "Peterseli",
+      "satuan": "g",
+      "spesifikasi": "Daun segar"
+    },
+    {
+      "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+      "nama_bahan": "Daun mint",
+      "satuan": "g",
+      "spesifikasi": "Daun segar"
+    },
+    {
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_bahan": "Timun",
+      "satuan": "g",
+      "spesifikasi": "Segar"
+    },
+    {
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_bahan": "Selada",
+      "satuan": "g",
+      "spesifikasi": "Segar"
+    },
+    {
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_bahan": "Tepung terigu",
+      "satuan": "g",
+      "spesifikasi": "Protein sedang, 1 kg"
+    },
+    {
+      "id_bahan": "cc476795-df30-5d0c-b92f-6cdee3d7a722",
+      "nama_bahan": "Telur ayam",
+      "satuan": "butir",
+      "spesifikasi": "Telur ayam ras, ~16 butir/kg"
+    },
+    {
+      "id_bahan": "24182709-4bb9-57c0-b3d6-c9e6ebf3acc5",
+      "nama_bahan": "Susu cair",
+      "satuan": "ml",
+      "spesifikasi": "UHT full cream"
+    },
+    {
+      "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+      "nama_bahan": "Yoghurt plain",
+      "satuan": "g",
+      "spesifikasi": "Plain tanpa gula"
+    },
+    {
+      "id_bahan": "f96dee2c-6778-541a-a483-334c69012af6",
+      "nama_bahan": "Mentega",
+      "satuan": "g",
+      "spesifikasi": "Butter/blue band"
+    },
+    {
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_bahan": "Gula pasir",
+      "satuan": "g",
+      "spesifikasi": "Kristal putih"
+    },
+    {
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_bahan": "Garam",
+      "satuan": "g",
+      "spesifikasi": "Garam halus beryodium"
+    },
+    {
+      "id_bahan": "37c653ae-9562-565d-8f02-5b6464b3ee7c",
+      "nama_bahan": "Teh hitam",
+      "satuan": "g",
+      "spesifikasi": "Teh hitam curah/seduh"
+    },
+    {
+      "id_bahan": "c030cc93-f471-5f77-bb7b-f6543fccd1cb",
+      "nama_bahan": "Kopi arab",
+      "satuan": "g",
+      "spesifikasi": "Bubuk sangrai ringan khas Arab"
+    },
+    {
+      "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+      "nama_bahan": "Jahe",
+      "satuan": "g",
+      "spesifikasi": ""
+    },
+    {
+      "id_bahan": "fe295f38-e871-5efb-b0ae-b76afd042601",
+      "nama_bahan": "Roti pita",
+      "satuan": "lembar",
+      "spesifikasi": "Isi 5 lembar per pak"
+    },
+    {
+      "id_bahan": "a5dab008-9d24-592e-a390-4ecf439e6b1a",
+      "nama_bahan": "Habbatussauda",
+      "satuan": "g",
+      "spesifikasi": "Biji utuh"
+    },
+    {
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_bahan": "Ketumbar bubuk",
+      "satuan": "g",
+      "spesifikasi": "Bubuk kering"
+    },
+    {
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_bahan": "Cabai bubuk",
+      "satuan": "g",
+      "spesifikasi": "Bubuk kering"
+    },
+    {
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_bahan": "Santan",
+      "satuan": "ml",
+      "spesifikasi": "Santan kemasan 65 ml / 1 liter"
+    },
+    {
+      "id_bahan": "916a9743-44de-5376-ade4-327f6f2261ea",
+      "nama_bahan": "Air mawar",
+      "satuan": "ml",
+      "spesifikasi": "Botol 250 ml, impor"
+    }
+  ],
+  "recipes": [
+    {
+      "recipe_id": "R001",
+      "menu_name": "Nasi Kebuli Kambing",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 25.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 50.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 30.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R002",
+      "menu_name": "Nasi Mandhi Ayam",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+          "quantity": 2000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+          "quantity": 1.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 30.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R003",
+      "menu_name": "Nasi Kabsah Ayam",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+          "quantity": 2000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 80.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 30.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R004",
+      "menu_name": "Nasi Biryani Kambing",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+          "quantity": 1.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+          "quantity": 40.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R005",
+      "menu_name": "Maraq Kambing",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 25.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R006",
+      "menu_name": "Gulai Kambing",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 80.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 25.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+          "quantity": 1000.0,
+          "unit": "ml"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R007",
+      "menu_name": "Hummus",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "e66ff747-ab50-57a8-a064-917915148f5d",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R008",
+      "menu_name": "Falafel",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 1000.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R009",
+      "menu_name": "Shawarma Ayam",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+          "quantity": 50.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R010",
+      "menu_name": "Kofta Daging",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "cc476795-df30-5d0c-b92f-6cdee3d7a722",
+          "quantity": 2.0,
+          "unit": "butir"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R011",
+      "menu_name": "Roti Maryam",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "cc476795-df30-5d0c-b92f-6cdee3d7a722",
+          "quantity": 2.0,
+          "unit": "butir"
+        },
+        {
+          "id_bahan": "24182709-4bb9-57c0-b3d6-c9e6ebf3acc5",
+          "quantity": 250.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "f96dee2c-6778-541a-a483-334c69012af6",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R012",
+      "menu_name": "Teh Adeni",
+      "base_portions": 20,
+      "ingredients": [
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 6.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "24182709-4bb9-57c0-b3d6-c9e6ebf3acc5",
+          "quantity": 2000.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "37c653ae-9562-565d-8f02-5b6464b3ee7c",
+          "quantity": 100.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R013",
+      "menu_name": "Kopi Arab (Qahwa)",
+      "base_portions": 20,
+      "ingredients": [
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+          "quantity": 1.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+          "quantity": 600.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c030cc93-f471-5f77-bb7b-f6543fccd1cb",
+          "quantity": 200.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R014",
+      "menu_name": "Tabbouleh",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+          "quantity": 100.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+          "quantity": 60.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R015",
+      "menu_name": "Baba Ganoush",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+          "quantity": 60.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "e66ff747-ab50-57a8-a064-917915148f5d",
+          "quantity": 120.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R016",
+      "menu_name": "Fattoush",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "24f1557c-b38e-572f-b40e-f76e4fed885c",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+          "quantity": 80.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+          "quantity": 400.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fe295f38-e871-5efb-b0ae-b76afd042601",
+          "quantity": 4.0,
+          "unit": "lembar"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R017",
+      "menu_name": "Martabak Mutabbak",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 300.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+          "quantity": 800.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "cc476795-df30-5d0c-b92f-6cdee3d7a722",
+          "quantity": 10.0,
+          "unit": "butir"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 15.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R018",
+      "menu_name": "Nasi Zurbian Kambing",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 50.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+          "quantity": 500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 30.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+          "quantity": 30.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R019",
+      "menu_name": "Nasi Mandhi Kambing",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+          "quantity": 1000.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+          "quantity": 1500.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+          "quantity": 5.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+          "quantity": 20.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+          "quantity": 1.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 250.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+          "quantity": 40.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+          "quantity": 80.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 30.0,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "recipe_id": "R020",
+      "menu_name": "Kebab Daging Sapi",
+      "base_portions": 10,
+      "ingredients": [
+        {
+          "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+          "quantity": 1200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+          "quantity": 80.0,
+          "unit": "ml"
+        },
+        {
+          "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+          "quantity": 200.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+          "quantity": 15.0,
+          "unit": "g"
+        },
+        {
+          "id_bahan": "fe295f38-e871-5efb-b0ae-b76afd042601",
+          "quantity": 10.0,
+          "unit": "lembar"
+        },
+        {
+          "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+          "quantity": 10.0,
+          "unit": "g"
+        }
+      ]
+    }
+  ],
+  "supplier_offers": [
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 55.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 15.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 360.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 120.0,
+      "available": false
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 50.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 165.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 80.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 210.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 155.0,
+      "available": false
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 195.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 155.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 90.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "ml",
+      "price_per_unit_idr": 19.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 23.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 33.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 16.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 19.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 48.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 44.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 48.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 70.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 70.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 75.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 30.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 13.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 10.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 23.5,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "a5dab008-9d24-592e-a390-4ecf439e6b1a",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 150.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "g",
+      "price_per_unit_idr": 125.0,
+      "available": true
+    },
+    {
+      "id_toko": "4204a4d9-2b20-5c5e-a6c9-2e24106ad24b",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pasar Beringharjo",
+      "unit": "ml",
+      "price_per_unit_idr": 34.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 129.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 36.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 130.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 190.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 125.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 210.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 170.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "ml",
+      "price_per_unit_idr": 17.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 43.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 15.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 21.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 69.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 21.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "387e3b9c-9394-5db5-bf04-b07c7025496f",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 51.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 14.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 10.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 17.5,
+      "available": false
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 27.5,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "g",
+      "price_per_unit_idr": 70.0,
+      "available": true
+    },
+    {
+      "id_toko": "25261f83-e454-5f8b-bdd6-2cba10bac4d4",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pasar Kranggan",
+      "unit": "ml",
+      "price_per_unit_idr": 28.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 15.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 119.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 130.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 80.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 175.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 125.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 90.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 150.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 155.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Demangan",
+      "unit": "ml",
+      "price_per_unit_idr": 20.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 31.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 44.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 15.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 21.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 47.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 68.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 24.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "387e3b9c-9394-5db5-bf04-b07c7025496f",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 54.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 12.5,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 19.0,
+      "available": true
+    },
+    {
+      "id_toko": "49def13c-bbe3-5b89-9afb-76e5f04bc293",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Demangan",
+      "unit": "g",
+      "price_per_unit_idr": 70.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 13.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 134.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 116.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 43.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 115.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 120.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 50.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 140.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 80.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 185.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 135.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 150.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "ml",
+      "price_per_unit_idr": 17.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 42.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 41.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 10.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 19.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 59.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 18.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "387e3b9c-9394-5db5-bf04-b07c7025496f",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 47.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 10.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 65.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 10.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 26.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 12.5,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 18.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 10.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 65.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "g",
+      "price_per_unit_idr": 115.0,
+      "available": true
+    },
+    {
+      "id_toko": "4dca95be-660d-5fed-9878-9062b235b697",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pasar Giwangan",
+      "unit": "ml",
+      "price_per_unit_idr": 27.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 17.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 149.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 140.0,
+      "available": false
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 175.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 90.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 220.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 155.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "ml",
+      "price_per_unit_idr": 18.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 48.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 45.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 17.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 45.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 66.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "387e3b9c-9394-5db5-bf04-b07c7025496f",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 48.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 12.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 10.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 13.5,
+      "available": false
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 10.5,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "ee07986a-9b24-5ac9-a587-deef6bb8413c",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 25.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 75.0,
+      "available": true
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "g",
+      "price_per_unit_idr": 125.0,
+      "available": false
+    },
+    {
+      "id_toko": "1ca1525f-9c4b-57d0-9687-df73d32fac8d",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pasar Kotagede",
+      "unit": "ml",
+      "price_per_unit_idr": 33.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 133.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 38.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 120.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 190.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 130.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 55.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 210.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "ml",
+      "price_per_unit_idr": 17.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 28.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 46.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 44.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 13.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 14.0,
+      "available": false
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 55.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 18.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "387e3b9c-9394-5db5-bf04-b07c7025496f",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 59.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 12.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 70.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 11.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 29.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 12.5,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 19.0,
+      "available": false
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 10.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 70.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "g",
+      "price_per_unit_idr": 120.0,
+      "available": true
+    },
+    {
+      "id_toko": "10c51d0b-d896-58b0-a361-4381a7aaf23c",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pasar Prawirotaman",
+      "unit": "ml",
+      "price_per_unit_idr": 31.5,
+      "available": false
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 15.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 158.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 45.5,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 135.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 200.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 120.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "ad352f21-73b2-524a-8f22-ec63df429f23",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 50.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 150.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 220.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 155.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 150.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Terban",
+      "unit": "ml",
+      "price_per_unit_idr": 19.5,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 22.5,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 38.5,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 45.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 60.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 20.5,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 10.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 19.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pasar Terban",
+      "unit": "g",
+      "price_per_unit_idr": 11.0,
+      "available": true
+    },
+    {
+      "id_toko": "06ee6872-8caf-5d0a-bbf0-51511646828e",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pasar Terban",
+      "unit": "ml",
+      "price_per_unit_idr": 30.5,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 16.5,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 137.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 138.5,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 40.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 215.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 170.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 175.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Sentul",
+      "unit": "ml",
+      "price_per_unit_idr": 20.5,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 27.5,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 52.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 14.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 46.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "ab94fa66-8aca-5d57-8f6c-70dcec9ab01a",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 12.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 11.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 14.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 20.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 80.0,
+      "available": true
+    },
+    {
+      "id_toko": "33ed3b51-3072-5000-a1db-48dc2a74c406",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pasar Sentul",
+      "unit": "g",
+      "price_per_unit_idr": 135.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 16.5,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 151.5,
+      "available": false
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 37.5,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "a467178c-9e84-52e4-b1c4-84e1faf88e67",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 130.0,
+      "available": false
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "107c7635-2db4-5690-bde6-c90538e287fd",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 190.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 135.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 170.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "8c0feec7-41df-5c01-84d3-4751b1924539",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 200.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 170.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "ml",
+      "price_per_unit_idr": 20.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 30.5,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 19.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 59.5,
+      "available": false
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "53f01835-9a19-5046-b528-3a3a47334968",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 68.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 19.5,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 10.5,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 14.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 11.5,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "5f611796-dd67-5edb-b0aa-c51264a547ba",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pasar Lempuyangan",
+      "unit": "g",
+      "price_per_unit_idr": 130.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 16.2,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 142.5,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 57.7,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 98.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 191.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 95.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 188.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "ml",
+      "price_per_unit_idr": 21.3,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 35.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 47.3,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 67.6,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 15.5,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 17.1,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 63.1,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 31.8,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 48.8,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 85.2,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 84.1,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 10.2,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 35.4,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 16.4,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "24182709-4bb9-57c0-b3d6-c9e6ebf3acc5",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "ml",
+      "price_per_unit_idr": 24.4,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 50.1,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "f96dee2c-6778-541a-a483-334c69012af6",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 113.6,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 20.5,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 11.5,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "37c653ae-9562-565d-8f02-5b6464b3ee7c",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 128.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 82.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "g",
+      "price_per_unit_idr": 134.0,
+      "available": true
+    },
+    {
+      "id_toko": "47fd6afb-41f4-5f1d-80f0-f86025312bce",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+      "unit": "ml",
+      "price_per_unit_idr": 36.1,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 19.5,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 153.9,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 178.5,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 37.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 96.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 176.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 102.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 165.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "ml",
+      "price_per_unit_idr": 162.3,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "ml",
+      "price_per_unit_idr": 22.8,
+      "available": false
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 34.1,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 50.8,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 51.1,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 11.8,
+      "available": false
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 18.5,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 24.1,
+      "available": false
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 57.9,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 21.7,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 51.7,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 76.4,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 82.4,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 12.2,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 38.6,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 16.1,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "24182709-4bb9-57c0-b3d6-c9e6ebf3acc5",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "ml",
+      "price_per_unit_idr": 22.9,
+      "available": false
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 53.6,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "f96dee2c-6778-541a-a483-334c69012af6",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 105.4,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 20.7,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 12.1,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "37c653ae-9562-565d-8f02-5b6464b3ee7c",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 139.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 82.0,
+      "available": true
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "g",
+      "price_per_unit_idr": 149.0,
+      "available": false
+    },
+    {
+      "id_toko": "8368b043-b284-5fc4-a7f1-9b49a1ebe3fc",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Pamella Swalayan Kusumanegara",
+      "unit": "ml",
+      "price_per_unit_idr": 35.3,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 18.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "67111f98-f664-5701-b84d-d92a3d7f73cd",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 154.3,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 176.9,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 42.6,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 166.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 100.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 168.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "ml",
+      "price_per_unit_idr": 157.2,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "ml",
+      "price_per_unit_idr": 20.8,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 27.8,
+      "available": false
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 49.5,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 45.0,
+      "available": false
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 13.4,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 16.3,
+      "available": false
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 25.9,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 60.5,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "f288acc1-f4a9-5ea7-ad8c-03a249803686",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 24.6,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "e66ff747-ab50-57a8-a064-917915148f5d",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 189.7,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 195.6,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "b736cd8a-0109-5f92-b8e7-983550d331b1",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 89.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "74d3a49c-2920-5d83-ac4f-65de56ae1ac6",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 87.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 13.5,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "2f2cf0c6-6616-5388-bc24-ed7262dd9315",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 36.4,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 15.5,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "24182709-4bb9-57c0-b3d6-c9e6ebf3acc5",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "ml",
+      "price_per_unit_idr": 22.1,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 54.9,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "f96dee2c-6778-541a-a483-334c69012af6",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 115.4,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 19.4,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "37c653ae-9562-565d-8f02-5b6464b3ee7c",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 138.0,
+      "available": true
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 78.0,
+      "available": false
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "g",
+      "price_per_unit_idr": 136.0,
+      "available": false
+    },
+    {
+      "id_toko": "b28b1863-faed-5a8b-8298-2d94ae421fb9",
+      "id_bahan": "e5df163c-3785-5155-9565-74255ebf6920",
+      "nama_toko": "Super Indo Urip Sumoharjo",
+      "unit": "ml",
+      "price_per_unit_idr": 32.3,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 50.5,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "1c49c1f4-f812-55ca-a90b-ab15868d2214",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 13.1,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "ab46e8a1-19c5-52e6-a86e-fb7b2836b8d5",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 138.7,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "74deab62-e7be-5321-8c59-a6c96b56f8a1",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 34.2,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "8e32bab3-6e1d-595e-8966-67966e8e6ca7",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 83.0,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "19bc5463-0bb8-5069-ac82-70bff66b2893",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 137.0,
+      "available": false
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "de63e6e5-de84-5b17-b74b-d6e4d7fe8b2f",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 85.0,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "51c18f0a-8767-5007-9f64-57e5881c099e",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 148.0,
+      "available": false
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 90.7,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "ml",
+      "price_per_unit_idr": 131.5,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "3015f864-350f-5761-b001-7817bff93dd4",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "ml",
+      "price_per_unit_idr": 18.6,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "10e81b44-78bc-507c-94b8-372a50dd9634",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 22.5,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "d55e58a5-2d8d-5719-9f68-e0b8d4ea4432",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 39.1,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "a6cc77c0-8782-57c6-b41f-ff5167590652",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 40.6,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "9e43e01e-9178-5746-9a95-7bc66a1cbcc6",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 12.7,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "53085206-f6a1-5c5a-b0a6-3c03678fb7a9",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 15.4,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "3414523d-7332-5195-aff6-0739c7054be9",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 16.0,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "fb5b23d3-1562-5e62-bcef-d561664ac207",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 50.4,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "70337357-77e3-525d-b4bf-1a431ccb197a",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 40.3,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 39.2,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 69.8,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 180.3,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 65.9,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "fb6ccf62-4549-523c-8b50-0705eb440573",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 8.9,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "e16fd998-aaa1-5518-879d-16b0c3cb6131",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 12.1,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "0cb20a43-c1aa-54cc-b750-bfc996ef8c84",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 45.4,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "5a8a0c68-8b05-5c8e-9a6c-b1bb39cdc6e6",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 19.2,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "0941f94f-c78e-52fa-b4d9-60bdd3e033f4",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 10.0,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "37c653ae-9562-565d-8f02-5b6464b3ee7c",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 121.0,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "97a4453c-59c5-5dd2-b131-0129ebe832af",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 70.0,
+      "available": true
+    },
+    {
+      "id_toko": "d4ee7102-5e96-5cda-abb8-0d9834c4530e",
+      "id_bahan": "a446f008-c1ad-51bf-a043-53d473ba1dfa",
+      "nama_toko": "Indogrosir Yogyakarta",
+      "unit": "g",
+      "price_per_unit_idr": 123.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 61.5,
+      "available": false
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 370.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 140.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 215.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "24f1557c-b38e-572f-b40e-f76e4fed885c",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 390.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "75fd84b5-1c32-58a8-9800-68d2d9d35cbf",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 320.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 99.0,
+      "available": false
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 49.5,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "e66ff747-ab50-57a8-a064-917915148f5d",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 175.0,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 77.5,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 205.5,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 68.5,
+      "available": false
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "c030cc93-f471-5f77-bb7b-f6543fccd1cb",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 236.5,
+      "available": true
+    },
+    {
+      "id_toko": "d71b6066-40e1-5faa-aff6-092d1b2e3b7b",
+      "id_bahan": "a5dab008-9d24-592e-a390-4ecf439e6b1a",
+      "nama_toko": "Toko Jazirah",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 60.5,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 355.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "f5f9e13f-b69a-5e3e-a774-8af65eda1653",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 165.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 300.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 32500.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "4d888812-b078-5cb3-a7fe-5fb7765feea3",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 210.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "75fd84b5-1c32-58a8-9800-68d2d9d35cbf",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 325.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 89.5,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "ml",
+      "price_per_unit_idr": 144.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 45.5,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "e66ff747-ab50-57a8-a064-917915148f5d",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 169.5,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 68.0,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "c096becd-c66e-5ddb-9bd5-8729c8260a39",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 170.0,
+      "available": false
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 69.5,
+      "available": false
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "c030cc93-f471-5f77-bb7b-f6543fccd1cb",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 202.5,
+      "available": true
+    },
+    {
+      "id_toko": "5fec8c2f-ae55-500e-9a68-0bba5563ff9b",
+      "id_bahan": "a5dab008-9d24-592e-a390-4ecf439e6b1a",
+      "nama_toko": "Toko Nur Abidin",
+      "unit": "g",
+      "price_per_unit_idr": 175.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "e580d904-8bbd-5947-96a8-c95037c16332",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 53.5,
+      "available": false
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "2513a268-8ef1-5a83-b796-3f6026496c25",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 370.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "305eb3ca-05da-5a2d-825a-5bb8c842234f",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 135.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "92115e1c-9609-5df5-9028-5807564c4d90",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 300.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "999d1797-d7c6-5c96-ba24-abf2e47b9166",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 36000.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "24f1557c-b38e-572f-b40e-f76e4fed885c",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 365.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "db4df37a-c605-5c9b-9167-1e41021f5919",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 81.5,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "c4bf8a38-68e3-56ad-994d-819dbee866b1",
+      "nama_toko": "Kavaa-na",
+      "unit": "ml",
+      "price_per_unit_idr": 142.5,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "d5ddc305-26ae-5db4-b701-80aff8a2096c",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 49.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "81eed1fb-f589-5872-a18a-63755d07d0a2",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 73.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "3a9fc099-1944-56ad-8686-d071b2cb11ed",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 70.5,
+      "available": false
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "c030cc93-f471-5f77-bb7b-f6543fccd1cb",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 200.0,
+      "available": true
+    },
+    {
+      "id_toko": "5e51667f-e132-5c18-9723-4b2f86428b7a",
+      "id_bahan": "a5dab008-9d24-592e-a390-4ecf439e6b1a",
+      "nama_toko": "Kavaa-na",
+      "unit": "g",
+      "price_per_unit_idr": 160.0,
+      "available": true
+    }
+  ]
+}
