@@ -621,16 +621,14 @@
     "case_id": "TC044",
     "message": "air mawar 500 ml buat kue",
     "expected_status": "TIDAK_ADA_SUPPLIER",
-    "outcome": "needs_clarification",
+    "outcome": "draft_ready",
     "passed": true,
     "disputed": false,
-    "matched_items": 0,
-    "expected_items": 0,
+    "matched_items": 1,
+    "expected_items": 1,
     "actual_items": 1,
     "missing_or_wrong": [],
-    "unexpected": [
-      "B061:ml=500.0"
-    ],
+    "unexpected": [],
     "reason": ""
   },
   {

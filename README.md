@@ -4,6 +4,10 @@ Layanan AI Engineer untuk capstone **Asah 2026**, tim **A26-CS130**. Koki Sultaf
 
 Sebelumnya kebutuhan dapur dicatat di kertas dan staf logistik sering harus menelepon dapur dari pasar untuk memastikan varian rempah atau lokasi supplier. Target proyek adalah mempercepat keputusan belanja dan mengurangi kesalahan bahan. Penghematan waktu dan penurunan kejadian stok habis masih perlu diukur bersama mitra.
 
+## Handoff tim Full Stack
+
+Adapter chat, container AE dan integrasi supplier sudah aktif di VPS. Source adapter dan migrasi juga disertakan dalam rilis Asah_API. Mulai dari [handoff perubahan VPS](docs/FULL_STACK_HANDOFF.md) untuk daftar file, kontrak FE, status data dan tugas tiap tim.
+
 ## Alur aplikasi
 
 ```text
@@ -46,9 +50,59 @@ Linear SVM dipilih untuk baseline intent karena Macro F1 lebih tinggi. Recall ke
 | Alur | Hasil dan batas evaluasi |
 | --- | --- |
 | Draft belanja | 41 dari 41 kasus sintetis yang dapat dinilai lulus pada parser deterministik. Empat kasus konversi satuan belum disepakati. [Laporan procurement](docs/sprint1-evaluation.json) |
-| RAG | Recall@5 10/10 pada set pengembangan sintetis. Evaluasi tersebut mengukur pencarian sumber, dan belum memenuhi uji jawaban akhir pada katalog UMKM asli. Vektor saat ini menggunakan TF-IDF, bukan embedding semantik. [Laporan RAG](docs/rag-retrieval-evaluation.json) |
+| RAG | Mode TF-IDF dan embedding E5 tersedia dengan ChromaDB + BM25. [Evaluasi retrieval](#evaluasi-retrieval-rag) memakai kasus sintetis. Uji jawaban akhir dengan katalog mitra masih diperlukan. |
 | Penolakan luar domain | 20 dari 20 pertanyaan luar domain ditolak pada set regresi guardrail lokal. Hasil untuk router LLM perlu dinilai terpisah. [Laporan guardrail](docs/guardrail-evaluation.json) |
-| Prediksi stok | Regresi linier mencapai MAE 88,5 dibanding moving average 100,0 pada histori sintetis dengan split waktu. Satuan berbeda per bahan. Hasilnya hanya untuk simulasi. [Laporan forecast](docs/stock-forecast-report.json) |
+| Prediksi stok | Holdout 30 hari pada 61 bahan simulasi, dengan horizon 7 hari. Macro WAPE 24,54% untuk regresi linear, 25,53% untuk Gradient Boosting, dan 28,38% untuk moving average. MAE dan RMSE disajikan per satuan di [laporan holdout](docs/ds-forecast-holdout.json). Evaluasi yang dipakai model aktif masih ada di [laporan serving](docs/stock-forecast-report.json). |
+
+## Main Quest Data Science
+
+Tujuh butir resmi dipetakan di [peta bukti DS](docs/DS_MAIN_QUEST.md). Urutan notebook dimulai dari [wrangling dan audit kualitas](notebooks/01_data_wrangling.ipynb), lalu [EDA kebutuhan rempah dan harga](notebooks/02_exploratory_data_analysis.ipynb). [Notebook forecasting](notebooks/04_forecasting_model.ipynb) menyiapkan evaluasi model dan contoh payload untuk dashboard. Hasil stok dan harga berasal dari fixture simulasi.
+
+## EDA dan evaluasi NLP ulasan F&B
+
+Eksperimen membandingkan dua konfigurasi pada fold yang sama. Sentimen
+menyisihkan satu outlet pada tiap fold. Deteksi aspek mengelompokkan teks
+ternormalisasi pada lima fold. Kedua konfigurasi memakai bobot kelas seimbang.
+Pada data sentimen, 1.304 ulasan positif dan 185 negatif masuk evaluasi.
+
+| Konfigurasi | Macro F1 sentimen F&B | Macro F1 deteksi aspek F&B |
+| --- | ---: | ---: |
+| TF-IDF kata + Logistic Regression | **0,852** | 0,758 |
+| TF-IDF karakter + Linear SVM | 0,844 | **0,804** |
+
+Logistic Regression dipilih untuk sentimen dan Linear SVM untuk aspek
+berdasarkan Macro F1 validasi silang. Pada uji transfer 59 anotasi Jogja,
+sentimen F&B mencapai 0,473 dan mendeteksi 0 dari 4 negatif. Deteksi aspek
+mencapai 0,755 pada 38 anotasi yang sesuai dengan tiga label model.
+Kedua model F&B tersedia untuk eksperimen. Endpoint sentimen tetap memakai
+model yang sudah ada. [Notebook](notebooks/fnb_supplier_nlp.ipynb) ·
+[Laporan evaluasi](docs/fnb-nlp-evaluation.json)
+
+Sumber publik adalah [dataset sentimen F&B Zenodo](https://zenodo.org/records/19238471)
+dan [dataset aspek restoran Telkom University Dataverse](https://doi.org/10.34820/FK2/UVHF0F).
+Detail atribusi dan pemetaan label ada di [catatan eksperimen](docs/FNB_NLP_EXPERIMENT.md).
+
+## Evaluasi retrieval RAG
+
+Kedua mode memakai indeks Chroma terpisah dengan corpus yang sama, 533 potongan dan 17 pertanyaan uji sintetis. Empat belas pertanyaan punya target sumber. Tiga kasus mengharapkan hasil kosong.
+
+| Mode | Recall@1 | Recall@5 | MRR@5 | Hasil kosong yang benar | Median pencarian setelah pemanasan |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TF-IDF + BM25 | 11/14 | 13/14 | 0,845 | 3/3 | 9,4 ms |
+| Multilingual E5-small + BM25 | 11/14 | 14/14 | 0,860 | 2/3 | 40,9 ms |
+
+TF-IDF menjadi default. E5 dapat diaktifkan untuk menguji parafrasa Indonesia dan campuran Inggris. Latensi diukur di mesin pengembangan. Uji ini mengukur pencarian sumber, sedangkan ketepatan jawaban LLM perlu diuji terpisah. [Kasus uji](data_science/nlp/rag_challenge.json) · [Laporan per kasus](docs/rag-semantic-evaluation.json)
+
+GridSearch pada tiga fold data latih memilih Linear SVM unigram dengan C=0,25. Macro F1 pada split uji turun dari 0,880 ke 0,781, sehingga artefak intent baseline dipertahankan. [Laporan tuning intent](docs/intent-tuning-report.json)
+
+## Direktori pemasok publik
+
+AE dapat mencari profil 25 pemasok Jogja dengan indeks tersendiri. Hasil
+menyertakan bukti produk, tautan profil, dan sumber rating jika tersedia.
+Rating direktori lama ditandai sebagai snapshot. Harga, stok, jumlah dan
+pengiriman perlu konfirmasi dari penawaran aktual. Lihat
+[dataset](data_science/supplier_jogja/README.md) dan
+[laporan uji endpoint](docs/public-supplier-evaluation.json).
 
 ## Data dan atribusi
 
@@ -56,7 +110,9 @@ Linear SVM dipilih untuk baseline intent karena Macro F1 lebih tinggi. Recall ke
 | --- | --- |
 | Katalog, resep, penawaran, kasus uji, intent | Tim Data Science A26-CS130. Harga, stok, resep, dan kalimat adalah sintetis. Nama dan alamat sebagian toko mengacu pada informasi publik. Lihat [README dan manifest handoff](data_science/handoff/paket_ai_engineer/README.md). |
 | Histori stok, ulasan, kontak demo | Dibuat oleh tim AI Engineer untuk pengujian. Skrip generator ada di [tools](tools/). Kontak demo bersifat sintetis. |
+| Profil pemasok dan rating publik | 25 profil bersumber, 14 rating dengan atribusi. Ada 59 anotasi parafrasa ulasan untuk eksplorasi NLP. [Sumber per baris dan batas penggunaan](data_science/supplier_jogja/README.md). |
 | SOP dan panduan | Ditulis oleh tim sebagai [basis pengetahuan draft](knowledge_base/README.md). Validasi Sultaf masih diperlukan. |
+| Embedding semantik | [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), lisensi MIT, digunakan lokal pada revisi yang dipatok. |
 | LLM dan library | [DeepSeek](https://platform.deepseek.com/), [Gemini](https://ai.google.dev/), [FastAPI](https://fastapi.tiangolo.com/), [ChromaDB](https://docs.trychroma.com/), dan [scikit-learn](https://scikit-learn.org/). Dependensi tersedia di [requirements.txt](ai_service/requirements.txt). |
 
 Data simulasi ditandai `synthetic_demo`. Stok riil diambil dari backend pada alur web. Resep operasional, penawaran aktif, dan histori pemakaian perlu berasal dari data mitra yang disetujui.
@@ -95,9 +151,31 @@ $env:PYTHONPATH = "."
 .\.venv\Scripts\python.exe tools/evaluate_rag.py
 ```
 
+Untuk mencoba mode semantik, lihat [persiapan E5 dan benchmark](docs/rag-chat.md#menjalankan-mode-semantik).
+
 ## Dokumentasi
 
 - [Peta bukti rubrik Asah](docs/RUBRIK.md) dan [status snapshot](docs/PROJECT_STATUS.md).
 - [Kontrak REST API](docs/API_CONTRACT.md) dan [OpenAPI JSON](docs/api-contract.json).
 - [RAG dan chatbot](docs/rag-chat.md), [penilaian supplier](docs/supplier-assessment.md), dan [MCP lokal](docs/mcp.md).
 - [Deploy AE](docs/deploy.md), [integrasi Full Stack](docs/INTEGRATION.md), dan [kebutuhan data](docs/DATA_REQUIREMENTS.md).
+
+## AE untuk katalog per restoran
+
+[Katalog per restoran](docs/RESTAURANT_CATALOG.md) mendukung daftar menu, dampak
+bahan, resep, dan estimasi berdasarkan snapshot dari backend. [Contoh Sultaf](data_science/restaurant_samples/README.md)
+memakai nama menu publik dan menautkan resep referensi. [Uji ulang 100 skenario](docs/role-scenario-results-after.json)
+lulus 100/100 pada FastAPI lokal setelah perbaikan routing dan konteks. Baseline
+dan batas uji dijelaskan di [laporan awal](docs/role-scenario-report.md).
+
+Bangun image AE dari akar repo dan jalankan dengan konfigurasi server.
+
+```powershell
+docker build -t sultaf-ae:local .
+docker run --rm --env-file .env -p 127.0.0.1:8000:8000 sultaf-ae:local
+```
+
+Container memakai retrieval TF-IDF bawaan. Gunakan `GENAI_SERVICE_TOKEN` di
+`.env`. Pada Compose VPS, tempatkan AE di jaringan internal dan arahkan
+API bisnis ke `http://ae:8000`. Gunakan volume untuk `/app/.local_chroma`
+dan `/app/.local_data` jika indeks dan log perlu dipertahankan.

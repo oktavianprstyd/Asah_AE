@@ -1,0 +1,349 @@
+{
+  "scope": "local FastAPI endpoint; no live web or LLM",
+  "cases": [
+    {
+      "mode": "tfidf",
+      "query": "daging kambing yang segar",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-01",
+        "JOG-02",
+        "JOG-13",
+        "JOG-14",
+        "JOG-15"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-01",
+        "JOG-14",
+        "JOG-13"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "daging kambing di Bantul yang bisa antar 4,5 kg",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-02",
+        "JOG-13"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-13",
+        "JOG-02"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "daging kambing di Sleman",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-15"
+      ],
+      "required_id": "JOG-15",
+      "returned_ids": [
+        "JOG-15"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "beli kambing hidup di Bantul",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-04",
+        "JOG-13"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-04",
+        "JOG-13"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "beras basmati di Kota Yogyakarta",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-05",
+        "JOG-12"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-05",
+        "JOG-12"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "rempah lokal di Sleman",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-07",
+        "JOG-16"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-07",
+        "JOG-16"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "rating Sayur Pawon Jogja",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-01"
+      ],
+      "required_id": "JOG-01",
+      "returned_ids": [
+        "JOG-01"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "rating Toko Hamidah",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-05"
+      ],
+      "required_id": "JOG-05",
+      "returned_ids": [
+        "JOG-05"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "Toko Hamidah",
+      "filters": {
+        "id_toko": "JOG-02"
+      },
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "daging kambing",
+      "filters": {
+        "id_toko": "JOG-03"
+      },
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "beras basmati",
+      "filters": {
+        "region": "Mlati"
+      },
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "tfidf",
+      "query": "kapulaga hijau",
+      "filters": {},
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "daging kambing yang segar",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-01",
+        "JOG-02",
+        "JOG-13",
+        "JOG-14",
+        "JOG-15"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-02",
+        "JOG-01",
+        "JOG-13"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "daging kambing di Bantul yang bisa antar 4,5 kg",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-02",
+        "JOG-13"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-02",
+        "JOG-13"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "daging kambing di Sleman",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-15"
+      ],
+      "required_id": "JOG-15",
+      "returned_ids": [
+        "JOG-15"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "beli kambing hidup di Bantul",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-04",
+        "JOG-13"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-04",
+        "JOG-13"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "beras basmati di Kota Yogyakarta",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-05",
+        "JOG-12"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-05",
+        "JOG-12"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "rempah lokal di Sleman",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-07",
+        "JOG-16"
+      ],
+      "required_id": null,
+      "returned_ids": [
+        "JOG-07",
+        "JOG-16"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "rating Sayur Pawon Jogja",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-01"
+      ],
+      "required_id": "JOG-01",
+      "returned_ids": [
+        "JOG-01"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "rating Toko Hamidah",
+      "filters": {},
+      "allowed_ids": [
+        "JOG-05"
+      ],
+      "required_id": "JOG-05",
+      "returned_ids": [
+        "JOG-05"
+      ],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "Toko Hamidah",
+      "filters": {
+        "id_toko": "JOG-02"
+      },
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "daging kambing",
+      "filters": {
+        "id_toko": "JOG-03"
+      },
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "beras basmati",
+      "filters": {
+        "region": "Mlati"
+      },
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "mode": "e5",
+      "query": "kapulaga hijau",
+      "filters": {},
+      "allowed_ids": [],
+      "required_id": null,
+      "returned_ids": [],
+      "status_code": 200,
+      "passed": true
+    }
+  ]
+}

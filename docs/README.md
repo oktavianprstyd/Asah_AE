@@ -1,9 +1,13 @@
 # Peta dokumen proyek
 
-Mulai dari [status saat ini](PROJECT_STATUS.md), lalu pakai dokumen sesuai kebutuhan:
+Untuk mengambil alih deployment API dan AE, mulai dari [handoff Full Stack](FULL_STACK_HANDOFF.md). Dokumen ini mencatat perubahan yang sudah aktif di VPS dan pekerjaan yang masih terbuka. Status diperbarui 12 Desember 2026.
 
 | Dokumen | Untuk apa |
 | --- | --- |
+| [FULL_STACK_HANDOFF.md](FULL_STACK_HANDOFF.md) | Pintu masuk tim FE/API/BE, daftar perubahan, kontrak dan urutan rilis |
+| [STAGING_API_VERIFICATION.md](STAGING_API_VERIFICATION.md) | Hasil tes API online, request ID dan backup adapter |
+| [AE_DOCKER_VPS.md](AE_DOCKER_VPS.md) | Container AE aktif, volume, operasi dan rollback |
+| [SUPPLIER_DATABASE_INTEGRATION.md](SUPPLIER_DATABASE_INTEGRATION.md) | Migrasi DB, rating publik, NLP, LLM dan cara impor ulang |
 | [ROADMAP.md](ROADMAP.md) | Gate dan urutan kerja sampai target pengumpulan 20 Desember |
 | [TASK_CHECKLIST.md](TASK_CHECKLIST.md) | Tugas AE, FS, DS, dan bukti rubrik |
 | [TECH_STACK.md](TECH_STACK.md) | Rencana teknologi vs yang sudah terlihat di checkout |
@@ -15,7 +19,7 @@ Mulai dari [status saat ini](PROJECT_STATUS.md), lalu pakai dokumen sesuai kebut
 | [rag-chat.md](rag-chat.md) | Detail implementasi chatbot/RAG lokal |
 | [supplier-assessment.md](supplier-assessment.md) | Penilaian supplier berbasis aspek, bobot, evaluasi, dan batas klaim |
 | [mcp.md](mcp.md) | Menjalankan layanan AE sebagai MCP server dan menyambungkannya ke klien |
-| [deploy.md](deploy.md) | Deploy AE ke VPS 1 GB (venv + systemd + Nginx/TLS) |
+| [deploy.md](deploy.md) | Arsip deployment native sebelum migrasi Docker |
 | [pr-summary.md](pr-summary.md) | Ringkasan PR untuk tim FS/DS: kontrak, integrasi, risiko |
 | [RUBRIK.md](RUBRIK.md) | Peta bukti per butir rubrik Gen AI, batas klaim, dan gap |
 | [sprint2-intent-report.md](sprint2-intent-report.md) | Evaluasi model intent sintetis |

@@ -1,0 +1,294 @@
+{
+  "sources": {
+    "sentiment": {
+      "catalog": "https://zenodo.org/records/19238471",
+      "url": "https://zenodo.org/records/19238471/files/Reviews_all_outlets_200.csv?download=1",
+      "file": "Reviews_all_outlets_200.csv",
+      "sha256": "334b55bd60b3e55c7a5609ff3479717fdf770080e7fe017b1ea7150cd9bf83b7",
+      "license": "CC BY 4.0 as listed by Zenodo"
+    },
+    "aspects": {
+      "catalog": "https://doi.org/10.34820/FK2/UVHF0F",
+      "url": "https://dataverse.telkomuniversity.ac.id/api/access/datafile/4189",
+      "file": "restaurant_absa_telkom.tab",
+      "sha256": "32177dca0d844f8d8a76f5013fa78229b13c3da6e855a4a19211d6d1160a9d2f",
+      "license": "CC0 as listed by Dataverse"
+    }
+  },
+  "scikit_learn_version": "1.6.1",
+  "fnb_sentiment": {
+    "raw_rows": 1600,
+    "raw_ratings": {
+      "1": 136,
+      "2": 49,
+      "3": 67,
+      "4": 189,
+      "5": 1159
+    },
+    "usable_rows": 1489,
+    "label_distribution": {
+      "positive": 1304,
+      "negative": 185
+    },
+    "holdout": "leave-one-outlet-out",
+    "outlets": 8,
+    "selected": "word_tfidf_logreg",
+    "models": {
+      "word_tfidf_logreg": {
+        "macro_f1": 0.8518,
+        "per_class": {
+          "negative": {
+            "precision": 0.7094,
+            "recall": 0.7784,
+            "f1-score": 0.7423,
+            "support": 185.0
+          },
+          "positive": {
+            "precision": 0.9681,
+            "recall": 0.9548,
+            "f1-score": 0.9614,
+            "support": 1304.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            144,
+            41
+          ],
+          [
+            59,
+            1245
+          ]
+        ]
+      },
+      "char_tfidf_svm": {
+        "macro_f1": 0.8444,
+        "per_class": {
+          "negative": {
+            "precision": 0.8026,
+            "recall": 0.6595,
+            "f1-score": 0.724,
+            "support": 185.0
+          },
+          "positive": {
+            "precision": 0.9529,
+            "recall": 0.977,
+            "f1-score": 0.9648,
+            "support": 1304.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            122,
+            63
+          ],
+          [
+            30,
+            1274
+          ]
+        ]
+      },
+      "majority": {
+        "macro_f1": 0.4669,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 185.0
+          },
+          "positive": {
+            "precision": 0.8758,
+            "recall": 1.0,
+            "f1-score": 0.9338,
+            "support": 1304.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "negative",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            185
+          ],
+          [
+            0,
+            1304
+          ]
+        ]
+      }
+    }
+  },
+  "fnb_aspects": {
+    "source_text_ids": 860,
+    "usable_rows": 860,
+    "per_aspect": {
+      "kualitas": 753,
+      "pelayanan": 270,
+      "harga": 207
+    },
+    "holdout": "five folds grouped by normalized text",
+    "selected": "char_tfidf_svm",
+    "models": {
+      "word_tfidf_logreg": {
+        "macro_f1": 0.7579,
+        "per_class": {
+          "harga": {
+            "precision": 0.64,
+            "recall": 0.6184,
+            "f1-score": 0.629,
+            "support": 207.0
+          },
+          "kualitas": {
+            "precision": 0.894,
+            "recall": 0.9748,
+            "f1-score": 0.9327,
+            "support": 753.0
+          },
+          "pelayanan": {
+            "precision": 0.75,
+            "recall": 0.6778,
+            "f1-score": 0.7121,
+            "support": 270.0
+          }
+        }
+      },
+      "char_tfidf_svm": {
+        "macro_f1": 0.8042,
+        "per_class": {
+          "harga": {
+            "precision": 0.7263,
+            "recall": 0.628,
+            "f1-score": 0.6736,
+            "support": 207.0
+          },
+          "kualitas": {
+            "precision": 0.9057,
+            "recall": 0.9695,
+            "f1-score": 0.9365,
+            "support": 753.0
+          },
+          "pelayanan": {
+            "precision": 0.8805,
+            "recall": 0.737,
+            "f1-score": 0.8024,
+            "support": 270.0
+          }
+        }
+      }
+    }
+  },
+  "jogja_transfer": {
+    "annotation_rows": 59,
+    "reviews": 52,
+    "suppliers": 7,
+    "sentiment_distribution": {
+      "positive": 55,
+      "negative": 4
+    },
+    "note": "Evaluation only on paraphrased supplier annotations. Whole-review sentiment is compared to aspect-clause polarity.",
+    "sentiment_fnb": {
+      "macro_f1": 0.4732,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "positive": {
+          "precision": 0.9298,
+          "recall": 0.9636,
+          "f1-score": 0.9464,
+          "support": 55.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "negative",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          53
+        ]
+      ]
+    },
+    "sentiment_synthetic_baseline": {
+      "macro_f1": 0.5184,
+      "per_class": {
+        "negative": {
+          "precision": 0.125,
+          "recall": 0.5,
+          "f1-score": 0.2,
+          "support": 4.0
+        },
+        "positive": {
+          "precision": 0.9535,
+          "recall": 0.7455,
+          "f1-score": 0.8367,
+          "support": 55.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "negative",
+        "positive"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          2
+        ],
+        [
+          14,
+          41
+        ]
+      ]
+    },
+    "aspect_rows_supported": 38,
+    "aspect_distribution": {
+      "harga": 12,
+      "kualitas": 16,
+      "kelengkapan": 16,
+      "pelayanan": 10,
+      "pengiriman": 5
+    },
+    "aspects_fnb": {
+      "macro_f1": 0.7545,
+      "per_class": {
+        "harga": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1-score": 0.9091,
+          "support": 12.0
+        },
+        "kualitas": {
+          "precision": 0.5714,
+          "recall": 0.75,
+          "f1-score": 0.6486,
+          "support": 16.0
+        },
+        "pelayanan": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1-score": 0.7059,
+          "support": 10.0
+        }
+      }
+    }
+  }
+}

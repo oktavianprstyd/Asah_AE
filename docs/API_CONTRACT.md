@@ -1,6 +1,6 @@
 # Kontrak API AE ↔ Full-Stack
 
-Status **usulan untuk disepakati Oktavian dan tim FS**, diperbarui 7 Desember 2026. Dokumen ini merangkum perilaku FastAPI lokal. Skema mesin ada di `api-contract.json` dan OpenAPI hidup di `/openapi.json` saat layanan berjalan. URL publik Express belum dibekukan; nama di bawah adalah endpoint **internal FastAPI**.
+Diperbarui 12 Desember 2026. Kontrak di bawah mendokumentasikan endpoint internal AE. Adapter API publik sudah terpasang di VPS. Kontrak widget yang berlaku dan pembagian pekerjaan tercatat di [handoff Full Stack](FULL_STACK_HANDOFF.md). OpenAPI runtime pada versi layanan yang diuji menjadi acuan validasi payload.
 
 ## Batas layanan
 
@@ -19,14 +19,15 @@ Status **usulan untuk disepakati Oktavian dan tim FS**, diperbarui 7 Desember 20
 | --- | --- | --- | --- |
 | `POST /api/v1/procurement/generate` | `message`, `catalog` wajib, `recipes`, `supplier_offers` | `outcome`, `generation_mode`, `draft_items`, `total_estimated_cost_idr`, `unmatched_mentions`, `source_catalog_ids` | Aktif; Gemini atau fallback deterministik |
 | `POST /api/v1/intent/route` | `message` | `in_scope`, `intent`, `confidence` | Aktif; skor bukan probabilitas terkalibrasi |
-| `POST /api/v1/knowledge/search` | `message`; opsional `source_type`, `category`, `status` | `results[]` berisi `source_id`, `source_type`, `content`, `score`, `category`, `status`; `data_label` | Aktif; BM25 + Chroma dengan filter metadata |
-| `POST /api/v1/chat/respond` | `message`; opsional snapshot `catalog`, `recipes`, `supplier_offers`, `has_active_draft` | `outcome`, `intent`, `answer`, `sources`, `draft`, `draft_display_items`, `generation_mode`, `data_label`, `request_id` | Aktif lokal; percakapan lintas pesan belum disimpan |
+| `POST /api/v1/knowledge/search` | `message`; opsional `source_type`, `source_kind`, `category`, `status`, `id_bahan`, `id_toko`, `region`, `available` | `results[]` berisi `source_id`, `source_type`, `content`, `score`, `category`, `status`; `data_label` | BM25 + Chroma. Filter digabungkan dengan AND. `available` membatasi ke penawaran simulasi. |
+| `POST /api/v1/chat/respond` | `message`; opsional snapshot `catalog`, `recipes`, `supplier_offers`, `has_active_draft` | `outcome`, `intent`, `answer`, `sources`, `draft`, `draft_display_items`, `generation_mode`, `data_label`, `request_id` | Endpoint AE tersedia. Adapter API menyimpan konteks enam pesan pengguna secara persisten |
 | `POST /api/v1/assistant/turn` | `message`, `session_id` wajib untuk state | `response` sama seperti chat + `state` (`menu_id`, `menu_name`, `portions`, `stage`) | Alur percakapan bernama: menu → porsi → rekomendasi |
 | `POST /api/v1/assistant/interpret` | `message`; opsional `recent_requests` (maksimal 6 permintaan sebelumnya) dan `routing_mode` | `action`, `message`, `source_type`; `route` untuk klien lama | Mode `actions` memilih aksi terstruktur; backend memvalidasi aksi dan mengambil data terbaru |
-| `POST /api/v1/assistant/knowledge` | `message`, `source_type` (`catalog`, `recipe`, atau `knowledge`) | Jawaban, label data, dan sumber yang dipakai | Pencarian RAG sesuai tipe sumber; jawaban menyantumkan bukti RAG |
+| `POST /api/v1/assistant/knowledge` | `message`, `source_type` (`catalog`, `recipe`, `knowledge`, atau `supplier`) | Jawaban, label data, dan sumber yang dipakai | Pencarian RAG sesuai tipe sumber; jawaban menyantumkan bukti RAG |
 | `GET /api/v1/chat/logs?limit=20` | Header token; `limit` 1–100 | Metadata request terbaru tanpa prompt/jawaban/rahasia | Diagnostik lokal SQLite |
 | `GET /api/v1/chat/misses?limit=20` | Header token | `misses[]` berisi alasan (`clarification`, `out_of_scope`, `fallback`, `no_source`), metadata; teks hanya bila diaktifkan | Pencatat miss lokal |
 | `POST /api/v1/supplier/assess` | Opsional `supplier_ids`, `weights`, `top` | `ranking[]` dengan skor per aspek, `composite`, `label`, `recommendation`, `generation_mode` | Aktif lokal; angka dari model lokal, narasi Gemini/template |
+| `POST /api/v1/supplier/grounded` | `message`, `candidates[]` dengan ID publik, bukti produk/aspek dan hasil NLP | `selected_ids`, `generation_mode`, `data_label=public_directory_snapshot` | Retrieval kandidat dari DB oleh API, pemilihan LLM dibatasi ke ID sumber. Rating ditampilkan API dari DB. |
 | `POST /api/v1/supplier/recommend` | `id_bahan`, `limit` | `options[]` berisi harga, `composite`, `skor_akhir`, `alasan` | Rekomendasi cepat lokal |
 | `POST /api/v1/stock/forecast` | `id_bahan?`, `material_names?`, `limit`, `horizon_hari` | `items[]` proyeksi, `hari_habis`, `rekomendasi_beli`; `model_terpilih`, `metrik` | Histori sintetis; filter nama bahan diterapkan sebelum ranking. |
 | `POST /api/v1/actions/execute` | `action_id`, `confirmed` | Status `sent`/`mocked`/`failed`/`completed`, `preview`, `data` opsional | Aksi hanya jalan setelah konfirmasi |
@@ -49,6 +50,32 @@ Referensi bahan pada resep/penawaran harus ada di katalog. Item draft hanya bole
 ```
 
 Contoh di atas menunjukkan **bentuk field**, bukan payload valid karena penanda `<uuid-bahan-dari-DB>` harus diganti UUID asli. Contoh request yang dapat dieksekusi ada di `../tests/fixtures/synthetic_request.json` dan paket handoff DS.
+
+## Direktori pemasok publik
+
+Untuk mengaktifkan rute ini pada caller web, kirim
+`routing_mode=actions` dan `public_supplier_directory=true` ke
+`POST /api/v1/assistant/interpret`. Jika hasilnya
+`action=knowledge, source_type=supplier`, panggil
+`POST /api/v1/assistant/knowledge` dengan kedua field berikut.
+
+```json
+{"message":"Cari daging kambing di Bantul untuk 4,5 kg","source_type":"supplier"}
+```
+
+Jawaban memakai `data_label=public_directory` dan memuat URL profil serta
+opsional URL rating di `sources[]`. AE hanya mengembalikan kandidat dalam
+direktori. Backend tetap memegang penawaran, stok, dan pesanan. Pencarian bisa
+dibatasi dengan `id_toko=JOG-xx` dan `region` untuk kecamatan.
+`/api/v1/knowledge/search` memilih indeks publik bila `status=public`.
+Indeks publik terpisah per mode embedding, dan jumlah penilaian sumber
+tidak dianggap bukti ketersediaan atau layanan pengiriman.
+
+Jalankan uji lokal dengan
+`python -m tools.evaluate_public_suppliers --mode both --out docs/public-supplier-evaluation.json`.
+Pengujian endpoint ini menjalankan FastAPI serta indeks asli, sementara uji
+kontrak interpretasi memakai respons provider yang dikendalikan. Uji browser
+dan provider aktif dilakukan setelah caller Full Stack mengaktifkan fitur.
 
 ## Sesi edit, quick action, dan penilaian supplier
 
@@ -74,3 +101,10 @@ Contoh di atas menunjukkan **bentuk field**, bukan payload valid karena penanda 
 4. Timeout, retry, error mapping, dan batas payload saat Gemini atau AE tidak tersedia.
 
 Lihat [INTEGRATION.md](INTEGRATION.md) untuk skenario uji end-to-end.
+
+## Katalog per restoran
+
+`POST /api/v1/restaurant/menu` menerima snapshot dari backend yang sudah
+memvalidasi akses pengguna ke restoran. Aksi `menu_list`, `menu_impact`,
+`recipe`, dan `draft` diproses dari katalog yang dikirim. Resep publik
+menghasilkan `estimate_only` untuk draft. Lihat [panduan katalog](RESTAURANT_CATALOG.md).

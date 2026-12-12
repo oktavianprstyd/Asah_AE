@@ -1,0 +1,516 @@
+{
+  "dataset": "synthetic challenge v1",
+  "results": [
+    {
+      "mode": "tfidf",
+      "chunk_count": 533,
+      "build_seconds": 4.75,
+      "positive_cases": 14,
+      "negative_cases": 3,
+      "recall_at_1": 0.786,
+      "recall_at_5": 0.929,
+      "mrr_at_5": 0.845,
+      "no_source_correct": 3,
+      "median_query_ms": 9.9,
+      "warm_median_query_ms": 9.4,
+      "cases": [
+        {
+          "question": "Apa nama cabai yang menghitam itu, maksudku rempah pepper hitam?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": "bahan:B012",
+          "retrieved": [
+            "bahan:B012",
+            "bahan:B059",
+            "bahan:B009",
+            "bahan:B010",
+            "bahan:B058"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Kalau cardamom impor yang butirnya hijau, bentuknya bagaimana?",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah_impor"
+          },
+          "expected": "bahan:B006",
+          "retrieved": [
+            "bahan:B006",
+            "bahan:B017",
+            "bahan:B016"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Aku perlu kapol putih lokal, cek varian yang benar",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah"
+          },
+          "expected": "bahan:B007",
+          "retrieved": [
+            "bahan:B007",
+            "bahan:B010"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Untuk bubuk coriander, spesifikasinya apa?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": "bahan:B058",
+          "retrieved": [
+            "bahan:B011",
+            "bahan:B059",
+            "bahan:B058",
+            "bahan:B013",
+            "bahan:B021"
+          ],
+          "rank": 3
+        },
+        {
+          "question": "Rempah citrus yang dikeringkan untuk masakan Arab namanya apa?",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah_impor"
+          },
+          "expected": "bahan:B016",
+          "retrieved": [
+            "bahan:B018",
+            "bahan:B020"
+          ],
+          "rank": null
+        },
+        {
+          "question": "Ada bahan berbentuk pasta wijen untuk hummus?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": "bahan:B036",
+          "retrieved": [
+            "bahan:B036",
+            "bahan:B037",
+            "bahan:B035",
+            "bahan:B020",
+            "bahan:B029"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Rempah yang juga disebut black seed atau jintan hitam",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah_impor"
+          },
+          "expected": "bahan:B057",
+          "retrieved": [
+            "bahan:B057",
+            "bahan:B016",
+            "bahan:B018"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Minyak hasil pemurnian mentega untuk nasi Arab",
+          "filters": {
+            "source_type": "catalog",
+            "category": "minyak_lemak"
+          },
+          "expected": "bahan:B022",
+          "retrieved": [
+            "bahan:B022",
+            "bahan:B050",
+            "bahan:B024",
+            "bahan:B023"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Resep teh susu rempah dari Aden",
+          "filters": {
+            "source_type": "recipe"
+          },
+          "expected": "resep:R012",
+          "retrieved": [
+            "resep:R012",
+            "resep:R011",
+            "resep:R001",
+            "resep:R015",
+            "resep:R017"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Isi makanan oles Arab dari terong yang dipanggang",
+          "filters": {
+            "source_type": "recipe"
+          },
+          "expected": "resep:R015",
+          "retrieved": [
+            "resep:R015",
+            "resep:R013",
+            "resep:R007",
+            "resep:R008"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Susunan bahan Mandhi versi kambing, jangan yang ayam",
+          "filters": {
+            "source_type": "recipe"
+          },
+          "expected": "resep:R019",
+          "retrieved": [
+            "resep:R019",
+            "resep:R002",
+            "resep:R001",
+            "resep:R006",
+            "resep:R004"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Pasar di kawasan Umbulharjo yang namanya Giwangan, alamatnya apa?",
+          "filters": {
+            "source_type": "supplier",
+            "source_kind": "shop",
+            "region": "Umbulharjo"
+          },
+          "expected": "toko:T04",
+          "retrieved": [
+            "toko:T04",
+            "toko:T16",
+            "toko:T11"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Minta lokasi pasar Terban, bukan Mirota Kampus",
+          "filters": {
+            "source_type": "supplier",
+            "source_kind": "shop",
+            "region": "Gondokusuman"
+          },
+          "expected": "toko:T07",
+          "retrieved": [
+            "toko:T10",
+            "toko:T07",
+            "toko:T03"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "Catatan harga terakhir beras yang panjang di Beringharjo",
+          "filters": {
+            "source_kind": "offer",
+            "id_bahan": "b001",
+            "id_toko": "t01"
+          },
+          "expected": "penawaran:T01:B001",
+          "retrieved": [
+            "penawaran:T01:B001"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Toko tersebut ada di Kecamatan Mlati?",
+          "filters": {
+            "source_kind": "shop",
+            "id_toko": "T01",
+            "region": "Mlati"
+          },
+          "expected": null,
+          "retrieved": [],
+          "rank": null
+        },
+        {
+          "question": "SOP pengadaan yang telah disahkan restoran",
+          "filters": {
+            "source_type": "knowledge",
+            "status": "approved"
+          },
+          "expected": null,
+          "retrieved": [],
+          "rank": null
+        },
+        {
+          "question": "Berapa kapasitas VRAM akselerator GPU?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": null,
+          "retrieved": [],
+          "rank": null
+        }
+      ]
+    },
+    {
+      "mode": "e5",
+      "chunk_count": 533,
+      "build_seconds": 45.6,
+      "positive_cases": 14,
+      "negative_cases": 3,
+      "recall_at_1": 0.786,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.86,
+      "no_source_correct": 2,
+      "median_query_ms": 40.9,
+      "warm_median_query_ms": 40.9,
+      "cases": [
+        {
+          "question": "Apa nama cabai yang menghitam itu, maksudku rempah pepper hitam?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": "bahan:B012",
+          "retrieved": [
+            "bahan:B012",
+            "bahan:B059",
+            "bahan:B053",
+            "bahan:B021",
+            "bahan:B010"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Kalau cardamom impor yang butirnya hijau, bentuknya bagaimana?",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah_impor"
+          },
+          "expected": "bahan:B006",
+          "retrieved": [
+            "bahan:B006",
+            "bahan:B017",
+            "bahan:B016",
+            "bahan:B019",
+            "bahan:B020"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Aku perlu kapol putih lokal, cek varian yang benar",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah"
+          },
+          "expected": "bahan:B007",
+          "retrieved": [
+            "bahan:B007",
+            "bahan:B010",
+            "bahan:B021",
+            "bahan:B058",
+            "bahan:B012"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Untuk bubuk coriander, spesifikasinya apa?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": "bahan:B058",
+          "retrieved": [
+            "bahan:B011",
+            "bahan:B013",
+            "bahan:B058",
+            "bahan:B059",
+            "bahan:B021"
+          ],
+          "rank": 3
+        },
+        {
+          "question": "Rempah citrus yang dikeringkan untuk masakan Arab namanya apa?",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah_impor"
+          },
+          "expected": "bahan:B016",
+          "retrieved": [
+            "bahan:B018",
+            "bahan:B020",
+            "bahan:B017",
+            "bahan:B019",
+            "bahan:B016"
+          ],
+          "rank": 5
+        },
+        {
+          "question": "Ada bahan berbentuk pasta wijen untuk hummus?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": "bahan:B036",
+          "retrieved": [
+            "bahan:B036",
+            "bahan:B020",
+            "bahan:B037",
+            "bahan:B035",
+            "bahan:B044"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Rempah yang juga disebut black seed atau jintan hitam",
+          "filters": {
+            "source_type": "catalog",
+            "category": "rempah_impor"
+          },
+          "expected": "bahan:B057",
+          "retrieved": [
+            "bahan:B057",
+            "bahan:B016",
+            "bahan:B018",
+            "bahan:B020",
+            "bahan:B019"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Minyak hasil pemurnian mentega untuk nasi Arab",
+          "filters": {
+            "source_type": "catalog",
+            "category": "minyak_lemak"
+          },
+          "expected": "bahan:B022",
+          "retrieved": [
+            "bahan:B022",
+            "bahan:B050",
+            "bahan:B024",
+            "bahan:B023"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Resep teh susu rempah dari Aden",
+          "filters": {
+            "source_type": "recipe"
+          },
+          "expected": "resep:R012",
+          "retrieved": [
+            "resep:R012",
+            "resep:R011",
+            "resep:R015",
+            "resep:R017",
+            "resep:R007"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Isi makanan oles Arab dari terong yang dipanggang",
+          "filters": {
+            "source_type": "recipe"
+          },
+          "expected": "resep:R015",
+          "retrieved": [
+            "resep:R015",
+            "resep:R007",
+            "resep:R013",
+            "resep:R008",
+            "resep:R014"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Susunan bahan Mandhi versi kambing, jangan yang ayam",
+          "filters": {
+            "source_type": "recipe"
+          },
+          "expected": "resep:R019",
+          "retrieved": [
+            "resep:R019",
+            "resep:R002",
+            "resep:R001",
+            "resep:R004",
+            "resep:R006"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Pasar di kawasan Umbulharjo yang namanya Giwangan, alamatnya apa?",
+          "filters": {
+            "source_type": "supplier",
+            "source_kind": "shop",
+            "region": "Umbulharjo"
+          },
+          "expected": "toko:T04",
+          "retrieved": [
+            "toko:T04",
+            "toko:T16",
+            "toko:T11"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Minta lokasi pasar Terban, bukan Mirota Kampus",
+          "filters": {
+            "source_type": "supplier",
+            "source_kind": "shop",
+            "region": "Gondokusuman"
+          },
+          "expected": "toko:T07",
+          "retrieved": [
+            "toko:T10",
+            "toko:T07",
+            "toko:T03",
+            "toko:T15",
+            "toko:T12"
+          ],
+          "rank": 2
+        },
+        {
+          "question": "Catatan harga terakhir beras yang panjang di Beringharjo",
+          "filters": {
+            "source_kind": "offer",
+            "id_bahan": "b001",
+            "id_toko": "t01"
+          },
+          "expected": "penawaran:T01:B001",
+          "retrieved": [
+            "penawaran:T01:B001"
+          ],
+          "rank": 1
+        },
+        {
+          "question": "Toko tersebut ada di Kecamatan Mlati?",
+          "filters": {
+            "source_kind": "shop",
+            "id_toko": "T01",
+            "region": "Mlati"
+          },
+          "expected": null,
+          "retrieved": [],
+          "rank": null
+        },
+        {
+          "question": "SOP pengadaan yang telah disahkan restoran",
+          "filters": {
+            "source_type": "knowledge",
+            "status": "approved"
+          },
+          "expected": null,
+          "retrieved": [],
+          "rank": null
+        },
+        {
+          "question": "Berapa kapasitas VRAM akselerator GPU?",
+          "filters": {
+            "source_type": "catalog"
+          },
+          "expected": null,
+          "retrieved": [
+            "bahan:B033",
+            "bahan:B010",
+            "bahan:B051",
+            "bahan:B034",
+            "bahan:B040"
+          ],
+          "rank": null
+        }
+      ]
+    }
+  ]
+}

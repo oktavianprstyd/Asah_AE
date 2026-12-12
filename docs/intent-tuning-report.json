@@ -1,0 +1,88 @@
+{
+  "dataset": "synthetic_demo",
+  "train_rows": 528,
+  "holdout_rows": 130,
+  "selection": "Training-only 3-fold StratifiedGroupKFold by template, scored with macro F1",
+  "best_params": {
+    "linearsvc__C": 0.25,
+    "tfidfvectorizer__ngram_range": [
+      1,
+      1
+    ]
+  },
+  "training_cv": [
+    {
+      "params": {
+        "linearsvc__C": 0.25,
+        "tfidfvectorizer__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "macro_f1": 0.7895
+    },
+    {
+      "params": {
+        "linearsvc__C": 0.25,
+        "tfidfvectorizer__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "macro_f1": 0.7421
+    },
+    {
+      "params": {
+        "linearsvc__C": 1.0,
+        "tfidfvectorizer__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "macro_f1": 0.7652
+    },
+    {
+      "params": {
+        "linearsvc__C": 1.0,
+        "tfidfvectorizer__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "macro_f1": 0.71
+    },
+    {
+      "params": {
+        "linearsvc__C": 4.0,
+        "tfidfvectorizer__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "macro_f1": 0.7458
+    },
+    {
+      "params": {
+        "linearsvc__C": 4.0,
+        "tfidfvectorizer__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "macro_f1": 0.704
+    }
+  ],
+  "holdout": {
+    "baseline": {
+      "accuracy": 0.9077,
+      "macro_f1": 0.8797,
+      "urgent_stockout_recall": 0.5
+    },
+    "tuned": {
+      "accuracy": 0.8692,
+      "macro_f1": 0.7812,
+      "urgent_stockout_recall": 0.25
+    }
+  },
+  "runtime_model_changed": false
+}

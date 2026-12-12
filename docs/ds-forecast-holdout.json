@@ -1,0 +1,1928 @@
+{
+  "data_label": "synthetic_demo",
+  "holdout_days": 30,
+  "horizon_days": 7,
+  "origins_per_material": 24,
+  "stock_movement": "keluar",
+  "protocol": "Fit before holdout. At each origin use only prior observations and forecast recursively.",
+  "material_count": 61,
+  "by_unit": {
+    "butir": {
+      "moving_average": {
+        "mae": 1.0207,
+        "rmse": 1.2397,
+        "mape_percent": 31.4768,
+        "wape_percent": 29.6817
+      },
+      "linear_regression": {
+        "mae": 0.8897,
+        "rmse": 1.033,
+        "mape_percent": 31.6748,
+        "wape_percent": 25.874
+      },
+      "gradient_boosting": {
+        "mae": 0.9721,
+        "rmse": 1.1102,
+        "mape_percent": 34.6524,
+        "wape_percent": 28.2681
+      }
+    },
+    "g": {
+      "moving_average": {
+        "mae": 107.8714,
+        "rmse": 139.2029,
+        "mape_percent": 31.7191,
+        "wape_percent": 28.1353
+      },
+      "linear_regression": {
+        "mae": 93.3717,
+        "rmse": 113.501,
+        "mape_percent": 27.8163,
+        "wape_percent": 24.3534
+      },
+      "gradient_boosting": {
+        "mae": 96.3446,
+        "rmse": 118.7175,
+        "mape_percent": 28.5862,
+        "wape_percent": 25.1288
+      }
+    },
+    "lembar": {
+      "moving_average": {
+        "mae": 0.7601,
+        "rmse": 0.8831,
+        "mape_percent": 39.9974,
+        "wape_percent": 34.0715
+      },
+      "linear_regression": {
+        "mae": 0.6057,
+        "rmse": 0.6728,
+        "mape_percent": 32.0948,
+        "wape_percent": 27.148
+      },
+      "gradient_boosting": {
+        "mae": 0.6434,
+        "rmse": 0.7448,
+        "mape_percent": 35.9941,
+        "wape_percent": 28.8406
+      }
+    },
+    "ml": {
+      "moving_average": {
+        "mae": 77.3853,
+        "rmse": 96.1593,
+        "mape_percent": 34.32,
+        "wape_percent": 29.752
+      },
+      "linear_regression": {
+        "mae": 60.9428,
+        "rmse": 73.9457,
+        "mape_percent": 27.605,
+        "wape_percent": 23.4304
+      },
+      "gradient_boosting": {
+        "mae": 68.5687,
+        "rmse": 85.5857,
+        "mape_percent": 30.1099,
+        "wape_percent": 26.3623
+      }
+    }
+  },
+  "macro_wape_percent": {
+    "moving_average": {
+      "wape_percent": 28.3766,
+      "material_count": 61
+    },
+    "linear_regression": {
+      "wape_percent": 24.5409,
+      "material_count": 61
+    },
+    "gradient_boosting": {
+      "wape_percent": 25.527,
+      "material_count": 61
+    }
+  },
+  "sample": {
+    "id_bahan": "B001",
+    "nama_bahan": "Beras basmati",
+    "satuan": "g",
+    "dates": [
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14"
+    ],
+    "actual": [
+      392.7,
+      239.5,
+      292.0,
+      243.8,
+      626.7,
+      612.8,
+      943.5
+    ],
+    "predictions": {
+      "moving_average": [
+        449.5,
+        449.5,
+        449.5,
+        449.5,
+        449.5,
+        449.5,
+        449.5
+      ],
+      "linear_regression": [
+        603.1041,
+        445.7653,
+        417.3158,
+        484.249,
+        440.6188,
+        387.0374,
+        676.4342
+      ],
+      "gradient_boosting": [
+        815.5795,
+        436.1379,
+        380.0458,
+        427.5288,
+        445.6154,
+        444.5164,
+        623.251
+      ]
+    }
+  },
+  "materials": [
+    {
+      "id_bahan": "B001",
+      "nama_bahan": "Beras basmati",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 162.4416,
+          "rmse": 201.873,
+          "mape_percent": 33.561,
+          "wape_percent": 30.8673
+        },
+        "linear_regression": {
+          "mae": 114.7861,
+          "rmse": 138.0599,
+          "mape_percent": 23.979,
+          "wape_percent": 21.8117
+        },
+        "gradient_boosting": {
+          "mae": 119.5638,
+          "rmse": 152.719,
+          "mape_percent": 25.0336,
+          "wape_percent": 22.7196
+        }
+      }
+    },
+    {
+      "id_bahan": "B002",
+      "nama_bahan": "Beras putih",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 101.149,
+          "rmse": 126.2728,
+          "mape_percent": 30.5806,
+          "wape_percent": 27.3887
+        },
+        "linear_regression": {
+          "mae": 88.4972,
+          "rmse": 105.9714,
+          "mape_percent": 25.877,
+          "wape_percent": 23.9629
+        },
+        "gradient_boosting": {
+          "mae": 91.1474,
+          "rmse": 108.8532,
+          "mape_percent": 27.3071,
+          "wape_percent": 24.6805
+        }
+      }
+    },
+    {
+      "id_bahan": "B003",
+      "nama_bahan": "Daging kambing",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 133.0696,
+          "rmse": 162.6812,
+          "mape_percent": 27.0364,
+          "wape_percent": 24.677
+        },
+        "linear_regression": {
+          "mae": 104.7799,
+          "rmse": 118.7617,
+          "mape_percent": 21.2887,
+          "wape_percent": 19.4308
+        },
+        "gradient_boosting": {
+          "mae": 121.6863,
+          "rmse": 140.1258,
+          "mape_percent": 23.2666,
+          "wape_percent": 22.566
+        }
+      }
+    },
+    {
+      "id_bahan": "B004",
+      "nama_bahan": "Daging sapi",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 109.3162,
+          "rmse": 132.3157,
+          "mape_percent": 28.1727,
+          "wape_percent": 24.8721
+        },
+        "linear_regression": {
+          "mae": 115.5934,
+          "rmse": 139.2495,
+          "mape_percent": 29.3933,
+          "wape_percent": 26.3003
+        },
+        "gradient_boosting": {
+          "mae": 104.3658,
+          "rmse": 124.3396,
+          "mape_percent": 26.5953,
+          "wape_percent": 23.7458
+        }
+      }
+    },
+    {
+      "id_bahan": "B005",
+      "nama_bahan": "Ayam broiler",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 109.1759,
+          "rmse": 143.0542,
+          "mape_percent": 29.9701,
+          "wape_percent": 26.6598
+        },
+        "linear_regression": {
+          "mae": 110.8098,
+          "rmse": 131.8974,
+          "mape_percent": 32.7363,
+          "wape_percent": 27.0588
+        },
+        "gradient_boosting": {
+          "mae": 120.2588,
+          "rmse": 144.8,
+          "mape_percent": 35.5613,
+          "wape_percent": 29.3662
+        }
+      }
+    },
+    {
+      "id_bahan": "B006",
+      "nama_bahan": "Kapulaga hijau",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 77.6076,
+          "rmse": 100.5265,
+          "mape_percent": 31.6999,
+          "wape_percent": 24.9444
+        },
+        "linear_regression": {
+          "mae": 85.2921,
+          "rmse": 99.2574,
+          "mape_percent": 32.6708,
+          "wape_percent": 27.4144
+        },
+        "gradient_boosting": {
+          "mae": 84.4414,
+          "rmse": 95.7356,
+          "mape_percent": 31.7385,
+          "wape_percent": 27.1409
+        }
+      }
+    },
+    {
+      "id_bahan": "B007",
+      "nama_bahan": "Kapulaga lokal",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 130.1549,
+          "rmse": 166.1586,
+          "mape_percent": 34.715,
+          "wape_percent": 30.651
+        },
+        "linear_regression": {
+          "mae": 87.1894,
+          "rmse": 107.7957,
+          "mape_percent": 23.1432,
+          "wape_percent": 20.5328
+        },
+        "gradient_boosting": {
+          "mae": 104.2636,
+          "rmse": 132.6026,
+          "mape_percent": 26.13,
+          "wape_percent": 24.5537
+        }
+      }
+    },
+    {
+      "id_bahan": "B008",
+      "nama_bahan": "Kayu manis batang",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 143.0861,
+          "rmse": 174.5872,
+          "mape_percent": 31.0576,
+          "wape_percent": 28.7746
+        },
+        "linear_regression": {
+          "mae": 105.7621,
+          "rmse": 130.8741,
+          "mape_percent": 21.9997,
+          "wape_percent": 21.2687
+        },
+        "gradient_boosting": {
+          "mae": 117.3401,
+          "rmse": 141.6533,
+          "mape_percent": 24.0897,
+          "wape_percent": 23.5971
+        }
+      }
+    },
+    {
+      "id_bahan": "B009",
+      "nama_bahan": "Cengkeh",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 92.0845,
+          "rmse": 117.8871,
+          "mape_percent": 27.8265,
+          "wape_percent": 26.1004
+        },
+        "linear_regression": {
+          "mae": 71.4898,
+          "rmse": 91.589,
+          "mape_percent": 20.3525,
+          "wape_percent": 20.263
+        },
+        "gradient_boosting": {
+          "mae": 74.5072,
+          "rmse": 91.8358,
+          "mape_percent": 21.1574,
+          "wape_percent": 21.1183
+        }
+      }
+    },
+    {
+      "id_bahan": "B010",
+      "nama_bahan": "Jintan putih",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 110.4069,
+          "rmse": 134.4517,
+          "mape_percent": 29.7018,
+          "wape_percent": 27.6581
+        },
+        "linear_regression": {
+          "mae": 92.0493,
+          "rmse": 117.5957,
+          "mape_percent": 26.4053,
+          "wape_percent": 23.0593
+        },
+        "gradient_boosting": {
+          "mae": 92.0185,
+          "rmse": 116.0364,
+          "mape_percent": 26.6782,
+          "wape_percent": 23.0516
+        }
+      }
+    },
+    {
+      "id_bahan": "B011",
+      "nama_bahan": "Ketumbar biji",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 109.84,
+          "rmse": 143.0031,
+          "mape_percent": 32.6352,
+          "wape_percent": 31.9924
+        },
+        "linear_regression": {
+          "mae": 101.1063,
+          "rmse": 118.4842,
+          "mape_percent": 32.5918,
+          "wape_percent": 29.4486
+        },
+        "gradient_boosting": {
+          "mae": 104.3256,
+          "rmse": 126.403,
+          "mape_percent": 33.1795,
+          "wape_percent": 30.3863
+        }
+      }
+    },
+    {
+      "id_bahan": "B012",
+      "nama_bahan": "Lada hitam",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 103.475,
+          "rmse": 123.1154,
+          "mape_percent": 30.9821,
+          "wape_percent": 27.3245
+        },
+        "linear_regression": {
+          "mae": 102.8034,
+          "rmse": 121.2169,
+          "mape_percent": 31.6778,
+          "wape_percent": 27.1471
+        },
+        "gradient_boosting": {
+          "mae": 107.7538,
+          "rmse": 129.4225,
+          "mape_percent": 32.6858,
+          "wape_percent": 28.4544
+        }
+      }
+    },
+    {
+      "id_bahan": "B013",
+      "nama_bahan": "Kunyit bubuk",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 98.1696,
+          "rmse": 119.5969,
+          "mape_percent": 44.0697,
+          "wape_percent": 34.7163
+        },
+        "linear_regression": {
+          "mae": 78.1979,
+          "rmse": 93.6337,
+          "mape_percent": 34.6205,
+          "wape_percent": 27.6536
+        },
+        "gradient_boosting": {
+          "mae": 79.2423,
+          "rmse": 92.2067,
+          "mape_percent": 33.8529,
+          "wape_percent": 28.0229
+        }
+      }
+    },
+    {
+      "id_bahan": "B014",
+      "nama_bahan": "Pala biji",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 94.8028,
+          "rmse": 129.6749,
+          "mape_percent": 23.9549,
+          "wape_percent": 23.5679
+        },
+        "linear_regression": {
+          "mae": 100.1415,
+          "rmse": 116.1817,
+          "mape_percent": 26.3374,
+          "wape_percent": 24.8951
+        },
+        "gradient_boosting": {
+          "mae": 92.1761,
+          "rmse": 109.1179,
+          "mape_percent": 23.5374,
+          "wape_percent": 22.9149
+        }
+      }
+    },
+    {
+      "id_bahan": "B015",
+      "nama_bahan": "Bunga lawang",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 113.0829,
+          "rmse": 148.2278,
+          "mape_percent": 28.8304,
+          "wape_percent": 27.1928
+        },
+        "linear_regression": {
+          "mae": 97.9169,
+          "rmse": 112.8838,
+          "mape_percent": 25.3729,
+          "wape_percent": 23.5458
+        },
+        "gradient_boosting": {
+          "mae": 98.7015,
+          "rmse": 119.5133,
+          "mape_percent": 26.277,
+          "wape_percent": 23.7345
+        }
+      }
+    },
+    {
+      "id_bahan": "B016",
+      "nama_bahan": "Loomi (lemon kering)",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 98.0464,
+          "rmse": 123.9756,
+          "mape_percent": 35.8592,
+          "wape_percent": 30.4322
+        },
+        "linear_regression": {
+          "mae": 82.1951,
+          "rmse": 94.4007,
+          "mape_percent": 28.6543,
+          "wape_percent": 25.5122
+        },
+        "gradient_boosting": {
+          "mae": 83.8093,
+          "rmse": 97.4308,
+          "mape_percent": 28.4735,
+          "wape_percent": 26.0132
+        }
+      }
+    },
+    {
+      "id_bahan": "B017",
+      "nama_bahan": "Saffron",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 88.258,
+          "rmse": 116.7515,
+          "mape_percent": 22.6711,
+          "wape_percent": 21.178
+        },
+        "linear_regression": {
+          "mae": 89.9578,
+          "rmse": 107.0702,
+          "mape_percent": 20.9911,
+          "wape_percent": 21.5859
+        },
+        "gradient_boosting": {
+          "mae": 94.2472,
+          "rmse": 115.8285,
+          "mape_percent": 22.0363,
+          "wape_percent": 22.6152
+        }
+      }
+    },
+    {
+      "id_bahan": "B018",
+      "nama_bahan": "Bumbu baharat",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 126.1825,
+          "rmse": 157.3745,
+          "mape_percent": 34.5288,
+          "wape_percent": 30.3598
+        },
+        "linear_regression": {
+          "mae": 109.4998,
+          "rmse": 132.8147,
+          "mape_percent": 28.9882,
+          "wape_percent": 26.3459
+        },
+        "gradient_boosting": {
+          "mae": 120.2392,
+          "rmse": 149.6848,
+          "mape_percent": 31.2907,
+          "wape_percent": 28.9298
+        }
+      }
+    },
+    {
+      "id_bahan": "B019",
+      "nama_bahan": "Sumac",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 105.7842,
+          "rmse": 130.3525,
+          "mape_percent": 28.2188,
+          "wape_percent": 24.9298
+        },
+        "linear_regression": {
+          "mae": 110.5527,
+          "rmse": 127.8232,
+          "mape_percent": 29.6878,
+          "wape_percent": 26.0536
+        },
+        "gradient_boosting": {
+          "mae": 120.7723,
+          "rmse": 140.0153,
+          "mape_percent": 32.2358,
+          "wape_percent": 28.462
+        }
+      }
+    },
+    {
+      "id_bahan": "B020",
+      "nama_bahan": "Za'atar",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 110.6636,
+          "rmse": 139.6155,
+          "mape_percent": 26.2775,
+          "wape_percent": 24.8483
+        },
+        "linear_regression": {
+          "mae": 92.9875,
+          "rmse": 115.8284,
+          "mape_percent": 23.4233,
+          "wape_percent": 20.8793
+        },
+        "gradient_boosting": {
+          "mae": 101.0986,
+          "rmse": 123.7614,
+          "mape_percent": 25.2862,
+          "wape_percent": 22.7006
+        }
+      }
+    },
+    {
+      "id_bahan": "B021",
+      "nama_bahan": "Paprika bubuk",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 113.7395,
+          "rmse": 134.5684,
+          "mape_percent": 34.8815,
+          "wape_percent": 30.4345
+        },
+        "linear_regression": {
+          "mae": 80.9604,
+          "rmse": 95.7637,
+          "mape_percent": 25.6471,
+          "wape_percent": 21.6634
+        },
+        "gradient_boosting": {
+          "mae": 87.9893,
+          "rmse": 107.3561,
+          "mape_percent": 27.6183,
+          "wape_percent": 23.5442
+        }
+      }
+    },
+    {
+      "id_bahan": "B022",
+      "nama_bahan": "Minyak samin",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 79.8743,
+          "rmse": 99.8452,
+          "mape_percent": 30.9112,
+          "wape_percent": 28.4608
+        },
+        "linear_regression": {
+          "mae": 69.9616,
+          "rmse": 84.2581,
+          "mape_percent": 28.6987,
+          "wape_percent": 24.9287
+        },
+        "gradient_boosting": {
+          "mae": 74.404,
+          "rmse": 89.4907,
+          "mape_percent": 30.5958,
+          "wape_percent": 26.5116
+        }
+      }
+    },
+    {
+      "id_bahan": "B023",
+      "nama_bahan": "Minyak zaitun",
+      "satuan": "ml",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 102.9558,
+          "rmse": 125.5246,
+          "mape_percent": 32.996,
+          "wape_percent": 28.1319
+        },
+        "linear_regression": {
+          "mae": 82.9079,
+          "rmse": 95.0997,
+          "mape_percent": 23.9814,
+          "wape_percent": 22.654
+        },
+        "gradient_boosting": {
+          "mae": 95.9216,
+          "rmse": 115.56,
+          "mape_percent": 26.904,
+          "wape_percent": 26.2099
+        }
+      }
+    },
+    {
+      "id_bahan": "B024",
+      "nama_bahan": "Minyak goreng",
+      "satuan": "ml",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 71.6228,
+          "rmse": 86.6035,
+          "mape_percent": 33.2624,
+          "wape_percent": 28.2784
+        },
+        "linear_regression": {
+          "mae": 50.4436,
+          "rmse": 59.4843,
+          "mape_percent": 22.2412,
+          "wape_percent": 19.9164
+        },
+        "gradient_boosting": {
+          "mae": 59.0453,
+          "rmse": 70.268,
+          "mape_percent": 26.3718,
+          "wape_percent": 23.3125
+        }
+      }
+    },
+    {
+      "id_bahan": "B025",
+      "nama_bahan": "Bawang bombay",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 116.9132,
+          "rmse": 144.7235,
+          "mape_percent": 29.9352,
+          "wape_percent": 26.3896
+        },
+        "linear_regression": {
+          "mae": 96.1112,
+          "rmse": 114.5895,
+          "mape_percent": 23.3005,
+          "wape_percent": 21.6942
+        },
+        "gradient_boosting": {
+          "mae": 87.5409,
+          "rmse": 114.5217,
+          "mape_percent": 22.3886,
+          "wape_percent": 19.7597
+        }
+      }
+    },
+    {
+      "id_bahan": "B026",
+      "nama_bahan": "Bawang putih",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 125.4279,
+          "rmse": 140.8265,
+          "mape_percent": 31.1689,
+          "wape_percent": 26.8768
+        },
+        "linear_regression": {
+          "mae": 125.091,
+          "rmse": 145.4775,
+          "mape_percent": 33.468,
+          "wape_percent": 26.8046
+        },
+        "gradient_boosting": {
+          "mae": 111.2604,
+          "rmse": 130.8992,
+          "mape_percent": 29.9658,
+          "wape_percent": 23.841
+        }
+      }
+    },
+    {
+      "id_bahan": "B027",
+      "nama_bahan": "Bawang merah",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 151.4469,
+          "rmse": 203.8866,
+          "mape_percent": 30.6852,
+          "wape_percent": 32.0929
+        },
+        "linear_regression": {
+          "mae": 107.3828,
+          "rmse": 140.5552,
+          "mape_percent": 24.2744,
+          "wape_percent": 22.7553
+        },
+        "gradient_boosting": {
+          "mae": 118.1512,
+          "rmse": 151.8785,
+          "mape_percent": 27.0857,
+          "wape_percent": 25.0372
+        }
+      }
+    },
+    {
+      "id_bahan": "B028",
+      "nama_bahan": "Tomat",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 73.8171,
+          "rmse": 97.2581,
+          "mape_percent": 25.9863,
+          "wape_percent": 24.8079
+        },
+        "linear_regression": {
+          "mae": 68.0555,
+          "rmse": 81.1098,
+          "mape_percent": 23.4168,
+          "wape_percent": 22.8716
+        },
+        "gradient_boosting": {
+          "mae": 78.1546,
+          "rmse": 97.1774,
+          "mape_percent": 26.7665,
+          "wape_percent": 26.2656
+        }
+      }
+    },
+    {
+      "id_bahan": "B029",
+      "nama_bahan": "Wortel",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 74.4852,
+          "rmse": 103.8989,
+          "mape_percent": 28.9392,
+          "wape_percent": 24.505
+        },
+        "linear_regression": {
+          "mae": 74.7237,
+          "rmse": 88.7372,
+          "mape_percent": 29.2231,
+          "wape_percent": 24.5834
+        },
+        "gradient_boosting": {
+          "mae": 75.817,
+          "rmse": 90.1509,
+          "mape_percent": 29.6987,
+          "wape_percent": 24.9431
+        }
+      }
+    },
+    {
+      "id_bahan": "B030",
+      "nama_bahan": "Kentang",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 127.436,
+          "rmse": 161.7268,
+          "mape_percent": 34.5663,
+          "wape_percent": 28.7616
+        },
+        "linear_regression": {
+          "mae": 105.8855,
+          "rmse": 128.6317,
+          "mape_percent": 27.6713,
+          "wape_percent": 23.8978
+        },
+        "gradient_boosting": {
+          "mae": 97.2332,
+          "rmse": 119.4357,
+          "mape_percent": 24.3544,
+          "wape_percent": 21.945
+        }
+      }
+    },
+    {
+      "id_bahan": "B031",
+      "nama_bahan": "Cabai merah besar",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 107.0415,
+          "rmse": 133.2393,
+          "mape_percent": 35.3052,
+          "wape_percent": 30.4794
+        },
+        "linear_regression": {
+          "mae": 76.0451,
+          "rmse": 88.1777,
+          "mape_percent": 24.1595,
+          "wape_percent": 21.6533
+        },
+        "gradient_boosting": {
+          "mae": 82.932,
+          "rmse": 99.4657,
+          "mape_percent": 25.7859,
+          "wape_percent": 23.6143
+        }
+      }
+    },
+    {
+      "id_bahan": "B032",
+      "nama_bahan": "Cabai rawit",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 135.4491,
+          "rmse": 178.9717,
+          "mape_percent": 30.7656,
+          "wape_percent": 29.5157
+        },
+        "linear_regression": {
+          "mae": 125.4357,
+          "rmse": 153.7162,
+          "mape_percent": 32.9243,
+          "wape_percent": 27.3336
+        },
+        "gradient_boosting": {
+          "mae": 132.0242,
+          "rmse": 156.1169,
+          "mape_percent": 34.2432,
+          "wape_percent": 28.7693
+        }
+      }
+    },
+    {
+      "id_bahan": "B033",
+      "nama_bahan": "Jeruk nipis",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 179.8678,
+          "rmse": 215.8965,
+          "mape_percent": 47.484,
+          "wape_percent": 37.7415
+        },
+        "linear_regression": {
+          "mae": 104.1279,
+          "rmse": 126.9932,
+          "mape_percent": 28.8742,
+          "wape_percent": 21.8491
+        },
+        "gradient_boosting": {
+          "mae": 113.3059,
+          "rmse": 140.7529,
+          "mape_percent": 31.6824,
+          "wape_percent": 23.7749
+        }
+      }
+    },
+    {
+      "id_bahan": "B034",
+      "nama_bahan": "Lemon",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 86.7923,
+          "rmse": 113.8504,
+          "mape_percent": 30.5923,
+          "wape_percent": 29.2453
+        },
+        "linear_regression": {
+          "mae": 85.0451,
+          "rmse": 98.9185,
+          "mape_percent": 34.115,
+          "wape_percent": 28.6566
+        },
+        "gradient_boosting": {
+          "mae": 86.8784,
+          "rmse": 106.2455,
+          "mape_percent": 33.6342,
+          "wape_percent": 29.2743
+        }
+      }
+    },
+    {
+      "id_bahan": "B035",
+      "nama_bahan": "Kacang arab",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 64.7884,
+          "rmse": 79.229,
+          "mape_percent": 27.3113,
+          "wape_percent": 23.3531
+        },
+        "linear_regression": {
+          "mae": 56.8063,
+          "rmse": 68.8801,
+          "mape_percent": 24.0665,
+          "wape_percent": 20.476
+        },
+        "gradient_boosting": {
+          "mae": 65.9937,
+          "rmse": 78.5346,
+          "mape_percent": 27.6819,
+          "wape_percent": 23.7876
+        }
+      }
+    },
+    {
+      "id_bahan": "B036",
+      "nama_bahan": "Tahini",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 136.6041,
+          "rmse": 175.4497,
+          "mape_percent": 36.8157,
+          "wape_percent": 32.2253
+        },
+        "linear_regression": {
+          "mae": 121.4533,
+          "rmse": 137.5807,
+          "mape_percent": 32.2829,
+          "wape_percent": 28.6512
+        },
+        "gradient_boosting": {
+          "mae": 122.2269,
+          "rmse": 140.3497,
+          "mape_percent": 32.3445,
+          "wape_percent": 28.8337
+        }
+      }
+    },
+    {
+      "id_bahan": "B037",
+      "nama_bahan": "Wijen putih",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 77.0478,
+          "rmse": 100.023,
+          "mape_percent": 28.2534,
+          "wape_percent": 25.7799
+        },
+        "linear_regression": {
+          "mae": 72.4432,
+          "rmse": 83.0314,
+          "mape_percent": 27.1008,
+          "wape_percent": 24.2392
+        },
+        "gradient_boosting": {
+          "mae": 74.2194,
+          "rmse": 85.9292,
+          "mape_percent": 28.5203,
+          "wape_percent": 24.8336
+        }
+      }
+    },
+    {
+      "id_bahan": "B038",
+      "nama_bahan": "Kismis",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 86.8345,
+          "rmse": 114.3431,
+          "mape_percent": 37.7758,
+          "wape_percent": 31.6269
+        },
+        "linear_regression": {
+          "mae": 64.9068,
+          "rmse": 79.2453,
+          "mape_percent": 28.7074,
+          "wape_percent": 23.6404
+        },
+        "gradient_boosting": {
+          "mae": 73.8219,
+          "rmse": 89.8541,
+          "mape_percent": 33.8321,
+          "wape_percent": 26.8874
+        }
+      }
+    },
+    {
+      "id_bahan": "B039",
+      "nama_bahan": "Almond",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 94.1211,
+          "rmse": 114.3164,
+          "mape_percent": 35.5486,
+          "wape_percent": 31.5606
+        },
+        "linear_regression": {
+          "mae": 75.2114,
+          "rmse": 84.2375,
+          "mape_percent": 27.7746,
+          "wape_percent": 25.2198
+        },
+        "gradient_boosting": {
+          "mae": 82.2353,
+          "rmse": 95.7495,
+          "mape_percent": 30.0615,
+          "wape_percent": 27.5751
+        }
+      }
+    },
+    {
+      "id_bahan": "B040",
+      "nama_bahan": "Kurma",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 119.7305,
+          "rmse": 143.8901,
+          "mape_percent": 27.9547,
+          "wape_percent": 24.4803
+        },
+        "linear_regression": {
+          "mae": 104.1275,
+          "rmse": 121.071,
+          "mape_percent": 23.77,
+          "wape_percent": 21.2901
+        },
+        "gradient_boosting": {
+          "mae": 103.9779,
+          "rmse": 124.6288,
+          "mape_percent": 24.2966,
+          "wape_percent": 21.2595
+        }
+      }
+    },
+    {
+      "id_bahan": "B041",
+      "nama_bahan": "Terong ungu",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 84.1395,
+          "rmse": 103.6082,
+          "mape_percent": 32.2315,
+          "wape_percent": 27.0896
+        },
+        "linear_regression": {
+          "mae": 90.7105,
+          "rmse": 99.2364,
+          "mape_percent": 33.8029,
+          "wape_percent": 29.2052
+        },
+        "gradient_boosting": {
+          "mae": 85.1913,
+          "rmse": 95.8275,
+          "mape_percent": 32.275,
+          "wape_percent": 27.4282
+        }
+      }
+    },
+    {
+      "id_bahan": "B042",
+      "nama_bahan": "Peterseli",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 90.0529,
+          "rmse": 112.5218,
+          "mape_percent": 30.3966,
+          "wape_percent": 27.5776
+        },
+        "linear_regression": {
+          "mae": 58.5043,
+          "rmse": 66.8324,
+          "mape_percent": 19.6822,
+          "wape_percent": 17.9162
+        },
+        "gradient_boosting": {
+          "mae": 58.1312,
+          "rmse": 68.8798,
+          "mape_percent": 19.2107,
+          "wape_percent": 17.802
+        }
+      }
+    },
+    {
+      "id_bahan": "B043",
+      "nama_bahan": "Daun mint",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 91.5791,
+          "rmse": 117.3318,
+          "mape_percent": 30.2873,
+          "wape_percent": 25.9049
+        },
+        "linear_regression": {
+          "mae": 137.0131,
+          "rmse": 164.7426,
+          "mape_percent": 43.1774,
+          "wape_percent": 38.7568
+        },
+        "gradient_boosting": {
+          "mae": 120.3142,
+          "rmse": 145.7037,
+          "mape_percent": 39.0354,
+          "wape_percent": 34.0332
+        }
+      }
+    },
+    {
+      "id_bahan": "B044",
+      "nama_bahan": "Timun",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 127.4554,
+          "rmse": 150.9173,
+          "mape_percent": 46.107,
+          "wape_percent": 36.7257
+        },
+        "linear_regression": {
+          "mae": 100.2541,
+          "rmse": 112.7361,
+          "mape_percent": 35.0205,
+          "wape_percent": 28.8877
+        },
+        "gradient_boosting": {
+          "mae": 97.8171,
+          "rmse": 112.303,
+          "mape_percent": 35.4177,
+          "wape_percent": 28.1855
+        }
+      }
+    },
+    {
+      "id_bahan": "B045",
+      "nama_bahan": "Selada",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 84.4639,
+          "rmse": 103.4746,
+          "mape_percent": 34.5857,
+          "wape_percent": 28.4909
+        },
+        "linear_regression": {
+          "mae": 72.654,
+          "rmse": 83.9006,
+          "mape_percent": 29.7875,
+          "wape_percent": 24.5073
+        },
+        "gradient_boosting": {
+          "mae": 78.6474,
+          "rmse": 94.7298,
+          "mape_percent": 33.2902,
+          "wape_percent": 26.5289
+        }
+      }
+    },
+    {
+      "id_bahan": "B046",
+      "nama_bahan": "Tepung terigu",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 103.4905,
+          "rmse": 127.4664,
+          "mape_percent": 32.1511,
+          "wape_percent": 29.1059
+        },
+        "linear_regression": {
+          "mae": 90.1719,
+          "rmse": 105.7288,
+          "mape_percent": 27.4417,
+          "wape_percent": 25.3601
+        },
+        "gradient_boosting": {
+          "mae": 90.5609,
+          "rmse": 108.1871,
+          "mape_percent": 27.6904,
+          "wape_percent": 25.4696
+        }
+      }
+    },
+    {
+      "id_bahan": "B047",
+      "nama_bahan": "Telur ayam",
+      "satuan": "butir",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 1.0207,
+          "rmse": 1.2397,
+          "mape_percent": 31.4768,
+          "wape_percent": 29.6817
+        },
+        "linear_regression": {
+          "mae": 0.8897,
+          "rmse": 1.033,
+          "mape_percent": 31.6748,
+          "wape_percent": 25.874
+        },
+        "gradient_boosting": {
+          "mae": 0.9721,
+          "rmse": 1.1102,
+          "mape_percent": 34.6524,
+          "wape_percent": 28.2681
+        }
+      }
+    },
+    {
+      "id_bahan": "B048",
+      "nama_bahan": "Susu cair",
+      "satuan": "ml",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 48.4613,
+          "rmse": 59.2726,
+          "mape_percent": 34.1534,
+          "wape_percent": 28.8225
+        },
+        "linear_regression": {
+          "mae": 51.1875,
+          "rmse": 64.7631,
+          "mape_percent": 37.1957,
+          "wape_percent": 30.444
+        },
+        "gradient_boosting": {
+          "mae": 56.1626,
+          "rmse": 68.9939,
+          "mape_percent": 40.2046,
+          "wape_percent": 33.4029
+        }
+      }
+    },
+    {
+      "id_bahan": "B049",
+      "nama_bahan": "Yoghurt plain",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 104.4576,
+          "rmse": 134.385,
+          "mape_percent": 36.7886,
+          "wape_percent": 28.6733
+        },
+        "linear_regression": {
+          "mae": 95.2131,
+          "rmse": 112.4377,
+          "mape_percent": 31.3261,
+          "wape_percent": 26.1357
+        },
+        "gradient_boosting": {
+          "mae": 103.176,
+          "rmse": 123.6593,
+          "mape_percent": 31.8941,
+          "wape_percent": 28.3215
+        }
+      }
+    },
+    {
+      "id_bahan": "B050",
+      "nama_bahan": "Mentega",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 106.1005,
+          "rmse": 130.1194,
+          "mape_percent": 30.2037,
+          "wape_percent": 28.4372
+        },
+        "linear_regression": {
+          "mae": 107.668,
+          "rmse": 126.0321,
+          "mape_percent": 32.5707,
+          "wape_percent": 28.8574
+        },
+        "gradient_boosting": {
+          "mae": 108.7838,
+          "rmse": 129.4067,
+          "mape_percent": 32.7428,
+          "wape_percent": 29.1564
+        }
+      }
+    },
+    {
+      "id_bahan": "B051",
+      "nama_bahan": "Gula pasir",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 108.4875,
+          "rmse": 142.3422,
+          "mape_percent": 23.9413,
+          "wape_percent": 23.0045
+        },
+        "linear_regression": {
+          "mae": 86.278,
+          "rmse": 113.0201,
+          "mape_percent": 18.0822,
+          "wape_percent": 18.295
+        },
+        "gradient_boosting": {
+          "mae": 97.7155,
+          "rmse": 129.4716,
+          "mape_percent": 20.2706,
+          "wape_percent": 20.7203
+        }
+      }
+    },
+    {
+      "id_bahan": "B052",
+      "nama_bahan": "Garam",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 76.967,
+          "rmse": 102.483,
+          "mape_percent": 27.3823,
+          "wape_percent": 26.2528
+        },
+        "linear_regression": {
+          "mae": 62.6661,
+          "rmse": 79.2172,
+          "mape_percent": 22.6198,
+          "wape_percent": 21.3749
+        },
+        "gradient_boosting": {
+          "mae": 65.937,
+          "rmse": 86.207,
+          "mape_percent": 23.2794,
+          "wape_percent": 22.4905
+        }
+      }
+    },
+    {
+      "id_bahan": "B053",
+      "nama_bahan": "Teh hitam",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 123.3949,
+          "rmse": 159.047,
+          "mape_percent": 31.6967,
+          "wape_percent": 29.1087
+        },
+        "linear_regression": {
+          "mae": 108.341,
+          "rmse": 121.7831,
+          "mape_percent": 29.1823,
+          "wape_percent": 25.5575
+        },
+        "gradient_boosting": {
+          "mae": 109.1451,
+          "rmse": 124.866,
+          "mape_percent": 29.4707,
+          "wape_percent": 25.7472
+        }
+      }
+    },
+    {
+      "id_bahan": "B054",
+      "nama_bahan": "Kopi arab",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 148.7705,
+          "rmse": 189.4238,
+          "mape_percent": 34.5057,
+          "wape_percent": 30.7426
+        },
+        "linear_regression": {
+          "mae": 111.7051,
+          "rmse": 139.7284,
+          "mape_percent": 27.878,
+          "wape_percent": 23.0832
+        },
+        "gradient_boosting": {
+          "mae": 123.5327,
+          "rmse": 153.0866,
+          "mape_percent": 31.1978,
+          "wape_percent": 25.5273
+        }
+      }
+    },
+    {
+      "id_bahan": "B055",
+      "nama_bahan": "Jahe",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 72.7185,
+          "rmse": 94.1276,
+          "mape_percent": 30.1719,
+          "wape_percent": 26.348
+        },
+        "linear_regression": {
+          "mae": 75.4305,
+          "rmse": 93.9862,
+          "mape_percent": 30.8066,
+          "wape_percent": 27.3306
+        },
+        "gradient_boosting": {
+          "mae": 72.9316,
+          "rmse": 89.6427,
+          "mape_percent": 30.4911,
+          "wape_percent": 26.4252
+        }
+      }
+    },
+    {
+      "id_bahan": "B056",
+      "nama_bahan": "Roti pita",
+      "satuan": "lembar",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 0.7601,
+          "rmse": 0.8831,
+          "mape_percent": 39.9974,
+          "wape_percent": 34.0715
+        },
+        "linear_regression": {
+          "mae": 0.6057,
+          "rmse": 0.6728,
+          "mape_percent": 32.0948,
+          "wape_percent": 27.148
+        },
+        "gradient_boosting": {
+          "mae": 0.6434,
+          "rmse": 0.7448,
+          "mape_percent": 35.9941,
+          "wape_percent": 28.8406
+        }
+      }
+    },
+    {
+      "id_bahan": "B057",
+      "nama_bahan": "Habbatussauda",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 170.5082,
+          "rmse": 201.8882,
+          "mape_percent": 35.7177,
+          "wape_percent": 30.9145
+        },
+        "linear_regression": {
+          "mae": 140.1214,
+          "rmse": 160.0982,
+          "mape_percent": 27.5906,
+          "wape_percent": 25.4052
+        },
+        "gradient_boosting": {
+          "mae": 138.9571,
+          "rmse": 165.37,
+          "mape_percent": 27.2216,
+          "wape_percent": 25.1941
+        }
+      }
+    },
+    {
+      "id_bahan": "B058",
+      "nama_bahan": "Ketumbar bubuk",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 81.3328,
+          "rmse": 101.9619,
+          "mape_percent": 28.5969,
+          "wape_percent": 25.1635
+        },
+        "linear_regression": {
+          "mae": 82.4322,
+          "rmse": 97.3067,
+          "mape_percent": 29.5282,
+          "wape_percent": 25.5036
+        },
+        "gradient_boosting": {
+          "mae": 75.3579,
+          "rmse": 93.1141,
+          "mape_percent": 27.2731,
+          "wape_percent": 23.3149
+        }
+      }
+    },
+    {
+      "id_bahan": "B059",
+      "nama_bahan": "Cabai bubuk",
+      "satuan": "g",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 82.923,
+          "rmse": 110.3899,
+          "mape_percent": 30.8401,
+          "wape_percent": 26.6482
+        },
+        "linear_regression": {
+          "mae": 67.5265,
+          "rmse": 81.6181,
+          "mape_percent": 23.9169,
+          "wape_percent": 21.7003
+        },
+        "gradient_boosting": {
+          "mae": 76.2849,
+          "rmse": 98.1293,
+          "mape_percent": 25.9253,
+          "wape_percent": 24.515
+        }
+      }
+    },
+    {
+      "id_bahan": "B060",
+      "nama_bahan": "Santan",
+      "satuan": "ml",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 87.1105,
+          "rmse": 103.1877,
+          "mape_percent": 32.8347,
+          "wape_percent": 30.3098
+        },
+        "linear_regression": {
+          "mae": 68.7707,
+          "rmse": 82.8097,
+          "mape_percent": 27.8774,
+          "wape_percent": 23.9286
+        },
+        "gradient_boosting": {
+          "mae": 77.0812,
+          "rmse": 94.4531,
+          "mape_percent": 29.9032,
+          "wape_percent": 26.8202
+        }
+      }
+    },
+    {
+      "id_bahan": "B061",
+      "nama_bahan": "Air mawar",
+      "satuan": "ml",
+      "train_end": "2026-11-07",
+      "holdout_start": "2026-11-08",
+      "holdout_end": "2026-12-07",
+      "predictions_per_model": 168,
+      "metrics": {
+        "moving_average": {
+          "mae": 76.7764,
+          "rmse": 93.8909,
+          "mape_percent": 38.3535,
+          "wape_percent": 34.0142
+        },
+        "linear_regression": {
+          "mae": 51.404,
+          "rmse": 60.875,
+          "mape_percent": 26.7291,
+          "wape_percent": 22.7735
+        },
+        "gradient_boosting": {
+          "mae": 54.6329,
+          "rmse": 68.2006,
+          "mape_percent": 27.166,
+          "wape_percent": 24.204
+        }
+      }
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 # Peta bukti rubrik Gen AI (A26-CS130)
 
-Per 9 Desember 2026. Dokumen ini memetakan setiap butir **Tech Stack — Gen AI**
-ke bukti yang ada di repo, beserta batas klaimnya. Semua dataset di repo adalah
-**sintetis** (`label_data=synthetic_demo`); angka di sini membuktikan pipeline
-dan ketahanan, bukan performa pada data Sultaf yang nyata.
+Per 10 Desember 2026. Dokumen ini memetakan setiap butir **Tech Stack — Gen AI**
+ke bukti yang ada di repo, beserta batas klaimnya. Data simulasi memakai label `synthetic_demo`. Direktori pemasok lokal memakai
+`public_directory` dan menautkan sumber per profil. Uji lokal belum mengukur
+hasil pengadaan pada transaksi nyata Sultaf. [Audit stack 12 Desember](TECH_STACK.md)
+memuat status terbaru beserta hasil uji lokal dan gap integrasi.
 
 ## Ringkasan status
 
@@ -11,23 +12,23 @@ dan ketahanan, bukan performa pada data Sultaf yang nyata.
 | --- | --- | --- | --- |
 | GA-MQ-01 | Latar belakang & masalah AI | ✅ | bagian [Latar belakang](#latar-belakang-masalah-ai) |
 | GA-MQ-02 | Selaras data DS | ✅ | CSV DS dipakai via `demo_data.py`, `retrieval.py` |
-| GA-MQ-03 | Preprocessing teks | ⚠️ | `normalize.py` + chunking; **Sastrawi/NLTK belum** |
+| GA-MQ-03 | Preprocessing teks | ✅ | Normalisasi dan chunking. [Notebook F&B](../notebooks/fnb_supplier_nlp.ipynb) menunjukkan normalisasi, deduplikasi, dan penyaringan label. |
 | GA-MQ-04 | Sumber data & lisensi | ✅ | bagian [Data & lisensi](#data-sumber-dan-lisensi) |
 | GA-MQ-05 | Fitur generatif | ✅ | `/procurement/generate`, `/chat/respond` (DeepSeek) |
 | GA-MQ-06 | ≥2 model dibandingkan | ✅ | LR vs LinearSVM + ROC-AUC ([tabel](#komparasi-model-intent)) |
-| GA-MQ-07 | API serving | ✅ | FastAPI/async dan integrasi server ke server di VPS. Swagger lokal dan OpenAPI tersedia. |
-| GA-SQ-01 | Class imbalance | ⚠️ | analisis ✅, `class_weight=balanced`; SMOTE tidak |
-| GA-SQ-02 | Tuning | ❌ | belum ada Optuna/GridSearch |
-| GA-SQ-03 | Evaluasi holdout | ✅ | F1, precision/recall, confusion matrix, ROC-AUC |
-| GA-SQ-04 | Model sentimen 2 kelas | ✅ | `models/sentiment/`, `docs/sentiment-report.json` |
-| GA-SQ-05 | RAG | ⚠️ | Chroma + BM25 ✅; embedding masih TF-IDF |
+| GA-MQ-07 | API serving | ✅ | Adapter API online ke AE telah diverifikasi dengan stok aktual, follow-up, draft DeepSeek, request ID dan tes RBAC. [Bukti staging](STAGING_API_VERIFICATION.md) |
+| GA-SQ-01 | Class imbalance | ✅ | Distribusi kelas dan penanganan `class_weight=balanced` terdokumentasi di [notebook F&B](../notebooks/fnb_supplier_nlp.ipynb) dan README. |
+| GA-SQ-02 | Tuning | ✅ | GridSearch di fold berkelompok pada set latih. Model default dipertahankan berdasarkan hasil holdout. [Laporan](intent-tuning-report.json) |
+| GA-SQ-03 | Evaluasi holdout | ✅ | Holdout intent dan uji transfer NLP ke anotasi pemasok Jogja. [Laporan F&B](fnb-nlp-evaluation.json) |
+| GA-SQ-04 | Model sentimen 2 kelas | ✅ | Model sintetis AE dan eksperimen F&B tersedia. Dashboard DS belum mengintegrasikan hasil F&B. [Eksperimen](FNB_NLP_EXPERIMENT.md) |
+| GA-SQ-05 | RAG | ✅ | Multilingual E5-small opsional, ChromaDB + BM25 dan filter metadata. [Evaluasi](rag-semantic-evaluation.json) |
 | GA-SQ-06 | Intent ≥4 | ⚠️ | Baseline lokal memiliki empat intent, akurasi 0,908, dan macro F1 0,880 pada set sintetis. Web memakai router LLM dengan evaluasi tersendiri. |
-| GA-SQ-07 | Prompt engineering | ⚠️ | Pydantic JSON ✅; few-shot/LangChain tidak |
+| GA-SQ-07 | Prompt engineering | ⚠️ | Pydantic JSON dan few-shot untuk jawaban bersumber serta abstain |
 | GA-SQ-08 | Guardrails ≥10 | ✅ | 20/20 tolak, storm 36/36 |
 | GA-SQ-09 | Local SLM | ❌ | tidak dikerjakan (di luar waktu) |
-| GA-SQ-10 | Kontrak API | ✅ | `docs/api-contract.json` 12 path / 33 skema |
+| GA-SQ-10 | Kontrak API | ⚠️ | 16 path lokal setelah endpoint supplier/grounded. Sinkronisasi seluruh komponen OpenAPI dan kesepakatan handoff tim masih terbuka. |
 | GA-SQ-11 | Error & quota resiliency | ✅ | retry 429/5xx, budget 14 dtk, fallback lokal |
-| GA-SQ-12 | Kanal UMKM | ✅ | bot Telegram nyata; WhatsApp tidak |
+| GA-SQ-12 | Kanal UMKM | ⚠️ | Adapter dan alur konfirmasi Telegram teruji dengan mock. Bukti pengiriman dari web ke grup belum diverifikasi. |
 | GA-SQ-13 | Swagger interaktif | ⚠️ | `/docs` lokal; akses Swagger publik belum diverifikasi |
 
 ---
@@ -54,6 +55,7 @@ dan **tidak ada transaksi otomatis** — konfirmasi manusia wajib.
 | `data_science/handoff/paket_ai_engineer/` | 61 bahan, 20 resep, 211 komposisi, 16 toko, penawaran, 578 kalimat intent | handoff tim DS (sintetis) | `synthetic_demo` |
 | `data_science/ulasan_supplier/` | 160 ulasan sintetis + 25 gold tulis tangan | dibuat AE (`tools/generate_supplier_reviews.py`) | `synthetic_demo` |
 | `data_science/inventory/` | stok dapur 61 bahan, histori 120 hari | dibuat AE | `synthetic_demo` |
+| `data_science/supplier_jogja/` | 25 profil pemasok, 14 rating publik, 59 anotasi ulasan | katalog usaha, platform, dan direktori dengan URL per baris | `public_directory` |
 | `data_science/supplier_contacts/` | 16 kontak fiktif + jam operasional | dibuat AE | `synthetic_demo` |
 | `knowledge_base/` | 3 panduan draft | ditulis AE | `status: draft` |
 
@@ -74,9 +76,10 @@ berasal dari backend atau mitra dan dikelola secara terpisah.
 Chunking dokumen RAG: resep >6 bahan dipecah per 6 dengan judul dipertahankan;
 dokumen panjang 80 kata dengan overlap 16 (`rag.py`).
 
-**Deviasi:** Tech Stack menyebut Sastrawi/NLTK untuk stemming/lemmatisasi;
-implementasi memakai kamus + fuzzy. Konsekuensinya: bentuk kata yang tidak ada
-di kamus bisa lolos, dan biaya pemeliharaan kamus lebih tinggi.
+Checklist resmi meminta preprocessing. Master plan tim menargetkan Sastrawi
+atau NLTK untuk lemmatisasi. Implementasi saat ini memakai normalisasi dan
+kamus untuk chat, serta preprocessing Unicode, deduplikasi, dan TF-IDF untuk
+ulasan. Lemmatisasi masih menjadi deviasi dari master plan tim.
 
 ## Komparasi model intent
 
@@ -97,9 +100,9 @@ override stok mendesak; hasil gabungan belum diuji independen.
 Distribusi train: `supplier_inquiry` 222, `procurement_request` 159,
 `urgent_stockout` 60, `general_faq` 53, `out_of_scope` 34.
 
-Penanganan: `class_weight="balanced"` pada kedua model. **SMOTE/oversampling
-tidak dipakai** karena data teks sintetis berulang; augmentasi teks lebih tepat
-tapi belum dikerjakan (gap GA-SQ-01).
+Penanganan memakai `class_weight="balanced"` pada kedua model intent.
+Model F&B juga memakai bobot kelas. Master plan tim menargetkan eksperimen
+SMOTE atau augmentasi teks. Belum ada hasil eksperimen itu.
 
 ## Evaluasi (holdout)
 
@@ -126,12 +129,12 @@ tapi belum dikerjakan (gap GA-SQ-01).
 ## RAG
 
 - Corpus: katalog + resep + toko + penawaran + 3 panduan draft.
-- Vektor: TF-IDF (Chroma) + BM25, digabung dengan RRF; filter metadata
-  (`source_type`, `category`, `status`).
-- Evaluasi: Recall@5 **10/10** pada 10 pertanyaan yang dipakai saat pengembangan
-  → bukan holdout independen.
-- Deviasi: Tech Stack menyebut `sentence-transformers`; implementasi belum
-  memakai embedding semantik.
+- Retrieval menggabungkan ChromaDB dan BM25 dengan RRF. Mode TF-IDF dan E5
+  memakai filter jenis sumber, kategori, status, ID bahan, ID toko, wilayah,
+  serta ketersediaan penawaran.
+- Pada set sintetis baru, E5 mencapai Recall@5 14/14 dan TF-IDF 13/14.
+  E5 mengembalikan kandidat pada satu kasus luar konteks. Uji jawaban akhir
+  dengan katalog mitra masih diperlukan. [Laporan](rag-semantic-evaluation.json)
 
 ## Guardrails & prompt
 
@@ -141,7 +144,8 @@ tapi belum dikerjakan (gap GA-SQ-01).
   inilah yang menutupnya.
 - Prompt: system prompt + output JSON ketat dengan Pydantic; angka divalidasi
   ulang terhadap payload (angka/nama supplier di luar data → fallback).
-- Few-shot dan LangChain belum dipakai (gap GA-SQ-07).
+- Prompt jawaban RAG memakai contoh jawaban bersumber dan respons ketika
+  bukti belum cukup.
 
 ## Resiliency & NFR-05
 
@@ -149,7 +153,7 @@ tapi belum dikerjakan (gap GA-SQ-01).
 - **Budget total LLM 14 detik** (`GENAI_LLM_BUDGET_SECONDS`) termasuk retry;
   sisa waktu dipakai sebagai timeout per percobaan. Bila habis → fallback lokal
   dengan catatan di jawaban. Uji latensi web tetap diperlukan untuk NFR-05 (≤15 detik).
-- Fallback berlapis: DeepSeek → Gemini → aturan lokal.
+- Adapter memilih satu provider per panggilan. Jalur fallback bergantung endpoint.
 
 ## Prediksi stok (pipeline DS dijalankan di AE)
 
@@ -164,10 +168,9 @@ tapi belum dikerjakan (gap GA-SQ-01).
 
 | Gap | Dampak | Rencana |
 | --- | --- | --- |
-| Sastrawi/lemmatisasi | GA-MQ-03 belum penuh | tambah dependency + ulangi storm test |
-| Embedding semantik | GA-SQ-05/FR-13 | upgrade bila waktu, atau sahkan deviasi |
-| Tuning (Optuna/GridSearch) | GA-SQ-02 | opsional, waktu terbatas |
-| SMOTE/augmentasi | GA-SQ-01 | augmentasi teks lebih tepat |
+| Lemmatisasi Sastrawi/NLTK | Deviasi master plan tim | Bandingkan dengan preprocessing saat ini pada split yang sama. |
+| Uji jawaban RAG dengan katalog mitra | GA-SQ-05/FR-13 | butuh data mitra dan penilaian jawaban |
+| SMOTE/augmentasi | Eksperimen tambahan yang ditargetkan master plan tim | Bandingkan dengan pembobotan kelas. |
 | Local SLM | GA-SQ-09 | tidak dikerjakan |
 | Deploy publik + Swagger live | GA-SQ-13, NFR | Dokumentasikan akses Swagger untuk asesor dengan token uji dan data sintetis. |
 | Data asli & UAT | kredibilitas | butuh mitra/FS |

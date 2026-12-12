@@ -1,5 +1,7 @@
 # Deploy AE di VPS 1 GB (native venv + systemd)
 
+Dokumen ini menyimpan prosedur native sebelum migrasi Docker. Deployment aktif memakai container sejak 12 Desember 2026. Untuk operasi dan rollback saat ini, baca [AE_DOCKER_VPS.md](AE_DOCKER_VPS.md).
+
 Per 9 Desember 2026. Target: **Frontend + DB di Vercel/Supabase**, **AE FastAPI
 native di VPS** (`venv + systemd + Nginx`), dipanggil Express server-to-server.
 

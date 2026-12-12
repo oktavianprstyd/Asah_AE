@@ -1,4 +1,4 @@
-# RAG dan chatbot lokal v0.5
+# RAG dan chatbot lokal
 
 Semua data indeks saat ini **sintetis** dari paket Kemal v0.1.0, ditambah
 dokumen panduan berstatus **draft** di `knowledge_base/`. Mode demo
@@ -31,28 +31,31 @@ belum ada data yang dipakai.
    maksimal enam bahan dengan satu bahan overlap; dokumen umum di atas 80 kata
    menjadi potongan 80 kata dengan overlap 16 kata. Catatan pendek tetap satu
    potongan. Setiap potongan mempertahankan `source_id` dokumen induk dan
-   mendapat `chunk_id` internal. Potongan diubah menjadi vektor TF-IDF
-   unigram/bigram lalu disimpan dalam ChromaDB persisten lokal
+   mendapat `chunk_id` internal. Mode default mengubah potongan menjadi vektor TF-IDF
+   unigram/bigram. Mode semantik memakai Multilingual E5-small dan indeks tersendiri.
+   Keduanya menyimpan vektor di ChromaDB persisten lokal
    (`.local_chroma/`, diabaikan Git). Retrieval juga memberi skor BM25 pada
    potongan yang sama, lalu menggabungkan peringkat BM25 dan Chroma dengan
    reciprocal rank fusion. Filter metadata dijalankan pada kedua jalur:
    pertanyaan alamat membatasi ke direktori toko; pertanyaan SOP, prosedur,
    panduan, alur, aturan, atau persetujuan membatasi ke dokumen knowledge.
    Endpoint `/api/v1/knowledge/search` menerima filter opsional
-   `source_type`, `category`, dan `status`. Hasil pencarian digabung per dokumen
+   `source_type`, `source_kind`, `category`, `status`, `id_bahan`, `id_toko`,
+   `region`, dan `available`. `available` berlaku pada penawaran simulasi.
+   Hasil pencarian digabung per dokumen
    induk; khusus resep, isi lengkap dikirim ke Gemini agar daftar bahan tidak
    terpotong. Manifest SHA-256 dan versi chunking memicu rebuild indeks saat
    corpus atau aturan potongan berubah. Corpus berisi bahan, resep, direktori
    toko, penawaran sintetis yang status harganya valid, serta panduan draft.
 5. Gemini menghasilkan jawaban dari maksimal lima sumber terambil. Respons
-   harus menyebut `source_id` yang benar; jika Gemini tidak tersedia, gagal,
+   harus menyebut `source_id` yang benar. Prompt memiliki contoh jawaban bersumber
+   dan contoh abstain saat sumber kurang. Jika Gemini tidak tersedia, gagal,
    atau mengutip ID di luar sumber, sistem mengembalikan kutipan sumber
    secara ekstraktif. Jawaban dari dokumen `status=draft` diberi penanda bahwa
    panduannya belum divalidasi mitra. Harga kosong dan fallback historis tidak diindeks
    sebagai harga terkini.
 
-Embedding TF-IDF ini adalah baseline lokal; belum memakai sentence-transformers
-multibahasa. Skor retrieval dan `confidence` intent bukan probabilitas
+Skor retrieval dan `confidence` intent bukan probabilitas
 terkalibrasi. Belum ada SOP resmi atau dokumen panjang untuk menguji kualitas
 chunking generik secara independen. Panduan draft hanya menjelaskan prototipe
 dan usulan alur; jangan diperlakukan sebagai kebijakan operasional Sultaf.
@@ -72,6 +75,27 @@ lokal di server yang sama. Pilih contoh pertanyaan atau ketik pesan. Draft
 belanja ditampilkan sebagai daftar bahan, jumlah, toko, dan estimasi biaya.
 Riwayat chat di halaman ini hanya tersimpan selama tab terbuka; penugasan
 staf, simpan percakapan, dan autentikasi pengguna menunggu backend Express.
+
+### Menjalankan mode semantik
+
+Dari akar repo, gunakan Python dari environment layanan.
+
+```powershell
+python -m pip install -r ai_service/requirements-semantic.txt
+python -m tools.prepare_rag_model
+python -c "from ai_service.rag import build_index; build_index('e5')"
+$env:AE_RAG_EMBEDDING_MODE = "e5"
+python -m uvicorn ai_service.main:app --host 127.0.0.1 --port 8000
+```
+
+Persiapan model membutuhkan akses Hugging Face. Embedding saat serving dihitung
+di CPU dari cache lokal. Model dan indeks berada di `.local_chroma/`.
+Jika model belum terpasang, endpoint pencarian mengembalikan HTTP 503.
+Siapkan indeks sebelum menerima trafik agar permintaan pertama tidak menunggu
+pembuatan indeks. Uji kedua mode pada set yang sama dengan
+`python -m tools.benchmark_rag --mode both` saat layanan lokal sedang berhenti,
+karena benchmark membangun ulang indeks. Hasilnya ditulis ke
+[laporan retrieval](rag-semantic-evaluation.json).
 
 ## Log mode respons dan integrasi FE
 
