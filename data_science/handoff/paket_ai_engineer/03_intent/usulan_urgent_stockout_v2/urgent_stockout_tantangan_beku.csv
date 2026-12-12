@@ -1,0 +1,41 @@
+﻿row_id,text,label_ds_asli,intent_ae_usulan,in_scope_usulan,butuh_konteks_draft,alasan,status,is_synthetic,keluarga,peran
+UC-001,"aduh, bumbu baharat di dapur sudah ludes, tolong secepatnya dibelikan",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T01,tantangan_beku
+UC-002,"dapur kehabisan lemon sejak siang, minuman segar tidak bisa dibuat",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T02,tantangan_beku
+UC-003,"chef minta tolong, ayam broiler tinggal sisa dua potong, malam ini butuh banyak",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T03,tantangan_beku
+UC-004,"tolong tandai urgent untuk telur ayam, dapur sudah tidak punya sebutir pun",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T04,tantangan_beku
+UC-005,"ketumbar bubuk habis total padahal besok masak besar, belikan hari ini ya",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T05,tantangan_beku
+UC-006,"gudang dapur kosong melompong untuk daun mint, kebutuhan minuman malam ini",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T06,tantangan_beku
+UC-007,"paling lambat sore ini harus ada tomat di dapur, stok sudah nol",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T07,tantangan_beku
+UC-008,"barusan dicek: tepung terigu habis, roti nggak bisa dipanggang, tolong urus cepat",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T08,tantangan_beku
+UC-009,"stok teh hitam di dapur nggak ada lagi, pelanggan nunggu minum",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T09,tantangan_beku
+UC-010,"mohon prioritas, kismis sama almond habis, dessert sudah dipesan tamu",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T10,tantangan_beku
+UC-011,"habis nih santan, gulai nggak bisa dimasak, buruan beli",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T11,tantangan_beku
+UC-012,"lapor, bawang merah di rak dapur tinggal kulitnya, perlu beli segera",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T12,tantangan_beku
+UC-013,"kentang kosong di kitchen, tolong restock kilat",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T13,tantangan_beku
+UC-014,darurat pagi ini: minyak goreng sudah habis dan penggorengan belum nyala,lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T14,tantangan_beku
+UC-015,"daging sapi habis, sate nggak bisa jalan hari ini, tolong cari pembeliannya sekarang",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T15,tantangan_beku
+UC-016,"peringatan dapur: pala biji 0, jadwalkan belanja hari ini juga",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T16,tantangan_beku
+UC-017,"tolong kabari logistik, jahe di dapur habis dan minuman hangat tertunda",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T17,tantangan_beku
+UC-018,"wortel sudah nggak ada sama sekali di dapur, sup tidak bisa dimasak, mohon dibeli segera",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T18,tantangan_beku
+UC-019,"hari ini cabai rawit di dapur sudah kosong, tolong beli sebelum buka",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T19,tantangan_beku
+UC-020,"out of stock bawang putih di dapur, please buy urgently",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T20,tantangan_beku
+UC-021,"kacang arab habis, hummus kosong, tamu sudah pesan, tolong kejar belanja hari ini",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T21,tantangan_beku
+UC-022,"air mawar nol di dapur, tolong dimasukkan belanja darurat",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T22,tantangan_beku
+UC-023,"kapulaga hijau tidak tersisa, kopi arab nggak bisa disajikan, perlu stok sekarang",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T23,tantangan_beku
+UC-024,"mentega habis, pastry berhenti, tolong urus pembelian cepat",lapor_stok_habis,urgent_stockout,true,false,stok dapur habis/kritis + butuh tindakan segera,DS_USULAN_SINTETIS_V2,True,T24,tantangan_beku
+UC-025,toko Pasar Giwangan lagi kehabisan saffron nggak?,,supplier_inquiry,true,false,"stok TOKO, bukan dapur",DS_USULAN_SINTETIS_V2,True,P01,tantangan_beku_pengecoh
+UC-026,cek ketersediaan daging kambing di toko langganan hari ini,,supplier_inquiry,true,false,ketersediaan supplier,DS_USULAN_SINTETIS_V2,True,P02,tantangan_beku_pengecoh
+UC-027,harga minyak samin terbaru di supplier berapa?,,supplier_inquiry,true,false,cek harga,DS_USULAN_SINTETIS_V2,True,P03,tantangan_beku_pengecoh
+UC-028,cari toko yang jual tahini dan sedang ada stok,,supplier_inquiry,true,false,cari toko,DS_USULAN_SINTETIS_V2,True,P04,tantangan_beku_pengecoh
+UC-029,supplier mana yang stok kapulaga hijaunya masih banyak?,,supplier_inquiry,true,false,ketersediaan supplier,DS_USULAN_SINTETIS_V2,True,P05,tantangan_beku_pengecoh
+UC-030,"apakah toko di Giwangan sedang kosong untuk roti pita, atau ada kiriman besok?",,supplier_inquiry,true,false,stok toko; aturan Gen AI: 'supplier X kosong?' = supplier_inquiry,DS_USULAN_SINTETIS_V2,True,P06,tantangan_beku_pengecoh
+UC-031,buatkan daftar belanja untuk 30 porsi nasi kabsah ayam besok,,procurement_request,true,false,draft belanja eksplisit,DS_USULAN_SINTETIS_V2,True,P07,tantangan_beku_pengecoh
+UC-032,tolong siapkan belanja bahan kebab untuk 20 orang,,procurement_request,true,false,draft belanja eksplisit,DS_USULAN_SINTETIS_V2,True,P08,tantangan_beku_pengecoh
+UC-033,ubah jadi 25 porsi,,procurement_request,true,true,ubah porsi; butuh konteks draft aktif,DS_USULAN_SINTETIS_V2,True,P09,tantangan_beku_pengecoh
+UC-034,bahan utama hummus apa saja?,,general_faq,true,false,pertanyaan resep tanpa perintah belanja,DS_USULAN_SINTETIS_V2,True,P10,tantangan_beku_pengecoh
+UC-035,berapa gram beras basmati per porsi nasi kabsah?,,general_faq,true,false,pertanyaan takaran,DS_USULAN_SINTETIS_V2,True,P11,tantangan_beku_pengecoh
+UC-036,apa beda sumac dan lemon kering di masakan timur tengah?,,general_faq,true,false,pengetahuan bahan,DS_USULAN_SINTETIS_V2,True,P12,tantangan_beku_pengecoh
+UC-037,kenapa daging kambing harus dimarinasi semalam?,,general_faq,true,false,pertanyaan teknik masak,DS_USULAN_SINTETIS_V2,True,P13,tantangan_beku_pengecoh
+UC-038,jam buka pasar induk hari minggu kapan?,,out_of_scope,false,false,di luar cakupan data,DS_USULAN_SINTETIS_V2,True,P14,tantangan_beku_pengecoh
+UC-039,ulasan pelanggan minggu ini bagus nggak?,,out_of_scope,false,false,ulasan pelanggan -> fitur sentimen,DS_USULAN_SINTETIS_V2,True,P15,tantangan_beku_pengecoh
+UC-040,lalu lintas ke arah pasar macet tidak?,,out_of_scope,false,false,lalu lintas di luar cakupan,DS_USULAN_SINTETIS_V2,True,P16,tantangan_beku_pengecoh
