@@ -16,9 +16,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from fastapi.security import APIKeyHeader
+from starlette.concurrency import run_in_threadpool
 from dotenv import load_dotenv
 
-from ai_service import actions, aspects, limits, llm
+from ai_service import actions, aspects, limits, llm, public_suppliers, restaurant_menu
 from ai_service.gemini import (
     GeminiError,
     GeminiRateLimited,
@@ -32,6 +33,7 @@ from ai_service.chat import (
     AssistantTurnResponse, ChatRequest, ChatResponse, Source, chat, extractive_answer, finish, grounded_answer,
 )
 from ai_service.audit import ChatLogsResponse, ChatMissesResponse, recent, recent_misses, record, record_miss
+from ai_service.embeddings import EmbeddingUnavailable
 from ai_service.logic import build_draft, build_draft_from_interpretation
 from ai_service.interpret import InterpretRequest, Interpretation, interpret
 from ai_service.models import (
@@ -52,6 +54,7 @@ from ai_service.models import (
     SupplierRecommendResponse,
     TextRequest,
 )
+from ai_service.supplier_evidence import SupplierEvidenceRequest, select_evidence
 
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
@@ -92,6 +95,14 @@ async def http_error(_request: Request, error: HTTPException) -> JSONResponse:
         return JSONResponse(status_code=error.status_code, content={"error": detail}, headers=headers)
     return JSONResponse(status_code=error.status_code,
                         content={"error": {"code": "SERVICE_UNAVAILABLE", "message": str(detail)}}, headers=headers)
+
+
+@app.exception_handler(EmbeddingUnavailable)
+async def embedding_unavailable(_request: Request, error: EmbeddingUnavailable) -> JSONResponse:
+    logger.warning("RAG unavailable: %s", error)
+    return JSONResponse(status_code=503, content={"error": {
+        "code": "SERVICE_UNAVAILABLE", "message": "Model pencarian belum tersedia.",
+    }})
 
 
 async def rate_limit(request: Request) -> None:
@@ -169,9 +180,9 @@ async def route_intent(request: TextRequest) -> IntentResponse:
 async def search_knowledge(request: KnowledgeSearchRequest) -> SearchResponse:
     from ai_service.rag import retrieve
 
-    filters = {key: value for key in ("source_type", "category", "status")
-               if (value := getattr(request, key)) is not None}
-    return SearchResponse(results=retrieve(request.message, metadata_filter=filters))
+    filters = request.model_dump(exclude={"message"}, exclude_none=True)
+    hits = await run_in_threadpool(retrieve, request.message, metadata_filter=filters)
+    return SearchResponse(results=hits, data_label=public_suppliers.PUBLIC_LABEL if request.status == "public" else "synthetic_demo")
 
 
 @app.post(
@@ -193,13 +204,30 @@ async def interpret_assistant_message(request: InterpretRequest) -> Interpretati
 async def answer_assistant_knowledge(request: KnowledgeSearchRequest) -> ChatResponse:
     from ai_service.rag import retrieve
 
-    if request.source_type not in {"catalog", "recipe", "knowledge"}:
+    if request.source_type not in {"catalog", "recipe", "knowledge", "supplier"}:
         raise HTTPException(422, detail={"code": "VALIDATION_ERROR", "message": "Jenis sumber tidak didukung."})
-    hits = retrieve(request.message, limit=3, metadata_filter={"source_type": request.source_type})
+    filters = request.model_dump(exclude={"message"}, exclude_none=True)
+    public = request.source_type == "supplier"
+    if public and request.status not in {None, public_suppliers.PUBLIC_STATUS}:
+        raise HTTPException(422, detail={"code": "VALIDATION_ERROR", "message": "Status sumber supplier tidak didukung."})
+    if public:
+        filters["status"] = public_suppliers.PUBLIC_STATUS
+    hits = await run_in_threadpool(retrieve, request.message, limit=3, metadata_filter=filters, strict_public=public)
+    if public and hits:
+        records = public_suppliers.directory()
+        sources = []
+        for hit in hits:
+            record = records[hit["source_id"].partition(":")[2]]
+            sources.append(Source(source_id=hit["source_id"], score=hit["score"],
+                                  url=record["url_profil"], rating_url=record["url_rating"] or None))
+        return ChatResponse(outcome="answered", intent="supplier_inquiry", sources=sources,
+                            answer=public_suppliers.render(hits), generation_mode="public_directory",
+                            data_label=public_suppliers.PUBLIC_LABEL)
     hits = [hit for hit in hits if hit["score"] >= 0.30]
     if not hits:
-        return ChatResponse(outcome="needs_clarification", intent="general_faq",
-                            answer="Informasi itu belum ditemukan di sumber yang tersedia.",
+        return ChatResponse(outcome="needs_clarification", intent="supplier_inquiry" if public else "general_faq",
+                            answer=("Belum ketemu pemasok publik yang cocok. Sebutkan bahan atau nama tokonya."
+                                    if public else "Informasi itu belum ditemukan di sumber yang tersedia."),
                             sources=[], generation_mode="no_source")
     try:
         async with asyncio.timeout(5):
@@ -209,8 +237,19 @@ async def answer_assistant_knowledge(request: KnowledgeSearchRequest) -> ChatRes
     cited = set(re.findall(r"\[([^\]]+)\]", answer))
     sources = [Source(source_id=hit["source_id"], score=hit["score"])
                for hit in hits if hit["source_id"] in cited]
-    return ChatResponse(outcome="answered", intent="general_faq", answer=answer, sources=sources,
-                        generation_mode=mode, data_label="synthetic_demo")
+    return ChatResponse(outcome="needs_clarification" if mode == "no_source" else "answered",
+                        intent="general_faq", answer=answer, sources=sources, generation_mode=mode,
+                        data_label="none" if mode == "no_source" else "synthetic_demo")
+
+
+@app.post(
+    "/api/v1/restaurant/menu",
+    response_model=restaurant_menu.RestaurantMenuResponse,
+    responses=common_errors,
+    dependencies=[Depends(require_service_token), Depends(rate_limit)],
+)
+def answer_restaurant_menu(request: restaurant_menu.RestaurantMenuRequest):
+    return restaurant_menu.respond(request)
 
 
 @app.post(
@@ -328,6 +367,10 @@ async def handle_chat(request: ChatRequest, http_response: Response) -> ChatResp
         result.request_id = request_id
         status = 200
         return result
+    except EmbeddingUnavailable:
+        result = None
+        status = 503
+        raise
     except Exception:
         result = None
         status = 500
@@ -426,3 +469,11 @@ async def analyze_sentiment(request: TextRequest) -> SentimentResponse:
             "code": "SERVICE_UNAVAILABLE",
             "message": "Model sentimen belum tersedia.",
         }) from error
+
+
+@app.post(
+    "/api/v1/supplier/grounded",
+    dependencies=[Depends(require_service_token), Depends(rate_limit)],
+)
+async def grounded_supplier_recommendation(request: SupplierEvidenceRequest):
+    return await select_evidence(request)

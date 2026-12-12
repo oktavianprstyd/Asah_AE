@@ -35,15 +35,19 @@ def index():
     shops = rows("02_toko_harga/toko.csv")
     offers = rows("02_toko_harga/penawaran_terkini.csv")
     by_material = {item["id_bahan"]: item for item in materials}
+    by_shop = {item["id_toko"]: item for item in shops}
     documents = []
     for item in materials:
         content = f"Bahan {item['nama_bahan']}. Alias {item['alias_nama'].replace('|', ', ')}. Spesifikasi {item['spesifikasi']}. Satuan {item['satuan_baku']}. Kategori {item['kategori']}."
-        documents.append({"source_id": f"bahan:{item['id_bahan']}", "source_type": "catalog", "content": content})
+        documents.append({"source_id": f"bahan:{item['id_bahan']}", "source_type": "catalog",
+                          "source_kind": "catalog", "id_bahan": item["id_bahan"],
+                          "category": item["kategori"].casefold(), "content": content})
     for recipe in recipes:
         ingredients = [f"{by_material[row['id_bahan']]['nama_bahan']} {row['jumlah_untuk_porsi_dasar']} {row['satuan']}" for row in composition
                        if row["recipe_id"] == recipe["recipe_id"] and row["jumlah_untuk_porsi_dasar"]]
         content = f"Resep {recipe['nama_menu']} untuk {recipe['porsi_dasar']} porsi. Bahan: {', '.join(ingredients)}."
-        documents.append({"source_id": f"resep:{recipe['recipe_id']}", "source_type": "recipe", "content": content})
+        documents.append({"source_id": f"resep:{recipe['recipe_id']}", "source_type": "recipe",
+                          "source_kind": "recipe", "content": content})
     for shop in shops:
         contact = contacts().get(shop["id_toko"], {})
         details = ""
@@ -52,7 +56,9 @@ def index():
                        f" Email {contact['email']}. Jam operasional {contact['jam_operasional']}.")
         content = (f"Toko {shop['nama_toko']}. Jenis {shop['tipe_toko']}. Alamat {shop['alamat']}. "
                    f"Kecamatan {shop['kecamatan']}.{details} Peta {shop['link_maps']}.")
-        documents.append({"source_id": f"toko:{shop['id_toko']}", "source_type": "supplier", "source_kind": "shop", "content": content})
+        documents.append({"source_id": f"toko:{shop['id_toko']}", "source_type": "supplier", "source_kind": "shop",
+                          "id_toko": shop["id_toko"], "region": " ".join(shop["kecamatan"].casefold().split()),
+                          "content": content})
     for offer in offers:
         if offer["status_harga"] != "TERBARU_VALID" or not offer["harga_per_satuan"]:
             continue
@@ -62,6 +68,8 @@ def index():
                    f"{offer['tanggal_observasi_terakhir']}: {offer['ketersediaan_observasi_terakhir']}.")
         documents.append({"source_id": f"penawaran:{offer['id_toko']}:{offer['id_bahan']}",
                           "source_type": "supplier", "source_kind": "offer", "id_bahan": offer["id_bahan"],
+                          "id_toko": offer["id_toko"], "category": by_material[offer["id_bahan"]]["kategori"].casefold(),
+                          "region": " ".join(by_shop[offer["id_toko"]]["kecamatan"].casefold().split()),
                           "available": offer["ketersediaan_observasi_terakhir"] == "tersedia", "content": content})
     vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
     matrix = vectorizer.fit_transform([item["content"] for item in documents])

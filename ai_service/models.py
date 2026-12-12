@@ -24,8 +24,13 @@ class TextRequest(StrictModel):
 
 class KnowledgeSearchRequest(TextRequest):
     source_type: Literal["catalog", "recipe", "supplier", "knowledge"] | None = None
+    source_kind: Literal["catalog", "recipe", "shop", "offer", "knowledge"] | None = None
     category: str | None = Field(default=None, max_length=50)
-    status: Literal["draft", "approved", "synthetic"] | None = None
+    region: str | None = Field(default=None, max_length=80)
+    id_bahan: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,64}$")
+    id_toko: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,64}$")
+    available: bool | None = None
+    status: Literal["draft", "approved", "synthetic", "public"] | None = None
 
 
 class CatalogItem(StrictModel):

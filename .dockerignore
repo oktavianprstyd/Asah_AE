@@ -1,0 +1,13 @@
+**
+!ai_service/
+!ai_service/**
+!data_science/
+!data_science/**
+!knowledge_base/
+!knowledge_base/**
+!models/
+!models/**
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

@@ -3,16 +3,20 @@
 import hashlib
 import json
 import math
+import os
 import re
 from collections import Counter
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
+from threading import RLock
 
 import joblib
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from ai_service import public_suppliers
 from ai_service.demo_data import PACKAGE
+from ai_service.embeddings import E5_VERSION, encode_e5
 from ai_service.retrieval import index as source_index
 
 
@@ -20,12 +24,36 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX_DIR = ROOT / ".local_chroma"
 COLLECTION = "sultaf_synthetic_v1"
 CHUNKING = "recipe_6_overlap_1_generic_80_overlap_16_v1"
-RETRIEVAL = "tfidf_chroma_bm25_rrf_v1"
+RETRIEVAL = "chroma_bm25_rrf_v2"
 KNOWLEDGE_DIR = ROOT / "knowledge_base"
-FILTER_KEYS = {"source_type", "source_kind", "category", "status", "id_bahan", "available"}
+METADATA_DEFAULTS = {"source_kind": "other", "category": "", "status": "synthetic",
+                     "id_bahan": "", "id_toko": "", "region": "", "available": False}
+PUBLIC_METADATA_KEYS = {"municipality", *(f"product_{product}" for product in public_suppliers.PRODUCTS)}
+FILTER_KEYS = {"source_type", *METADATA_DEFAULTS}
+_index_lock = RLock()
 
 
-def corpus():
+def selected_mode(mode: str | None = None) -> str:
+    value = mode or os.getenv("AE_RAG_EMBEDDING_MODE", "tfidf")
+    if value not in {"tfidf", "e5"}:
+        raise ValueError("AE_RAG_EMBEDDING_MODE harus tfidf atau e5.")
+    return value
+
+
+def index_directory(mode: str, public: bool = False) -> Path:
+    root = INDEX_DIR / "public_suppliers" if public else INDEX_DIR
+    return root if mode == "tfidf" else root / "e5"
+
+
+def metadata(piece):
+    return {"source_type": piece["source_type"],
+            **{key: piece.get(key, default) for key, default in METADATA_DEFAULTS.items()},
+            **{key: piece[key] for key in PUBLIC_METADATA_KEYS if key in piece}}
+
+
+def corpus(public: bool = False):
+    if public:
+        return list(public_suppliers.documents())
     docs, _, _ = source_index()
     return [*docs, *knowledge_documents()]
 
@@ -86,53 +114,75 @@ def chunks(docs):
             for doc in docs for position, content in enumerate(chunk_document(doc), start=1)]
 
 
-def build_index():
+def build_index(mode: str | None = None, *, public: bool = False):
     import chromadb
 
-    docs = corpus()
-    pieces = chunks(docs)
-    vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
-    matrix = vectorizer.fit_transform([piece["content"] for piece in pieces]).toarray().astype("float32")
-    INDEX_DIR.mkdir(parents=True, exist_ok=True)
-    client = chromadb.PersistentClient(path=str(INDEX_DIR))
-    try:
-        client.delete_collection(COLLECTION)
-    except chromadb.errors.NotFoundError:
-        pass
-    collection = client.create_collection(COLLECTION, metadata={"hnsw:space": "cosine"})
-    collection.add(ids=[piece["chunk_id"] for piece in pieces],
-                   documents=[piece["content"] for piece in pieces],
-                   metadatas=[{"source_id": piece["source_id"], "chunk_index": piece["chunk_index"],
-                               "source_type": piece["source_type"], "source_kind": piece.get("source_kind", "other"),
-                               "id_bahan": piece.get("id_bahan", ""), "available": piece.get("available", False),
-                               "category": piece.get("category", ""), "status": piece.get("status", "synthetic")}
-                              for piece in pieces],
-                   embeddings=matrix.tolist())
-    joblib.dump(vectorizer, INDEX_DIR / "vectorizer.joblib")
-    (INDEX_DIR / "manifest.json").write_text(json.dumps({"dataset": str(PACKAGE), "sha256": fingerprint(docs),
-                                                         "document_count": len(docs), "chunk_count": len(pieces),
-                                                         "chunking": CHUNKING, "retrieval": RETRIEVAL,
-                                                         "embedding": "tfidf_word_1_2"}, indent=2), encoding="utf-8")
-    query_index.cache_clear()
+    mode = selected_mode(mode)
+    directory = index_directory(mode, public)
+    with _index_lock:
+        docs = corpus(public)
+        pieces = chunks(docs)
+        contents = [piece["content"] for piece in pieces]
+        vectorizer = None
+        if mode == "e5":
+            matrix = encode_e5(contents, query=False)
+        else:
+            vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
+            matrix = vectorizer.fit_transform(contents).toarray().astype("float32")
+        directory.mkdir(parents=True, exist_ok=True)
+        client = chromadb.PersistentClient(path=str(directory))
+        manifest_path = directory / "manifest.json"
+        manifest_path.unlink(missing_ok=True)
+        try:
+            client.delete_collection(COLLECTION)
+        except chromadb.errors.NotFoundError:
+            pass
+        collection = client.create_collection(COLLECTION, metadata={"hnsw:space": "cosine"})
+        collection.add(ids=[piece["chunk_id"] for piece in pieces], documents=contents,
+                       metadatas=[{**metadata(piece), "source_id": piece["source_id"],
+                                   "chunk_index": piece["chunk_index"]} for piece in pieces],
+                       embeddings=matrix.tolist())
+        if vectorizer is not None:
+            joblib.dump(vectorizer, directory / "vectorizer.joblib")
+        manifest = {"dataset": str(public_suppliers.DATASET if public else PACKAGE), "sha256": fingerprint(docs),
+                    "document_count": len(docs), "chunk_count": len(pieces), "chunking": CHUNKING,
+                    "retrieval": RETRIEVAL, "embedding": E5_VERSION if mode == "e5" else "tfidf_word_1_2"}
+        temporary = directory / "manifest.tmp"
+        temporary.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        temporary.replace(manifest_path)
+        query_index.cache_clear()
     return len(pieces)
 
 
-@lru_cache(maxsize=1)
-def query_index():
+@lru_cache(maxsize=4)
+def query_index(mode: str, public: bool = False):
     import chromadb
 
-    if not (INDEX_DIR / "manifest.json").exists():
-        build_index()
-    manifest = json.loads((INDEX_DIR / "manifest.json").read_text(encoding="utf-8"))
-    if (manifest["sha256"] != fingerprint(corpus()) or manifest.get("chunking") != CHUNKING
-            or manifest.get("retrieval") != RETRIEVAL):
-        build_index()
-    client = chromadb.PersistentClient(path=str(INDEX_DIR))
-    pieces = chunks(corpus())
+    directory = index_directory(mode, public)
+    with _index_lock:
+        try:
+            manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            manifest = {}
+        expected_version = E5_VERSION if mode == "e5" else "tfidf_word_1_2"
+        if (manifest.get("sha256") != fingerprint(corpus(public)) or manifest.get("chunking") != CHUNKING
+                or manifest.get("retrieval") != RETRIEVAL or manifest.get("embedding") != expected_version):
+            build_index(mode, public=public)
+        client = chromadb.PersistentClient(path=str(directory))
+        try:
+            collection = client.get_collection(COLLECTION)
+        except chromadb.errors.NotFoundError:
+            build_index(mode, public=public)
+            collection = client.get_collection(COLLECTION)
+        vectorizer = joblib.load(directory / "vectorizer.joblib") if mode == "tfidf" else None
+    documents = corpus(public)
+    pieces = chunks(documents)
     tokenized = [tokens(piece["content"]) for piece in pieces]
     frequencies = Counter(term for words in tokenized for term in set(words))
     average_length = sum(map(len, tokenized)) / max(1, len(tokenized))
-    return client.get_collection(COLLECTION), joblib.load(INDEX_DIR / "vectorizer.joblib"), pieces, tokenized, frequencies, average_length
+    encoder = partial(encode_e5, query=True) if mode == "e5" else vectorizer.transform
+    parents = {doc["source_id"]: doc for doc in documents}
+    return collection, encoder, pieces, tokenized, frequencies, average_length, parents
 
 
 def tokens(text):
@@ -140,7 +190,8 @@ def tokens(text):
 
 
 def matching_filter(piece, filters):
-    return all(piece.get(key, "synthetic" if key == "status" else "") == value for key, value in filters.items())
+    values = metadata(piece)
+    return all(values[key] == value for key, value in filters.items())
 
 
 def bm25_rank(query, pieces, tokenized, frequencies, average_length, filters, limit):
@@ -162,12 +213,18 @@ def bm25_rank(query, pieces, tokenized, frequencies, average_length, filters, li
 
 
 def retrieve(query: str, limit: int = 5, *, available_offers_for: str | None = None,
-             metadata_filter: dict | None = None):
-    collection, vectorizer, pieces, tokenized, frequencies, average_length = query_index()
-    embedding = vectorizer.transform([query]).toarray().astype("float32")[0]
+             metadata_filter: dict | None = None, embedding_mode: str | None = None,
+             strict_public: bool = False):
+    mode = selected_mode(embedding_mode)
     filters = dict(metadata_filter or {})
     if set(filters) - FILTER_KEYS:
         raise ValueError("Filter metadata tidak dikenal")
+    public = filters.get("status") == public_suppliers.PUBLIC_STATUS
+    if public:
+        extra = public_suppliers.query_filters(query, store_id=filters.get("id_toko"), strict=strict_public)
+        if extra is None:
+            return []
+        filters.update(extra)
     if available_offers_for:
         filters.update({"source_kind": "offer", "id_bahan": available_offers_for, "available": True})
     elif not filters and re.search(r"\b(alamat|lokasi|di mana|dimana)\b", query.casefold()):
@@ -176,22 +233,37 @@ def retrieve(query: str, limit: int = 5, *, available_offers_for: str | None = N
         filters["source_kind"] = "shop"
     elif not filters and re.search(r"\b(sop|prosedur|panduan|alur|aturan|persetujuan)\b", query.casefold()):
         filters["source_type"] = "knowledge"
+    if "available" in filters:
+        if filters.get("source_kind", "offer") != "offer":
+            return []
+        filters["source_kind"] = "offer"
+    for key in ("category", "region"):
+        if key in filters:
+            filters[key] = " ".join(filters[key].casefold().split())
+    for key in ("id_bahan", "id_toko"):
+        if key in filters:
+            filters[key] = filters[key].upper()
+    collection, encoder, pieces, tokenized, frequencies, average_length, parents = query_index(mode, public)
     clauses = [{key: value} for key, value in filters.items()]
     where = {"$and": clauses} if len(clauses) > 1 else clauses[0] if clauses else None
-    candidate_count = min(collection.count(), max(20, limit * 8))
+    eligible = sum(matching_filter(piece, filters) for piece in pieces) if filters else collection.count()
+    candidate_count = min(eligible, max(20, limit * 8))
+    if not candidate_count:
+        return []
+    vectors = encoder([query])
+    embedding = vectors[0] if mode == "e5" else vectors.toarray()[0].astype("float32")
     vector_ids = []
     if np.any(embedding):
         result = collection.query(query_embeddings=[embedding.tolist()], n_results=candidate_count, where=where,
                                   include=["distances"])
         vector_ids = [chunk_id for chunk_id, distance in zip(result["ids"][0], result["distances"][0])
-                      if float(distance) < 1.0]
+                      if float(distance) < (0.27 if mode == "e5" else 1.0)]
     lexical_ids = bm25_rank(query, pieces, tokenized, frequencies, average_length, filters, candidate_count)
     fused = Counter()
     for ranking in (vector_ids, lexical_ids):
         for rank, chunk_id in enumerate(ranking, start=1):
             fused[chunk_id] += 1 / (60 + rank)
     by_chunk_id = {piece["chunk_id"]: piece for piece in pieces}
-    parent_docs = {doc["source_id"]: doc for doc in corpus()}
     hits = []
     seen = set()
     for chunk_id, fused_score in sorted(fused.items(), key=lambda row: (-row[1], row[0])):
@@ -201,7 +273,7 @@ def retrieve(query: str, limit: int = 5, *, available_offers_for: str | None = N
             continue
         seen.add(source_id)
         # A recipe answer needs every ingredient even when one chunk ranked highest.
-        content = parent_docs[source_id]["content"] if piece["source_type"] == "recipe" else piece["content"]
+        content = parents[source_id]["content"] if piece["source_type"] == "recipe" else piece["content"]
         hits.append({"source_id": source_id, "source_type": piece["source_type"], "content": content,
                      "status": piece.get("status", "synthetic"), "category": piece.get("category", ""),
                      "score": round(min(1.0, fused_score * 61 / 2), 4)})

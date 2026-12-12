@@ -1,0 +1,588 @@
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -261,7 +261,7 @@
+       (await handleFlow(method, segments, req, res, userId)) ||
+       (await handleKitchen(method, segments, req, res, userId)) ||
+       (await handleChecklist(method, segments, req, res)) ||
+-      (await handleChat(method, segments, req, res))
++      (await handleChat(method, segments, req, res, userId))
+ 
+     if (!handled) {
+       throw new HttpError(
+--- a/src/routes/chat.ts
++++ b/src/routes/chat.ts
+@@ -1,7 +1,10 @@
++import { randomUUID } from 'node:crypto'
++import { publicCandidates } from './supplierDirectory.ts'
++import { callAe, interpret, materialUuid, withConversation } from './chatAe.ts'
+ import type { IncomingMessage, ServerResponse } from 'node:http'
+ 
+ import { prisma } from '../prisma.ts'
+-import { readJson, requireNonEmptyString, sendJson } from '../http.ts'
++import { HttpError, readJson, requireNonEmptyString, sendJson } from '../http.ts'
+ 
+ async function replyFromDatabase(pesan: string): Promise<string> {
+   const q = pesan.toLowerCase()
+@@ -157,7 +160,8 @@
+   method: string,
+   segments: string[],
+   req: IncomingMessage,
+-  res: ServerResponse
++  res: ServerResponse,
++  userId: number
+ ): Promise<boolean> {
+   if (
+     method !== 'POST' ||
+@@ -167,10 +171,151 @@
+     return false
+   }
+ 
+-  const body = await readJson<{ pesan?: unknown }>(req)
++
++  const body = await readJson<{ pesan?: unknown; conversationId?: unknown }>(req)
++  if (!body || typeof body !== 'object' || Array.isArray(body)) {
++    throw new HttpError(400, 'Body chat harus berupa objek JSON')
++  }
+   const pesan = requireNonEmptyString(body.pesan, 'Pesan')
+-  const jawaban = await replyFromDatabase(pesan)
+-
+-  sendJson(res, 200, { jawaban })
++  if (pesan.length > 1000) throw new HttpError(400, 'Pesan maksimal 1000 karakter')
++  const conversation = body.conversationId ?? 'default'
++  if (typeof conversation !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(conversation)) {
++    throw new HttpError(400, 'ID percakapan tidak valid')
++  }
++  const requestId = randomUUID()
++  res.setHeader('X-Request-ID', requestId)
++  res.setHeader('Cache-Control', 'no-store')
++  res.setHeader('Access-Control-Expose-Headers', 'X-Request-ID')
++  const started = Date.now()
++  try {
++    const result = await withConversation(userId, conversation, async context => {
++      const signal = AbortSignal.timeout(22000)
++      const decision = await interpret(pesan, context.messages, requestId, signal)
++      const data = await answerAction(decision, pesan, requestId, signal)
++      context.messages = [...context.messages, pesan.slice(0, 500)].slice(-6)
++      return { ...data, action: decision.action }
++    })
++    sendJson(res, 200, { ...result, conversationId: conversation, requestId })
++    console.info(JSON.stringify({ event: 'ae_chat', requestId, userId,
++      action: result.action, elapsedMs: Date.now() - started, status: 200 }))
++  } catch (error) {
++    console.warn(JSON.stringify({ event: 'ae_chat', requestId, userId,
++      elapsedMs: Date.now() - started, status: 503,
++      reason: error instanceof Error ? error.name : 'Error' }))
++    sendJson(res, 503, {
++      jawaban: 'Layanan asisten sedang tidak tersedia. Coba lagi atau gunakan menu Pesanan.',
++      outcome: 'unavailable', requestId, conversationId: conversation,
++    })
++  }
+   return true
+ }
++
++async function answerAction(
++  decision: { action: string; message: string; source_type?: string },
++  original: string, requestId: string, signal: AbortSignal,
++): Promise<Record<string, unknown>> {
++  const { action, message } = decision
++  const reply = (jawaban: string) => ({ jawaban, dataLabel: 'caller_context' })
++  if (['catalog', 'available', 'empty', 'low', 'stock', 'supplier', 'forecast', 'draft'].includes(action)) {
++    const materials = await prisma.bahanBaku.findMany({
++      orderBy: { nama: 'asc' }, include: { BahanToko: { include: { Toko: true } } },
++    })
++    const key = (value: string) => value.normalize('NFKC').toLowerCase().trim()
++    const matches = materials.filter(item => key(item.nama).includes(key(message))
++      || (message.length > 2 && key(message).includes(key(item.nama))))
++    if (action === 'draft') {
++      if (!materials.length) return reply('Master bahan masih kosong. Tambahkan bahan sebelum membuat draft.')
++      const generated = await callAe('procurement/generate', {
++        message: message || original,
++        catalog: materials.map(item => ({
++          id_bahan: materialUuid(item.id), nama_bahan: item.nama, satuan: item.satuan,
++          aliases: [item.nama],
++        })),
++        recipes: [], supplier_offers: [],
++      }, requestId, signal)
++      const ids = new Map(materials.map(item => [materialUuid(item.id), item.id]))
++      const items = generated.draft_items
++      if (!Array.isArray(items) || items.some(item => !ids.has(item.id_bahan))) {
++        throw new Error('Bahan draft invalid')
++      }
++      const names = new Map(materials.map(item => [materialUuid(item.id), item.nama]))
++      const details = items.map(item =>
++        '• ' + names.get(item.id_bahan) + ': ' + item.quantity + ' ' + item.unit,
++      )
++      const answer = [String(generated.assistant_message || 'Periksa rincian draft belanja.'),
++        ...details, ...(items.length ? ['Harga dan toko perlu dikonfirmasi sebelum membuat pesanan.'] : []),
++      ].join('\n')
++      return { ...reply(answer),
++        outcome: generated.outcome,
++        draft: { ...generated, draft_items: items.map(item => ({ ...item, bahanId: ids.get(item.id_bahan) })) },
++      }
++    }
++    if (action === 'supplier') {
++      if (!message) return reply('Untuk bahan apa kamu ingin mencari supplier terdaftar?')
++      const candidates = await publicCandidates(message, requestId, signal)
++      const registered = matches.map(item => item.nama + ': ' + (
++        item.BahanToko.map(link => link.Toko.nama).join(', ') || 'belum memiliki supplier terkait'
++      )).join('\n')
++      return { jawaban: (registered || 'Belum ada relasi supplier untuk bahan ini di Master Bahan.')
++        + candidates, dataLabel: candidates ? 'caller_context_and_public_directory_snapshot' : 'caller_context' }
++    }
++    let rows = materials
++    if (action === 'stock') {
++      if (!message) return reply('Stok bahan apa yang ingin dicek?')
++      rows = matches
++    }
++    if (action === 'available') rows = rows.filter(item => Number(item.stokTotal) > 0)
++    if (action === 'empty') rows = rows.filter(item => Number(item.stokTotal) === 0)
++    if (action === 'low' || action === 'forecast') rows = rows.filter(
++      item => Number(item.stokTotal) <= Number(item.stokMinimum),
++    )
++    if (action === 'forecast') {
++      const projection = await callAe('stock/forecast', {
++        material_names: materials.map(item => item.nama), limit: 8, horizon_hari: 7,
++      }, requestId, signal)
++      return { ...reply(formatStock(rows, action)), forecast: projection,
++        jawaban: formatStock(rows, action) + '\n\nPrediksi 7 hari memakai histori simulasi.'
++          + (Array.isArray(projection.items) ? projection.items.map((item: any) =>
++            '\n• ' + item.nama_bahan + ': saran beli simulasi ' + item.rekomendasi_beli + ' ' + item.satuan
++          ).join('') : ''),
++      }
++    }
++    return reply(formatStock(rows, action))
++  }
++  const legacy: Record<string, string> = { orders: 'pesanan', incoming: 'masuk', usage: 'digunakan' }
++  if (legacy[action]) return reply(await replyFromDatabase(legacy[action]))
++  if (action === 'knowledge' || action === 'menu_impact' || action === 'menu_list') {
++    const knowledge = await callAe('assistant/knowledge', {
++      message: message || original,
++      source_type: decision.source_type || (action === 'menu_impact' || action === 'menu_list' ? 'recipe' : 'knowledge'),
++    }, requestId, signal)
++    if (typeof knowledge.answer !== 'string') throw new Error('Jawaban AE invalid')
++    const label = knowledge.data_label === 'synthetic_demo' ? 'Data simulasi.\n' : ''
++    return { jawaban: label + knowledge.answer, sources: knowledge.sources || [],
++      dataLabel: knowledge.data_label, aeRequestId: knowledge.request_id }
++  }
++  const answers: Record<string, string> = {
++    greeting: 'Halo! Saya bisa cek stok aktual, cari supplier, atau bantu buat draft belanja.',
++    menu_sales: 'Data penjualan menu belum tersedia untuk menentukan menu terlaris.',
++    telegram: 'Tinjau draft di menu Pesanan dan konfirmasikan pengiriman melalui alur yang tersedia.',
++    clarify: 'Bisa jelaskan bahan, menu, atau kebutuhan belanja yang ingin dibantu?',
++    out_of_scope: 'Saya membantu pengadaan bahan, stok, resep, dan supplier restoran.',
++  }
++  if (answers[action]) return reply(answers[action])
++  throw new Error('Layanan interpretasi tidak tersedia')
++}
++
++function formatStock(
++  rows: { nama: string; stokTotal: unknown; stokMinimum: unknown; satuan: string }[], action: string,
++): string {
++  if (!rows.length) {
++    if (action === 'low' || action === 'forecast') return 'Stok aktual masih di atas minimum. Belum ada restock mendesak.'
++    if (action === 'empty') return 'Tidak ada bahan dengan stok nol.'
++    if (action === 'stock') return 'Bahan tersebut belum ditemukan di Master Bahan.'
++    return 'Belum ada bahan yang memenuhi kriteria.'
++  }
++  return 'Stok aktual dari database:\n' + rows.map(item =>
++    '• ' + item.nama + ': ' + item.stokTotal + ' ' + item.satuan
++      + ' (minimum ' + item.stokMinimum + ' ' + item.satuan + ')',
++  ).join('\n')
++}
+--- /dev/null
++++ b/src/routes/chatAe.ts
+@@ -0,0 +1,76 @@
++import { createHash, randomUUID } from 'node:crypto'
++import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
++import { join } from 'node:path'
++
++type Decision = { action: string; message: string; source_type?: string }
++type Context = { messages: string[] }
++const actions = new Set([
++  'catalog', 'available', 'empty', 'low', 'stock', 'menu_impact', 'menu_list',
++  'supplier', 'orders', 'incoming', 'usage', 'draft', 'knowledge', 'forecast',
++  'menu_sales', 'greeting', 'telegram', 'clarify', 'out_of_scope', 'unavailable',
++])
++const queues = new Map<string, Promise<unknown>>()
++
++export async function withConversation<T>(
++  userId: number, conversation: string, operation: (context: Context) => Promise<T>,
++): Promise<T> {
++  const key = createHash('sha256').update(userId + ':' + conversation).digest('hex')
++  const directory = process.env.GENAI_CONTEXT_DIR || '.local_data/chat-context'
++  const path = join(directory, key + '.json')
++  const previous = queues.get(key) || Promise.resolve()
++  const next = previous.catch(() => {}).then(async () => {
++    await mkdir(directory, { recursive: true, mode: 0o700 })
++    let context: Context = { messages: [] }
++    try {
++      const saved = JSON.parse(await readFile(path, 'utf8'))
++      if (Array.isArray(saved.messages)) {
++        context.messages = saved.messages.filter((item: unknown) => typeof item === 'string').slice(-6)
++      }
++    } catch (error) {
++      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
++    }
++    const result = await operation(context)
++    const temporary = path + '.' + randomUUID() + '.tmp'
++    await writeFile(temporary, JSON.stringify(context), { mode: 0o600 })
++    await rename(temporary, path)
++    return result
++  })
++  queues.set(key, next)
++  try { return await next }
++  finally { if (queues.get(key) === next) queues.delete(key) }
++}
++
++export async function callAe(
++  path: string, body: object, requestId: string, signal: AbortSignal,
++): Promise<Record<string, any>> {
++  const base = process.env.GENAI_SERVICE_URL?.trim().replace(/\/+$/, '')
++  const token = process.env.GENAI_SERVICE_TOKEN?.trim()
++  if (!base || !token) throw new Error('AE belum dikonfigurasi')
++  const response = await fetch(base + '/api/v1/' + path + '?request_id=' + requestId, {
++    method: 'POST', signal,
++    headers: { 'Content-Type': 'application/json', 'X-Service-Token': token, 'X-Request-ID': requestId },
++    body: JSON.stringify(body),
++  })
++  if (!response.ok) throw new Error('AE HTTP ' + response.status)
++  const value = await response.json()
++  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Respons AE invalid')
++  return value as Record<string, any>
++}
++
++export async function interpret(
++  message: string, recent: string[], requestId: string, signal: AbortSignal,
++): Promise<Decision> {
++  const result = await callAe('assistant/interpret', {
++    message, recent_requests: recent, routing_mode: 'actions',
++  }, requestId, signal)
++  if (!actions.has(result.action) || typeof result.message !== 'string') {
++    throw new Error('Aksi AE invalid')
++  }
++  return result as Decision
++}
++
++export function materialUuid(id: number): string {
++  const hex = createHash('sha256').update('sultaf:bahan:' + id).digest('hex')
++  return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-5' + hex.slice(13, 16)
++    + '-a' + hex.slice(17, 20) + '-' + hex.slice(20, 32)
++}
+--- /dev/null
++++ b/src/routes/supplierDirectory.ts
+@@ -0,0 +1,67 @@
++import { prisma } from '../prisma.ts'
++import { callAe } from './chatAe.ts'
++
++export function productCategory(message: string): string[] {
++  const q = message.normalize('NFKC').toLowerCase()
++  if (/kambing|domba/.test(q)) return ['daging kambing', 'karkas kambing', 'goat meat']
++  if (/ayam/.test(q)) return ['daging ayam', 'ayam potong', 'ayam broiler']
++  if (/sapi|beef/.test(q)) return ['daging sapi', 'beef']
++  if (/basmati/.test(q)) return ['basmati']
++  if (/beras/.test(q)) return ['beras']
++  if (/rempah|bumbu/.test(q)) return ['rempah', 'bumbu']
++  return [q.trim()]
++}
++
++export async function publicCandidates(message: string, requestId: string, signal: AbortSignal): Promise<string> {
++  const terms = productCategory(message)
++  if (!terms[0]) return ''
++  const stores = await prisma.toko.findMany({
++    where: { publicId: { not: null } }, orderBy: { publicId: 'asc' },
++  })
++  const selected = stores.filter(store => {
++    const profile = store.profilPublik as Record<string, unknown> | null
++    const products = String(profile?.produk_bukti || '').toLowerCase()
++    return terms.some(term => products.includes(term))
++      || store.nama.toLowerCase().includes(message.toLowerCase())
++  }).slice(0, 10)
++  if (!selected.length) return ''
++  let ordered = selected.slice(0, 5)
++  try {
++    const result = await callAe('supplier/grounded', {
++      message,
++      candidates: selected.map(store => {
++        const profile = store.profilPublik as Record<string, unknown>
++        const summary = store.llmRingkasan as { strengths?: string[]; cautions?: string[] } | null
++        const nlp = store.nlpRingkasan as { aspectCounts?: Record<string, number> } | null
++        return { public_id: store.publicId, name: store.nama,
++          products: String(profile.produk_bukti).split('|'),
++          annotated_strengths: summary?.strengths || [], annotated_cautions: summary?.cautions || [],
++          nlp_aspects: nlp?.aspectCounts || {} }
++      }),
++    }, requestId, signal)
++    if (Array.isArray(result.selected_ids) && result.selected_ids.length >= 1
++      && result.selected_ids.length <= 5 && new Set(result.selected_ids).size === result.selected_ids.length
++      && result.selected_ids.every(id => selected.some(store => store.publicId === id))) {
++      ordered = result.selected_ids.map(id => selected.find(store => store.publicId === id)!)
++    }
++  } catch {
++    // A sourced candidate list stays usable when the narrative provider is unavailable.
++  }
++  return '\n\nKandidat usaha dari sumber publik. Harga dan ketersediaan perlu konfirmasi.'
++    + '\n'
++    + ordered.map(store => {
++      const profile = store.profilPublik as Record<string, unknown>
++      const nlp = store.nlpRingkasan as Record<string, unknown> | null
++      const summary = store.llmRingkasan as { strengths?: string[]; cautions?: string[] } | null
++      const rating = store.ratingPublik !== null
++        ? 'Rating snapshot sumber ' + store.ratingPublik + '/5 (' + store.jumlahPenilaian
++          + ' entri), diakses ' + store.tanggalAkses?.toISOString().slice(0, 10)
++        : 'Rating belum tersedia'
++      return '• ' + store.nama + ' — ' + profile.produk_bukti + '\n  ' + rating
++        + (nlp?.annotationCount ? '\n  NLP eksperimen pada ' + nlp.annotationCount
++          + ' anotasi parafrasa. Aspek positif teranotasi: ' + (summary?.strengths?.join(', ') || 'belum terpilih')
++          + (summary?.cautions?.length ? '. Catatan negatif teranotasi: ' + summary.cautions.join(', ') : '') : '')
++        + '\n  Sumber profil: ' + store.linkToko
++        + (store.urlRating && store.urlRating !== store.linkToko ? '\n  Sumber rating: ' + store.urlRating : '')
++    }).join('\n')
++}
+--- /dev/null
++++ b/src/importPublicSuppliers.mjs
+@@ -0,0 +1,61 @@
++import { readFile } from 'node:fs/promises'
++import { PrismaClient } from '@prisma/client'
++
++const prisma = new PrismaClient()
++const payload = JSON.parse(await readFile(process.argv[2], 'utf8'))
++const ids = new Set(payload.suppliers.map(row => row.id_toko))
++if (ids.size !== 25 || payload.reviews.length !== 59) throw new Error('Dataset coverage invalid')
++for (const row of payload.suppliers) {
++  if (!/^JOG-\d+$/.test(row.id_toko) || !row.url_profil.startsWith('https://')) throw new Error('Invalid source')
++  if (row.rating_5 && (!row.url_rating.startsWith('https://') || !(+row.rating_5 >= 1 && +row.rating_5 <= 5))) {
++    throw new Error('Rating provenance invalid')
++  }
++}
++for (const row of payload.reviews) {
++  if (!ids.has(row.id_toko) || row.jenis_teks !== 'parafrasa_manual') throw new Error('Review provenance invalid')
++}
++try {
++  await prisma.$transaction(async tx => {
++    for (const row of payload.suppliers) {
++      const reviews = payload.reviews.filter(review => review.id_toko === row.id_toko)
++      const positive = reviews.filter(review => review.nlpPrediction.sentiment === 'positive').length
++      const data = {
++        nama: row.nama_toko, alamat: row.alamat || null, linkToko: row.url_profil,
++        profilPublik: row,
++        ratingPublik: row.rating_5 ? Number(row.rating_5) : null,
++        jumlahPenilaian: row.jumlah_entri_sumber ? Number(row.jumlah_entri_sumber) : null,
++        urlRating: row.url_rating || null,
++        tanggalAkses: new Date(row.tanggal_akses),
++        statusVerifikasi: 'PUBLIC_CANDIDATE',
++        nlpRingkasan: { annotationCount: reviews.length, positivePredictions: positive,
++          negativePredictions: reviews.length - positive, status: 'experimental',
++          dataKind: 'manual_paraphrases', transferSentimentMacroF1: 0.473,
++          aspectCounts: Object.fromEntries(['harga', 'kualitas', 'pelayanan'].map(aspect =>
++            [aspect, reviews.filter(review => review.nlpPrediction.aspects.includes(aspect)).length])),
++        },
++        llmRingkasan: row.llmRingkasan || { mode: 'unavailable' },
++      }
++      const store = await tx.toko.upsert({
++        where: { publicId: row.id_toko }, create: { publicId: row.id_toko, ...data }, update: data,
++      })
++      for (const review of reviews) {
++        const values = {
++          tokoId: store.id, sourceUrl: review.url_sumber, sourceReviewRef: review.ref_ulasan,
++          textKind: review.jenis_teks, text: review.teks_anotasi,
++          sourceDate: review.tanggal_ulasan ? new Date(review.tanggal_ulasan) : null,
++          accessedAt: new Date(review.tanggal_akses), annotatedAspect: review.aspek_utama,
++          annotatedSentiment: review.sentimen_utama, nlpPrediction: review.nlpPrediction,
++        }
++        await tx.supplierReview.upsert({ where: { id: review.id_anotasi },
++          create: { id: review.id_anotasi, ...values }, update: values })
++      }
++    }
++  }, { timeout: 60000 })
++  console.log(JSON.stringify({
++    publicSuppliers: await prisma.toko.count({ where: { publicId: { not: null } } }),
++    sourcedRatings: await prisma.toko.count({ where: { publicId: { not: null }, ratingPublik: { not: null } } }),
++    annotations: await prisma.supplierReview.count(),
++  }))
++} finally {
++  await prisma.$disconnect()
++}
+--- a/prisma/schema.prisma
++++ b/prisma/schema.prisma
+@@ -181,9 +181,36 @@
+   nama         String
+   alamat       String?
+   linkToko     String?
++  publicId     String?       @unique
++  profilPublik Json?
++  ratingPublik Decimal?      @db.Decimal(3, 2)
++  jumlahPenilaian Int?
++  urlRating    String?
++  tanggalAkses DateTime?
++  statusVerifikasi String   @default("OPERATIONAL")
++  nlpRingkasan Json?
++  llmRingkasan Json?
++  UlasanPublik SupplierReview[]
+   BahanToko    BahanToko[]
+   Restock      Restock[]
+   PesananItems PesananItem[]
++}
++
++model SupplierReview {
++  id String @id
++  tokoId Int
++  sourceUrl String
++  sourceReviewRef String
++  textKind String
++  text String
++  sourceDate DateTime?
++  accessedAt DateTime
++  annotatedAspect String
++  annotatedSentiment String
++  nlpPrediction Json
++  Toko Toko @relation(fields: [tokoId], references: [id])
++
++  @@index([tokoId])
+ }
+ 
+ model User {
+--- /dev/null
++++ b/prisma/migrations/20261212160000_public_suppliers/migration.sql
+@@ -0,0 +1,39 @@
++BEGIN;
++-- AlterTable
++ALTER TABLE "Toko" ADD COLUMN     "jumlahPenilaian" INTEGER,
++ADD COLUMN     "llmRingkasan" JSONB,
++ADD COLUMN     "nlpRingkasan" JSONB,
++ADD COLUMN     "profilPublik" JSONB,
++ADD COLUMN     "publicId" TEXT,
++ADD COLUMN     "ratingPublik" DECIMAL(3,2),
++ADD COLUMN     "statusVerifikasi" TEXT NOT NULL DEFAULT 'OPERATIONAL',
++ADD COLUMN     "tanggalAkses" TIMESTAMP(3),
++ADD COLUMN     "urlRating" TEXT;
++
++-- CreateTable
++CREATE TABLE "SupplierReview" (
++    "id" TEXT NOT NULL,
++    "tokoId" INTEGER NOT NULL,
++    "sourceUrl" TEXT NOT NULL,
++    "sourceReviewRef" TEXT NOT NULL,
++    "textKind" TEXT NOT NULL,
++    "text" TEXT NOT NULL,
++    "sourceDate" TIMESTAMP(3),
++    "accessedAt" TIMESTAMP(3) NOT NULL,
++    "annotatedAspect" TEXT NOT NULL,
++    "annotatedSentiment" TEXT NOT NULL,
++    "nlpPrediction" JSONB NOT NULL,
++
++    CONSTRAINT "SupplierReview_pkey" PRIMARY KEY ("id")
++);
++
++-- CreateIndex
++CREATE INDEX "SupplierReview_tokoId_idx" ON "SupplierReview"("tokoId");
++
++-- CreateIndex
++CREATE UNIQUE INDEX "Toko_publicId_key" ON "Toko"("publicId");
++
++-- AddForeignKey
++ALTER TABLE "SupplierReview" ADD CONSTRAINT "SupplierReview_tokoId_fkey" FOREIGN KEY ("tokoId") REFERENCES "Toko"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
++
++COMMIT;
+--- /dev/null
++++ b/test-adapter.mjs
+@@ -0,0 +1,100 @@
++import assert from 'node:assert/strict'
++import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises'
++import { join, resolve } from 'node:path'
++import { pathToFileURL } from 'node:url'
++import { Readable } from 'node:stream'
++import ts from 'typescript'
++
++await mkdir('.local_data', { recursive: true })
++const folder = await mkdtemp(resolve('.local_data/test-'))
++await mkdir(join(folder, 'routes'))
++for (const name of ['http', 'routes/chat', 'routes/chatAe', 'routes/supplierDirectory']) {
++  const text = await readFile('src/' + name + '.ts', 'utf8')
++  const compiled = ts.transpileModule(text, {
++    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
++  }).outputText.replaceAll(".ts'", ".mjs'")
++  await writeFile(join(folder, name + '.mjs'), compiled)
++}
++await writeFile(join(folder, 'prisma.mjs'), 'export const prisma = globalThis.testPrisma')
++globalThis.testPrisma = {
++  toko: { findMany: async () => globalThis.publicStores || [] },
++  bahanBaku: { findMany: async () => [
++    { id: 1, nama: 'Daging Kambing', stokTotal: 5, stokMinimum: 2, satuan: 'kg',
++      BahanToko: [{ Toko: { nama: 'Supplier A' } }] },
++    { id: 2, nama: 'Kapulaga', stokTotal: 0, stokMinimum: 1, satuan: 'kg', BahanToko: [] },
++  ] },
++}
++process.env.GENAI_SERVICE_URL = 'http://ae.test'
++process.env.GENAI_SERVICE_TOKEN = 'test-only'
++process.env.GENAI_CONTEXT_DIR = join(folder, 'contexts')
++const { handleChat } = await import(pathToFileURL(join(folder, 'routes/chat.mjs')))
++const { materialUuid } = await import(pathToFileURL(join(folder, 'routes/chatAe.mjs')))
++let action = 'stock'
++let parameter = 'daging kambing'
++let broken = false
++let unavailable = false
++let lastHistory
++globalThis.fetch = async (url, options) => {
++  if (unavailable) throw new Error('Offline')
++  assert.equal(options.headers['X-Service-Token'], 'test-only')
++  assert.match(url, /request_id=[a-f0-9-]+/)
++  const body = JSON.parse(options.body)
++  if (url.includes('assistant/interpret')) {
++    lastHistory = body.recent_requests
++    return Response.json({ action, message: parameter })
++  }
++  if (url.includes('supplier/grounded')) {
++    assert.equal(body.candidates[0].public_id, 'JOG-01')
++    return Response.json({ selected_ids: ['JOG-99'], generation_mode: 'deepseek' })
++  }
++  assert.ok(url.includes('procurement/generate'))
++  assert.equal(body.catalog[0].id_bahan, materialUuid(1))
++  return Response.json({ outcome: 'draft_ready', assistant_message: 'Draft siap ditinjau',
++    draft_items: [{ id_bahan: broken ? materialUuid(99) : materialUuid(1), quantity: 2 }] })
++}
++async function chat(message, user = 1, conversationId = 'case') {
++  const req = Readable.from([Buffer.from(JSON.stringify({ pesan: message, conversationId }))])
++  const res = {
++    headers: {}, setHeader(k, v) { this.headers[k] = v },
++    writeHead(code) { this.status = code }, end(body) { this.data = JSON.parse(body) },
++  }
++  await handleChat('POST', ['chat'], req, res, user)
++  return res
++}
++let result = await chat('Cek stok daging kambing')
++assert.equal(result.status, 200)
++assert.match(result.data.jawaban, /Daging Kambing: 5 kg/)
++assert.equal(result.headers['X-Request-ID'], result.data.requestId)
++await chat('Yang tadi sisanya berapa?')
++assert.deepEqual(lastHistory, ['Cek stok daging kambing'])
++await chat('cek bahan', 2)
++assert.deepEqual(lastHistory, [])
++action = 'empty'; parameter = ''
++result = await chat('Apa yang habis?')
++assert.match(result.data.jawaban, /Kapulaga: 0 kg/)
++assert.doesNotMatch(result.data.jawaban, /Daging/)
++action = 'supplier'; parameter = 'daging kambing'
++assert.match((await chat('supplier kambing')).data.jawaban, /Supplier A/)
++globalThis.publicStores = [{
++  publicId: 'JOG-01', nama: 'Toko publik', profilPublik: { produk_bukti: 'daging kambing' },
++  ratingPublik: '4.6', jumlahPenilaian: 10, tanggalAkses: new Date('2026-12-10'),
++  linkToko: 'https://example.org/profile', urlRating: 'https://example.org/rating',
++  nlpRingkasan: { annotationCount: 2, aspectCounts: { kualitas: 2 } },
++  llmRingkasan: { strengths: ['kualitas'], cautions: ['pelayanan'] },
++}]
++result = await chat('supplier kambing')
++assert.match(result.data.jawaban, /4.6\/5/)
++assert.match(result.data.jawaban, /https:\/\/example.org\/rating/)
++assert.match(result.data.jawaban, /Catatan negatif teranotasi: pelayanan/)
++assert.doesNotMatch(result.data.jawaban, /JOG-99/)
++action = 'draft'; parameter = 'Beli 2 kg Daging Kambing'
++result = await chat(parameter)
++assert.equal(result.data.draft.draft_items[0].bahanId, 1)
++broken = true
++assert.equal((await chat(parameter)).status, 503)
++unavailable = true
++assert.equal((await chat('cek stok')).status, 503)
++unavailable = false; broken = false; action = 'stock'
++await assert.rejects(chat('cek', 1, '../escape'))
++await assert.rejects(chat('a'.repeat(1001)))
++console.log('PASS stock, context continuity, user isolation, zero stock, supplier, draft mapping, invalid ID, outage, validation')

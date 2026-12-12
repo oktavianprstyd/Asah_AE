@@ -3,7 +3,8 @@ pydantic>=2,<3
 uvicorn>=0.30,<1
 httpx>=0.27,<1
 python-dotenv>=1,<2
-scikit-learn>=1.6,<2
+# Match the serialized intent and sentiment model artifacts.
+scikit-learn==1.6.1
 joblib>=1.4,<2
 numpy>=1.26,<3
 chromadb>=1.5,<2

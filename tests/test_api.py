@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock, patch
 import httpx
 from fastapi.testclient import TestClient
 
+from ai_service.embeddings import EmbeddingUnavailable
 from ai_service.gemini import GeminiError, Interpretation, interpret_with_gemini, request_payload
 from ai_service.logic import build_draft_from_interpretation
 from ai_service.main import app
@@ -144,6 +145,86 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(answer.json()["intent"], "general_faq")
         self.assertIn("belum divalidasi mitra", answer.json()["answer"])
         self.assertTrue(any(source["source_id"].startswith("kb:") for source in answer.json()["sources"]))
+
+    def test_knowledge_offer_filters_by_material_store_and_region(self):
+        payload = {
+            "message": "catatan harga beras Beringharjo", "source_kind": "offer",
+            "id_bahan": "b001", "id_toko": "t01", "region": " GONDOMANAN ",
+        }
+        response = self.client.post("/api/v1/knowledge/search", json=payload, headers=TOKEN)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([item["source_id"] for item in response.json()["results"]], ["penawaran:T01:B001"])
+        payload["region"] = "Mlati"
+        response = self.client.post("/api/v1/knowledge/search", json=payload, headers=TOKEN)
+        self.assertEqual(response.json()["results"], [])
+
+    def test_public_directory_connects_web_interpretation_to_only_public_sources(self):
+        message = "Cari supplier Jogja untuk 4,5 kg daging kambing yang bisa antar"
+        model = AsyncMock(return_value=({
+            "action": "knowledge", "message": message, "source_type": "supplier",
+        }, "test"))
+        with patch("ai_service.interpret.llm.generate_json", model):
+            routed = self.client.post("/api/v1/assistant/interpret", headers=TOKEN, json={
+                "message": "Yang bisa antar 4,5 kg ada?",
+                "recent_requests": ["Cari supplier publik di Jogja untuk daging kambing"],
+                "routing_mode": "actions", "public_supplier_directory": True,
+            })
+        self.assertEqual(routed.status_code, 200)
+        self.assertEqual(routed.json()["action"], "knowledge")
+        answer = self.client.post("/api/v1/assistant/knowledge", headers=TOKEN, json={
+            "message": routed.json()["message"], "source_type": routed.json()["source_type"],
+        })
+        self.assertEqual(answer.status_code, 200)
+        body = answer.json()
+        self.assertEqual(body["data_label"], "public_directory")
+        self.assertIn("Konfirmasi harga, stok, jumlah, dan pengiriman", body["answer"])
+        self.assertTrue(body["sources"])
+        self.assertTrue({row["source_id"] for row in body["sources"]} <= {
+            "supplier-public:JOG-01", "supplier-public:JOG-02", "supplier-public:JOG-13",
+            "supplier-public:JOG-14", "supplier-public:JOG-15",
+        })
+        self.assertTrue(all(row["url"].startswith("https://") for row in body["sources"]))
+
+    def test_public_directory_preserves_rating_provenance_and_conflicting_filters(self):
+        payload = {"message": "rating Sayur Pawon Jogja", "source_type": "supplier"}
+        response = self.client.post("/api/v1/assistant/knowledge", headers=TOKEN, json=payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("4,6/5 dari 535 penilaian di Blibli", response.json()["answer"])
+        self.assertIsNotNone(response.json()["sources"][0]["rating_url"])
+        for message, filters in [
+            ("kapulaga hijau", {}),
+            ("daging kambing", {"id_toko": "JOG-04"}),
+            ("beras basmati Toko Hamidah", {"region": "Mlati"}),
+        ]:
+            with self.subTest(message=message):
+                miss = self.client.post("/api/v1/assistant/knowledge", headers=TOKEN, json={
+                    **payload, **filters, "message": message,
+                })
+                self.assertEqual(miss.status_code, 200)
+                self.assertEqual(miss.json()["generation_mode"], "no_source")
+
+    def test_knowledge_with_insufficient_evidence_abstains(self):
+        with (
+            patch("ai_service.rag.retrieve", return_value=[
+                {"source_id": "bahan:B006", "score": 0.9, "content": "Kapulaga hijau berupa biji utuh."},
+            ]),
+            patch("ai_service.chat.llm.available", return_value=True),
+            patch("ai_service.chat.llm.generate", return_value=("NO_SUPPORTED_SOURCE", "test")),
+        ):
+            response = self.client.post("/api/v1/assistant/knowledge", json={
+                "message": "Berapa harga kapulaga hijau?", "source_type": "catalog",
+            }, headers=TOKEN)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["generation_mode"], "no_source")
+        self.assertEqual(response.json()["outcome"], "needs_clarification")
+        self.assertEqual(response.json()["sources"], [])
+        self.assertEqual(response.json()["data_label"], "none")
+
+    def test_knowledge_reports_unavailable_embedding(self):
+        with patch("ai_service.rag.retrieve", side_effect=EmbeddingUnavailable("Missing model")):
+            response = self.client.post("/api/v1/knowledge/search", json={"message": "rempah"}, headers=TOKEN)
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["error"]["code"], "SERVICE_UNAVAILABLE")
 
     def test_chat_urgent_requires_specific_material_and_only_returns_its_offers(self):
         with patch.dict(os.environ, {"AE_USE_SYNTHETIC_DEMO": "1"}):

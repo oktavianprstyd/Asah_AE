@@ -1,0 +1,11 @@
+services:
+  ae:
+    image: sultaf-ae:20261212
+    restart: unless-stopped
+    env_file:
+      - /etc/ae-sultaf.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - /opt/sultaf-ae/.local_data:/opt/sultaf-ae/.local_data
+      - /opt/sultaf-ae/.local_chroma:/opt/sultaf-ae/.local_chroma

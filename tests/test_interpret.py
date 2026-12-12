@@ -37,6 +37,17 @@ class AssistantInterpretTests(unittest.IsolatedAsyncioTestCase):
                     result = await interpret(InterpretRequest(message="tes", routing_mode="actions"))
                 self.assertEqual(result.action, action)
 
+    async def test_public_supplier_route_is_opt_in(self):
+        model = AsyncMock(return_value=({
+            "action": "knowledge", "message": "rating Toko Hamidah", "source_type": "supplier",
+        }, "test"))
+        with patch("ai_service.interpret.llm.generate_json", model):
+            request = InterpretRequest(message="rating Toko Hamidah", routing_mode="actions")
+            self.assertEqual((await interpret(request)).action, "clarify")
+            enabled = request.model_copy(update={"public_supplier_directory": True})
+            self.assertEqual((await interpret(enabled)).source_type, "supplier")
+            self.assertIn("kandidat toko atau supplier publik", model.await_args.args[0])
+
     async def test_follow_up_passes_recent_requests_without_contact(self):
         model = AsyncMock(return_value=({"route": "database", "message": "stok daging kambing"}, "test"))
         request = InterpretRequest(message="Yang tadi tersisa berapa?", recent_requests=[

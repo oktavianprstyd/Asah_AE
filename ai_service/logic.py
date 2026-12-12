@@ -95,8 +95,20 @@ def portions_in(message: str) -> int | None:
     return int(match.group(1)) if match else None
 
 
+def purchase_clause(message: str) -> str:
+    """Remove a trailing purpose only when item quantities precede it."""
+    text = normalize(message)
+    delimiter = re.search(r"[.!;](?:\s|$)|\s+\b(?:buat|untuk)\s+", text)
+    if not delimiter:
+        return text
+    head, tail = text[:delimiter.start()], text[delimiter.end():]
+    if re.search(rf"{QUANTITY}\b", head) and not re.search(rf"{QUANTITY}\b", tail):
+        return head
+    return text
+
+
 def build_draft(request: GenerateRequest) -> GenerateResponse:
-    message = normalize(request.message)
+    message = purchase_clause(request.message)
     catalog = {item.id_bahan: item for item in request.catalog}
     draft = []
     issues = []
@@ -120,6 +132,7 @@ def build_draft(request: GenerateRequest) -> GenerateResponse:
                     issues.append(f"Satuan resep {material.nama_bahan} tidak dapat dikonversi.")
                 draft.append(make_item(request, material, quantity * factor if quantity is not None else None, recipe.recipe_id))
     else:
+        unmatched = unmatched_quantity_mentions(message, request.catalog)
         occupied = []
         positioned = []
         variants = sorted(((alias, material) for material in request.catalog for alias in [material.nama_bahan, *material.aliases]), key=lambda pair: len(pair[0]), reverse=True)
@@ -127,6 +140,11 @@ def build_draft(request: GenerateRequest) -> GenerateResponse:
             pattern = rf"(?<!\w){re.escape(normalize(alias))}(?!\w)"
             for match in re.finditer(pattern, message):
                 if any(match.start() < end and match.end() > start for start, end in occupied):
+                    continue
+                alias_text = normalize(alias)
+                if any(name.startswith(alias_text + " ") and re.match(
+                    rf"\s+{re.escape(name[len(alias_text) + 1:])}\b", message[match.end():]
+                ) for name in unmatched):
                     continue
                 if any(other.id_bahan != material.id_bahan and normalize(other_alias).startswith(normalize(alias) + " ")
                        for other in request.catalog for other_alias in [other.nama_bahan, *other.aliases]):
@@ -146,7 +164,6 @@ def build_draft(request: GenerateRequest) -> GenerateResponse:
                         issues.append(f"Jumlah atau satuan {material.nama_bahan} belum jelas.")
                 positioned.append((match.start(), make_item(request, material, quantity)))
         draft = [item for _, item in sorted(positioned, key=lambda result: result[0])]
-        unmatched = unmatched_quantity_mentions(message, request.catalog)
         if unmatched:
             issues.append("Ada bahan yang tidak ditemukan dalam katalog: " + ", ".join(unmatched) + ".")
         if not draft and not unmatched:

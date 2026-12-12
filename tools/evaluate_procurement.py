@@ -30,16 +30,20 @@ def evaluate():
     for case_id, rows in sorted(cases.items()):
         request = GenerateRequest.model_validate({"message": rows[0]["pesan_koki"], **context})
         response = build_draft(request)
+        status = rows[0]["expected_status"]
         expected = {
             (row["expected_id_bahan"], row["expected_satuan"]): float(row["expected_jumlah"])
-            for row in rows if row["expected_status"] == "OK" and row["expected_jumlah"]
+            for row in rows if row["expected_status"] in {"OK", "TIDAK_ADA_SUPPLIER"} and row["expected_jumlah"]
         }
         actual = {(mapping.get(str(item.id_bahan), "UNKNOWN"), item.unit): item.quantity for item in response.draft_items}
-        status = rows[0]["expected_status"]
         disputed = case_id in {"TC009", "TC016", "TC020", "TC027"}
-        if status == "OK":
+        if status in {"OK", "TIDAK_ADA_SUPPLIER"}:
             matched = {key for key in expected.keys() & actual.keys() if abs(expected[key] - (actual[key] or 0)) < 0.0001}
             passed = expected == actual and response.outcome == "draft_ready"
+            if status == "TIDAK_ADA_SUPPLIER":
+                passed = passed and response.total_estimated_cost_idr is None and all(
+                    item.id_toko is None and item.estimated_cost_idr is None for item in response.draft_items
+                )
         else:
             matched = set()
             passed = response.outcome == "needs_clarification"
