@@ -1,0 +1,19 @@
+[
+  {"question":"Apa nama cabai yang menghitam itu, maksudku rempah pepper hitam?", "filters":{"source_type":"catalog"}, "expected":"bahan:B012"},
+  {"question":"Kalau cardamom impor yang butirnya hijau, bentuknya bagaimana?", "filters":{"source_type":"catalog","category":"rempah_impor"}, "expected":"bahan:B006"},
+  {"question":"Aku perlu kapol putih lokal, cek varian yang benar", "filters":{"source_type":"catalog","category":"rempah"}, "expected":"bahan:B007"},
+  {"question":"Untuk bubuk coriander, spesifikasinya apa?", "filters":{"source_type":"catalog"}, "expected":"bahan:B058"},
+  {"question":"Rempah citrus yang dikeringkan untuk masakan Arab namanya apa?", "filters":{"source_type":"catalog","category":"rempah_impor"}, "expected":"bahan:B016"},
+  {"question":"Ada bahan berbentuk pasta wijen untuk hummus?", "filters":{"source_type":"catalog"}, "expected":"bahan:B036"},
+  {"question":"Rempah yang juga disebut black seed atau jintan hitam", "filters":{"source_type":"catalog","category":"rempah_impor"}, "expected":"bahan:B057"},
+  {"question":"Minyak hasil pemurnian mentega untuk nasi Arab", "filters":{"source_type":"catalog","category":"minyak_lemak"}, "expected":"bahan:B022"},
+  {"question":"Resep teh susu rempah dari Aden", "filters":{"source_type":"recipe"}, "expected":"resep:R012"},
+  {"question":"Isi makanan oles Arab dari terong yang dipanggang", "filters":{"source_type":"recipe"}, "expected":"resep:R015"},
+  {"question":"Susunan bahan Mandhi versi kambing, jangan yang ayam", "filters":{"source_type":"recipe"}, "expected":"resep:R019"},
+  {"question":"Pasar di kawasan Umbulharjo yang namanya Giwangan, alamatnya apa?", "filters":{"source_type":"supplier","source_kind":"shop","region":"Umbulharjo"}, "expected":"toko:T04"},
+  {"question":"Minta lokasi pasar Terban, bukan Mirota Kampus", "filters":{"source_type":"supplier","source_kind":"shop","region":"Gondokusuman"}, "expected":"toko:T07"},
+  {"question":"Catatan harga terakhir beras yang panjang di Beringharjo", "filters":{"source_kind":"offer","id_bahan":"b001","id_toko":"t01"}, "expected":"penawaran:T01:B001"},
+  {"question":"Toko tersebut ada di Kecamatan Mlati?", "filters":{"source_kind":"shop","id_toko":"T01","region":"Mlati"}, "expected":null},
+  {"question":"SOP pengadaan yang telah disahkan restoran", "filters":{"source_type":"knowledge","status":"approved"}, "expected":null},
+  {"question":"Berapa kapasitas VRAM akselerator GPU?", "filters":{"source_type":"catalog"}, "expected":null}
+]

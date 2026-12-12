@@ -1,0 +1,2009 @@
+{
+  "suppliers": [
+    {
+      "id_toko": "JOG-01",
+      "nama_toko": "Sayur Pawon Jogja",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Umbulharjo",
+      "alamat": "Giwangan",
+      "produk_bukti": "daging kambing segar|sayuran|bumbu",
+      "jenis_sumber": "marketplace",
+      "url_profil": "https://www.blibli.com/p/daging-kambing-segar-per-500-gram-sayur-pawon-jogja/ps--SAP-70466-00095",
+      "catatan_verifikasi": "Kambing dijual per 500 g di listing.",
+      "rating_5": "4.6",
+      "jumlah_entri_sumber": "535",
+      "sumber_rating": "Blibli",
+      "jenis_rating": "rating_toko",
+      "status_rating": "halaman_platform",
+      "url_rating": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "Blibli",
+        "ratingStatus": "halaman_platform"
+      }
+    },
+    {
+      "id_toko": "JOG-02",
+      "nama_toko": "Domba Baik Farm",
+      "kabupaten_kota": "Bantul",
+      "kecamatan": "Banguntapan",
+      "alamat": "Jl. Wonosari No. 4, Pringgolayan",
+      "produk_bukti": "daging kambing segar|karkas kambing",
+      "jenis_sumber": "situs_usaha",
+      "url_profil": "https://dombabaik.com/",
+      "catatan_verifikasi": "Situs menyebut suplai untuk usaha kuliner dan pilihan potongan.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-03",
+      "nama_toko": "Aqila Amanah Depot Daging Kambing",
+      "kabupaten_kota": "Sleman",
+      "kecamatan": "Mlati",
+      "alamat": "Mlati, Sleman",
+      "produk_bukti": "kambing hidup",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://idalamat.com/alamat/aqila-amanah-depot-daging-kambing-519424",
+      "catatan_verifikasi": "Penjualan daging per kg belum terkonfirmasi.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-04",
+      "nama_toko": "Laboratorium Kampung Ternak Jogja",
+      "kabupaten_kota": "Bantul",
+      "kecamatan": "Sewon",
+      "alamat": "Kweni, Panggungharjo",
+      "produk_bukti": "kambing hidup|domba hidup|sapi hidup",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://id.worldorgs.com/katalog/bantul/peternakan/laboratorium-kampung-ternak-jogja",
+      "catatan_verifikasi": "Ulasan membahas ternak hidup. Penjualan daging potong belum terkonfirmasi.",
+      "rating_5": "4.8",
+      "jumlah_entri_sumber": "8",
+      "sumber_rating": "WorldOrgs",
+      "jenis_rating": "catatan_direktori",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://id.worldorgs.com/katalog/bantul/peternakan/laboratorium-kampung-ternak-jogja",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "WorldOrgs",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-05",
+      "nama_toko": "Toko Hamidah",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Tegalrejo",
+      "alamat": "Jl. Wiratama No. 83",
+      "produk_bukti": "beras basmati|bumbu kebuli",
+      "jenis_sumber": "situs_usaha",
+      "url_profil": "https://hamidah.id/shop/",
+      "catatan_verifikasi": "Katalog mencantumkan basmati dan bumbu kebuli.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-06",
+      "nama_toko": "Galeri Makkah",
+      "kabupaten_kota": "Bantul",
+      "kecamatan": "Banguntapan",
+      "alamat": "Jl. Sorowajan Baru No. 28",
+      "produk_bukti": "beras basmati|kurma|rempah",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "catatan_verifikasi": "Basmati tercantum di profil dan rempah disebut dalam ulasan.",
+      "rating_5": "5.0",
+      "jumlah_entri_sumber": "13",
+      "sumber_rating": "WorldOrgs",
+      "jenis_rating": "catatan_direktori",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "WorldOrgs",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-07",
+      "nama_toko": "Agradaya",
+      "kabupaten_kota": "Sleman",
+      "kecamatan": "Minggir",
+      "alamat": "Planden RT 03/RW 14, Sendangrejo",
+      "produk_bukti": "rempah lokal",
+      "jenis_sumber": "direktori_pemda",
+      "url_profil": "https://cariaku.slemankab.go.id/webv3/detail/id/ek55WVg3clJCZGZrRGZIL3F3VUlKaURlZW04WVYzUmFpbHNKUloxWkBpQT0%3D",
+      "catatan_verifikasi": "Daftar varian dan minimum order belum terkonfirmasi.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-08",
+      "nama_toko": "Beras Murah Jogja",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Kraton",
+      "alamat": "Jl. Patehan Tengah No. 3",
+      "produk_bukti": "beras",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Jenis basmati belum terkonfirmasi.",
+      "rating_5": "4.8",
+      "jumlah_entri_sumber": "21",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": "2026-12-12",
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-09",
+      "nama_toko": "Pusat Grosir Beras Delanggu UENAAK",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Umbulharjo",
+      "alamat": "Jl. Kenari No. 3C, Semaki",
+      "produk_bukti": "beras",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Jenis basmati belum terkonfirmasi.",
+      "rating_5": "4.6",
+      "jumlah_entri_sumber": "19",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": "2026-12-12",
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-10",
+      "nama_toko": "Toko Beras dan P&D Sri Rahayu",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Danurejan",
+      "alamat": "Jl. Hayam Wuruk No. 110, Bausasran",
+      "produk_bukti": "beras",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Jenis basmati belum terkonfirmasi.",
+      "rating_5": "5.0",
+      "jumlah_entri_sumber": "10",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": "2026-12-12",
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-11",
+      "nama_toko": "Sinar Mutiara Grosir Beras Jogja",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Gondokusuman",
+      "alamat": "Jl. Tri Dharma No. 698, Baciro",
+      "produk_bukti": "beras",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Jenis basmati belum terkonfirmasi.",
+      "rating_5": "5.0",
+      "jumlah_entri_sumber": "6",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": "2026-12-12",
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-12",
+      "nama_toko": "Nabawi Mulia",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Mantrijeron",
+      "alamat": "Jl. Suryodiningratan No. 3",
+      "produk_bukti": "beras basmati",
+      "jenis_sumber": "situs_usaha",
+      "url_profil": "https://nabawimulia.id/transaksi/produk-lain/detail/6/beras-basmati-5kg",
+      "catatan_verifikasi": "Katalog memuat kemasan 5 kg. Status UMKM formal belum diverifikasi.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-13",
+      "nama_toko": "WEDOES - Pusat Kambing dan Daging Kambing Jogja",
+      "kabupaten_kota": "Bantul",
+      "kecamatan": "Kasihan",
+      "alamat": "Tegal Senggotan RT 04, Tirtonirmolo",
+      "produk_bukti": "daging kambing|kambing hidup",
+      "jenis_sumber": "artikel_lokal",
+      "url_profil": "https://jogjaasik.com/rekomendasi-tempat-jual-daging-kambing-di-jogja/",
+      "catatan_verifikasi": "Sumber menyebut pesanan eceran dan grosir.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-14",
+      "nama_toko": "Annugrah Daging Kambing",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Umbulharjo",
+      "alamat": "Jl. Nitikan Baru No. 251, Sorosutan",
+      "produk_bukti": "daging kambing",
+      "jenis_sumber": "artikel_lokal",
+      "url_profil": "https://jogjaasik.com/rekomendasi-tempat-jual-daging-kambing-di-jogja/",
+      "catatan_verifikasi": "Stok dan jenis potongan perlu dikonfirmasi.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-15",
+      "nama_toko": "Halal Meat Jogja",
+      "kabupaten_kota": "Sleman",
+      "kecamatan": "Berbah",
+      "alamat": "Jl. Raya Piyungan–Prambanan KM 4, Jogotirto",
+      "produk_bukti": "daging kambing|daging sapi|daging domba|daging ayam",
+      "jenis_sumber": "artikel_lokal",
+      "url_profil": "https://jogjaasik.com/rekomendasi-tempat-jual-daging-kambing-di-jogja/",
+      "catatan_verifikasi": "Lokasi Berbah mengacu ke artikel lama. Ada listing Sleman dengan alamat berbeda; cek cabang sebelum pakai.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-16",
+      "nama_toko": "Toko Bumbu dan Rempah Jogja (Juvara Food)",
+      "kabupaten_kota": "Sleman",
+      "kecamatan": "Godean",
+      "alamat": "Jl. Ngrenak Lor RT 004, Sidomoyo",
+      "produk_bukti": "rempah kering|bumbu halus",
+      "jenis_sumber": "artikel",
+      "url_profil": "https://www.liputan6.com/lifestyle/read/6290009/rekomendasi-tempat-beli-bumbu-masak-jadi-di-jogja-bikin-satset-tanpa-ribet",
+      "catatan_verifikasi": "Varian dan minimal order perlu dicek.",
+      "rating_5": "5.0",
+      "jumlah_entri_sumber": "26",
+      "sumber_rating": "SmartScrapers",
+      "jenis_rating": "rating_agregator",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://rentechdigital.com/smartscraper/business-report-details/indonesia/special-region-of-yogyakarta/list-of-food-seasoning-manufacturers-in-yogyakarta",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "SmartScrapers",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-17",
+      "nama_toko": "Toko Mekar Jaya",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Gondomanan",
+      "alamat": "Jl. Pajeksan No. 15, Ngupasan",
+      "produk_bukti": "bumbu dapur|saus",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://localindonesia.net/usaha/toko-mekar-jaya-yogyakarta",
+      "catatan_verifikasi": "Direktori menyebut bahan untuk rumah tangga, restoran, dan hotel.",
+      "rating_5": "4.5",
+      "jumlah_entri_sumber": "63",
+      "sumber_rating": "Local Indonesia",
+      "jenis_rating": "rating_agregator",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://localindonesia.net/usaha/toko-mekar-jaya-yogyakarta",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "Local Indonesia",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-18",
+      "nama_toko": "Daging Ayam Jogja",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Ngampilan",
+      "alamat": "Jl. KH Wahid Hasyim, Notoprajan",
+      "produk_bukti": "daging ayam",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Rating dikutip direktori tahun 2023.",
+      "rating_5": "5.0",
+      "jumlah_entri_sumber": "52",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-19",
+      "nama_toko": "Toko Daging Sapi Lestari",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Ngampilan",
+      "alamat": "Jl. KH Ahmad Dahlan No. 109A, Notoprajan",
+      "produk_bukti": "daging sapi",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Varian potongan perlu dicek.",
+      "rating_5": "4.5",
+      "jumlah_entri_sumber": "18",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-20",
+      "nama_toko": "Toko Daging Sapi Embun Pagi",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Pakualaman",
+      "alamat": "Jl. Jagalan–Beji No. 23A, Purwokinanti",
+      "produk_bukti": "daging sapi",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Varian potongan perlu dicek.",
+      "rating_5": "4.3",
+      "jumlah_entri_sumber": "14",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-21",
+      "nama_toko": "Depot Daging Sapi Segar Bu Nah (Mbak Nanik)",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Pakualaman",
+      "alamat": "Jl. Jagalan–Beji No. 33, Purwokinanti",
+      "produk_bukti": "daging sapi",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "catatan_verifikasi": "Varian potongan perlu dicek.",
+      "rating_5": "4.5",
+      "jumlah_entri_sumber": "13",
+      "sumber_rating": "UlasTempat",
+      "jenis_rating": "rating_google_dikutip",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "UlasTempat",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-22",
+      "nama_toko": "Pupa Meat Shop",
+      "kabupaten_kota": "Bantul",
+      "kecamatan": "Banguntapan",
+      "alamat": "Plumbon Gg. Mawar No. 303, Modalan",
+      "produk_bukti": "daging segar|daging beku|bumbu",
+      "jenis_sumber": "direktori",
+      "url_profil": "https://www.semuabis.com/pupa-meat-shop-0812-5212-9595",
+      "catatan_verifikasi": "Rating merujuk listing Modalan. Anotasi berasal dari halaman WorldOrgs untuk wilayah yang sama.",
+      "rating_5": "4.7",
+      "jumlah_entri_sumber": "148",
+      "sumber_rating": "SemuaBis",
+      "jenis_rating": "rating_agregator",
+      "status_rating": "snapshot_direktori",
+      "url_rating": "https://www.semuabis.com/pupa-meat-shop-0812-5212-9595",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "SemuaBis",
+        "ratingStatus": "snapshot_direktori"
+      }
+    },
+    {
+      "id_toko": "JOG-23",
+      "nama_toko": "Supplier Ayam Yogya",
+      "kabupaten_kota": "Kota Yogyakarta",
+      "kecamatan": "Jetis",
+      "alamat": "Jl. Diponegoro, Penumping JT 3/35, Gowongan",
+      "produk_bukti": "daging ayam segar|daging ayam beku",
+      "jenis_sumber": "artikel_lokal",
+      "url_profil": "https://jogjaasik.com/rekomendasi-supplier-daging-ayam-di-jogja/",
+      "catatan_verifikasi": "Sumber menyebut pengadaan untuk hotel, restoran, dan katering.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-24",
+      "nama_toko": "Pusat Kulakan Daging Ayam Potong Jogja",
+      "kabupaten_kota": "Sleman",
+      "kecamatan": "Mlati",
+      "alamat": "Jl. Kebon Agung No. 354, Tlogoadi",
+      "produk_bukti": "daging ayam segar",
+      "jenis_sumber": "artikel_lokal",
+      "url_profil": "https://jogjaasik.com/rekomendasi-supplier-daging-ayam-di-jogja/",
+      "catatan_verifikasi": "Sumber menyebut pembelian grosir.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    },
+    {
+      "id_toko": "JOG-25",
+      "nama_toko": "Distributor Bumbu Instan BSB",
+      "kabupaten_kota": "Bantul",
+      "kecamatan": "Banguntapan",
+      "alamat": "Jl. Botokenceng, Wirokerten",
+      "produk_bukti": "bumbu ayam goreng|bumbu opor|sambal instan",
+      "jenis_sumber": "artikel",
+      "url_profil": "https://www.liputan6.com/lifestyle/read/6290009/rekomendasi-tempat-beli-bumbu-masak-jadi-di-jogja-bikin-satset-tanpa-ribet",
+      "catatan_verifikasi": "Lokasi Bantul terdokumentasi. Rating dari listing agregat yang belum cocok alamat tidak dipakai.",
+      "rating_5": "",
+      "jumlah_entri_sumber": "",
+      "sumber_rating": "",
+      "jenis_rating": "",
+      "status_rating": "belum_terverifikasi",
+      "url_rating": "",
+      "tanggal_akses": "2026-12-10",
+      "verification": {
+        "ratingCurrent": false,
+        "rechecked": null,
+        "ratingSource": "",
+        "ratingStatus": "belum_terverifikasi"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id_anotasi": "JRV-001",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "bawang-putih-urut-1",
+      "tanggal_ulasan": "2026-11-02",
+      "produk": "bawang putih",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli merasa mutu bawang sepadan dengan harga.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-002",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "bawang-putih-urut-1",
+      "tanggal_ulasan": "2026-11-02",
+      "produk": "bawang putih",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Bawang dinilai bermutu baik dengan kemasan rapi.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-003",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "bawang-putih-urut-2",
+      "tanggal_ulasan": "2026-09-11",
+      "produk": "bawang putih",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "negatif",
+      "teks_anotasi": "Kemasan bawang sobek dan isinya bercampur dengan kacang tanah.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-004",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "bawang-putih-urut-2",
+      "tanggal_ulasan": "2026-09-11",
+      "produk": "bawang putih",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Bawang masih dapat dipakai meski kemasannya rusak.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-005",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "kemiri-urut-1",
+      "tanggal_ulasan": "2026-09-11",
+      "produk": "kemiri",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Kemiri terbungkus dengan aman dan bisa dipakai untuk bumbu.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-006",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "kacang-tanah-urut-1",
+      "tanggal_ulasan": "2026-09-11",
+      "produk": "kacang tanah",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "negatif",
+      "teks_anotasi": "Kacang tercecer, bercampur dengan bawang, dan tampilannya berbeda dari foto.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-007",
+      "id_toko": "JOG-01",
+      "ref_ulasan": "gula-aren-urut-1",
+      "tanggal_ulasan": "2026-09-11",
+      "produk": "gula aren",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Gula aren terasa manis meski warnanya gelap.",
+      "url_sumber": "https://www.blibli.com/merchant/sayur-pawon-jogja/SAP-70466",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-008",
+      "id_toko": "JOG-04",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "ternak hidup",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menilai harga ternak terjangkau dan bisa dinegosiasikan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/peternakan/laboratorium-kampung-ternak-jogja",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga",
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-009",
+      "id_toko": "JOG-04",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "ternak hidup",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli melihat banyak pilihan hewan untuk kurban.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/peternakan/laboratorium-kampung-ternak-jogja",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-010",
+      "id_toko": "JOG-04",
+      "ref_ulasan": "ulasan-2",
+      "tanggal_ulasan": "",
+      "produk": "ternak hidup",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menyebut pilihan kambing dan sapi beragam.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/peternakan/laboratorium-kampung-ternak-jogja",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-011",
+      "id_toko": "JOG-04",
+      "ref_ulasan": "ulasan-3",
+      "tanggal_ulasan": "",
+      "produk": "ternak hidup",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menilai mutu ternak yang dijual baik.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/peternakan/laboratorium-kampung-ternak-jogja",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-012",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "produk Timur Tengah",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menemukan pilihan produk khas Timur Tengah yang beragam.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-013",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-2",
+      "tanggal_ulasan": "",
+      "produk": "toko",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung memberi penilaian baik terhadap layanan toko.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas",
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-014",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-3",
+      "tanggal_ulasan": "",
+      "produk": "beras dan kurma",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli merasa harga barang di toko rendah.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-015",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-4",
+      "tanggal_ulasan": "",
+      "produk": "beras basmati dan rempah",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung merekomendasikan toko untuk mencari beras basmati dan rempah.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-016",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-6",
+      "tanggal_ulasan": "",
+      "produk": "toko",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Staf toko dinilai melayani pelanggan dengan ramah.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-017",
+      "id_toko": "JOG-08",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "beras",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menyukai aroma dan tekstur nasi setelah dimasak.",
+      "url_sumber": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-018",
+      "id_toko": "JOG-08",
+      "ref_ulasan": "ulasan-2",
+      "tanggal_ulasan": "",
+      "produk": "beras",
+      "aspek_utama": "pengiriman",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli terbantu karena beras bisa diantar ke rumah.",
+      "url_sumber": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-019",
+      "id_toko": "JOG-08",
+      "ref_ulasan": "ulasan-3",
+      "tanggal_ulasan": "",
+      "produk": "beras",
+      "aspek_utama": "pengiriman",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung melaporkan pesanan diantar tanpa biaya kirim.",
+      "url_sumber": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-020",
+      "id_toko": "JOG-08",
+      "ref_ulasan": "ulasan-4",
+      "tanggal_ulasan": "",
+      "produk": "beras",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan rutin menilai nasi masih tahan setelah disimpan.",
+      "url_sumber": "https://www.ulastempat.com/daftar-alamat-toko-beras-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-021",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "produk Timur Tengah",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli puas dengan mutu produk Timur Tengah yang ditemukannya.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-022",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-7",
+      "tanggal_ulasan": "",
+      "produk": "kurma",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menemukan beberapa varietas kurma yang dicari, termasuk khalas dan ajwa.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-023",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-7",
+      "tanggal_ulasan": "",
+      "produk": "kurma",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Harga kurma dipandang bersahabat oleh pembeli.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-024",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-10",
+      "tanggal_ulasan": "",
+      "produk": "beras basmati dan bumbu",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Ulasan menyebut basmati dan beberapa pelengkap untuk memasak kebuli.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-025",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-11",
+      "tanggal_ulasan": "",
+      "produk": "beras basmati dan rempah",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli merasa produk untuk masakan Timur Tengah ditawarkan dengan harga terjangkau.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga",
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-026",
+      "id_toko": "JOG-06",
+      "ref_ulasan": "ulasan-12",
+      "tanggal_ulasan": "",
+      "produk": "toko",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan menggambarkan layanan toko sebagai sopan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/layanan-pengiriman-barang-kelontong/galeri-makkah-pusat-kulakan-beras-basmatianeka-kurma-dan-frozen",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "negative",
+        "aspects": [
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-027",
+      "id_toko": "JOG-18",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Ulasan menilai ayam yang dijual segar.",
+      "url_sumber": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-028",
+      "id_toko": "JOG-18",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan menganggap harga ayam masih terjangkau.",
+      "url_sumber": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-029",
+      "id_toko": "JOG-18",
+      "ref_ulasan": "ulasan-2",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli merasa dilayani dengan bersahabat.",
+      "url_sumber": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-030",
+      "id_toko": "JOG-18",
+      "ref_ulasan": "ulasan-3",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli merekomendasikan toko karena harganya terjangkau.",
+      "url_sumber": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-031",
+      "id_toko": "JOG-18",
+      "ref_ulasan": "ulasan-4",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Ulasan memberi penilaian baik pada mutu daging.",
+      "url_sumber": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-032",
+      "id_toko": "JOG-18",
+      "ref_ulasan": "ulasan-5",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan merekomendasikan tempat ini untuk mencari ayam bermutu.",
+      "url_sumber": "https://www.ulastempat.com/berikut-15-toko-daging-terbaik-di-kota-yogyakarta/",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-033",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-1",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Penjual cepat menjawab pertanyaan melalui WhatsApp dan menerima permintaan potongan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-034",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-2",
+      "tanggal_ulasan": "",
+      "produk": "daging ayam",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Staf menawarkan mengiris dada ayam saat irisan siap jual belum ditemukan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-035",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-3",
+      "tanggal_ulasan": "",
+      "produk": "daging dan bumbu",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menemukan pilihan daging dan bumbu yang cukup beragam.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-036",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-4",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menilai harga daging ekonomis.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-037",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-4",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "negatif",
+      "teks_anotasi": "Pembeli perlu berulang kali bertanya karena jenis dan harga belum jelas pada kemasan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-038",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-8",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Ulasan menyebut pilihan daging segar, beku, dan bahan barbeku.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-039",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-9",
+      "tanggal_ulasan": "",
+      "produk": "bumbu",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menganggap harga bumbu relatif murah.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga",
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-040",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-10",
+      "tanggal_ulasan": "",
+      "produk": "toko",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan merasa variasi barang di toko cukup lengkap.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-041",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-12",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menilai mutu barang baik dan pilihan stok banyak.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-042",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-13",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan puas dengan mutu daging yang dijual.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-043",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-14",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pengiriman",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan menganggap ongkos pengantaran terjangkau.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-044",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-17",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pengiriman",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan menyebut opsi kurir toko dan layanan antar pihak ketiga.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-045",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-18",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengulas menganggap harga daging masih wajar.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga",
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-046",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-22",
+      "tanggal_ulasan": "",
+      "produk": "daging dan bumbu",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung melihat pilihan wagyu dan bumbu pelengkap.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-047",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-23",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Admin dinilai tanggap terhadap pesan terkait order maupun keluhan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-048",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-24",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "kualitas",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menilai daging segar dan mutunya baik.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-049",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-25",
+      "tanggal_ulasan": "",
+      "produk": "toko",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Ulasan menyatakan pilihan barang di toko lengkap.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-050",
+      "id_toko": "JOG-17",
+      "ref_ulasan": "ulasan-2",
+      "tanggal_ulasan": "",
+      "produk": "bumbu impor",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menemukan aneka bumbu impor dan bahan makanan kaleng di toko.",
+      "url_sumber": "https://localindonesia.net/usaha/toko-mekar-jaya-yogyakarta",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-051",
+      "id_toko": "JOG-17",
+      "ref_ulasan": "ulasan-3",
+      "tanggal_ulasan": "",
+      "produk": "bumbu masak",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menilai staf toko ramah saat melayani.",
+      "url_sumber": "https://localindonesia.net/usaha/toko-mekar-jaya-yogyakarta",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-052",
+      "id_toko": "JOG-17",
+      "ref_ulasan": "ulasan-4",
+      "tanggal_ulasan": "",
+      "produk": "bumbu masak",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan menemukan bahan untuk masakan Tionghoa dan India.",
+      "url_sumber": "https://localindonesia.net/usaha/toko-mekar-jaya-yogyakarta",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-053",
+      "id_toko": "JOG-17",
+      "ref_ulasan": "ulasan-5",
+      "tanggal_ulasan": "",
+      "produk": "bumbu masak",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Menurut pengunjung, harga beberapa barang lebih rendah dari toko lain.",
+      "url_sumber": "https://localindonesia.net/usaha/toko-mekar-jaya-yogyakarta",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "negative",
+        "aspects": [
+          "harga",
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-054",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-5",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pengiriman",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menyebut toko menawarkan pengantaran untuk pesanan daging.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-055",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-6",
+      "tanggal_ulasan": "",
+      "produk": "daging",
+      "aspek_utama": "pelayanan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung menghargai layanan mengiris daging sesuai kebutuhan.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas",
+          "pelayanan"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-056",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-7",
+      "tanggal_ulasan": "",
+      "produk": "daging dan bumbu",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pembeli menemukan beragam potongan dan bumbu pendamping.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-057",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-11",
+      "tanggal_ulasan": "",
+      "produk": "daging panggang",
+      "aspek_utama": "harga",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pelanggan yang membeli daging untuk dipanggang menilai harganya wajar.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "harga"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-058",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-15",
+      "tanggal_ulasan": "",
+      "produk": "roti burger",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "negatif",
+      "teks_anotasi": "Pelanggan meminta agar pilihan roti burger isi enam ditambahkan pada katalog aplikasi.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    },
+    {
+      "id_anotasi": "JRV-059",
+      "id_toko": "JOG-22",
+      "ref_ulasan": "ulasan-21",
+      "tanggal_ulasan": "",
+      "produk": "toko",
+      "aspek_utama": "kelengkapan",
+      "sentimen_utama": "positif",
+      "teks_anotasi": "Pengunjung puas dengan kelengkapan pilihan toko.",
+      "url_sumber": "https://id.worldorgs.com/katalog/bantul/toko-daging/pupa-meat-shop",
+      "tanggal_akses": "2026-12-10",
+      "jenis_teks": "parafrasa_manual",
+      "nlpPrediction": {
+        "sentiment": "positive",
+        "aspects": [
+          "kualitas"
+        ],
+        "sentimentModel": "fnb-word-tfidf-logistic-regression-v1",
+        "aspectModel": "fnb-char-tfidf-linear-svm-v1",
+        "status": "experimental",
+        "transferSentimentMacroF1": 0.473,
+        "transferAspectMacroF1": 0.755
+      }
+    }
+  ]
+}
