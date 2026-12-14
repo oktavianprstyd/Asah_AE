@@ -1,0 +1,232 @@
+{
+  "catatan": "SINTETIS; tantangan ditulis DS yang sama dengan data tambahan (optimistis); bukan klaim akurasi lapangan",
+  "ae_commit": "9df1f67",
+  "jumlah": {
+    "proposal_ae": 578,
+    "tambahan_ds": 60,
+    "tantangan_beku": 40
+  },
+  "A_dasar": {
+    "train": 528,
+    "test": 130,
+    "train_labels": {
+      "general_faq": 53,
+      "out_of_scope": 34,
+      "procurement_request": 159,
+      "supplier_inquiry": 222,
+      "urgent_stockout": 60
+    },
+    "test_labels": {
+      "general_faq": 14,
+      "out_of_scope": 8,
+      "procurement_request": 33,
+      "supplier_inquiry": 55,
+      "urgent_stockout": 20
+    },
+    "group_overlap": 0,
+    "uji_split_gen_ai": {
+      "logistic_regression": {
+        "macro_f1": 0.839,
+        "recall_urgent": 0.5
+      },
+      "linear_svm": {
+        "macro_f1": 0.88,
+        "recall_urgent": 0.5
+      }
+    },
+    "tantangan_beku": {
+      "logistic_regression": {
+        "model": "logistic_regression",
+        "urgent_n": 24,
+        "urgent_benar": 8,
+        "recall_urgent": 0.333,
+        "pengecoh_n": 16,
+        "pengecoh_salah_dianggap_urgent": 0,
+        "presisi_urgent": 1.0,
+        "urgent_salah_menjadi": {
+          "supplier_inquiry": 13,
+          "out_of_scope": 3
+        },
+        "pengecoh_benar": 14,
+        "pengecoh_salah": [
+          {
+            "teks": "apa beda sumac dan lemon kering di masakan timur tengah?",
+            "seharusnya": "general_faq",
+            "diprediksi": "supplier_inquiry"
+          },
+          {
+            "teks": "ulasan pelanggan minggu ini bagus nggak?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          }
+        ],
+        "urgent_terlewat": [
+          "aduh, bumbu baharat di dapur sudah ludes, tolong secepatnya dibelikan",
+          "dapur kehabisan lemon sejak siang, minuman segar tidak bisa dibuat",
+          "ketumbar bubuk habis total padahal besok masak besar, belikan hari ini ya",
+          "barusan dicek: tepung terigu habis, roti nggak bisa dipanggang, tolong urus cepat",
+          "stok teh hitam di dapur nggak ada lagi, pelanggan nunggu minum",
+          "mohon prioritas, kismis sama almond habis, dessert sudah dipesan tamu",
+          "habis nih santan, gulai nggak bisa dimasak, buruan beli",
+          "lapor, bawang merah di rak dapur tinggal kulitnya, perlu beli segera",
+          "kentang kosong di kitchen, tolong restock kilat",
+          "peringatan dapur: pala biji 0, jadwalkan belanja hari ini juga",
+          "wortel sudah nggak ada sama sekali di dapur, sup tidak bisa dimasak, mohon dibeli segera",
+          "hari ini cabai rawit di dapur sudah kosong, tolong beli sebelum buka",
+          "out of stock bawang putih di dapur, please buy urgently",
+          "kacang arab habis, hummus kosong, tamu sudah pesan, tolong kejar belanja hari ini",
+          "air mawar nol di dapur, tolong dimasukkan belanja darurat",
+          "kapulaga hijau tidak tersisa, kopi arab nggak bisa disajikan, perlu stok sekarang"
+        ]
+      },
+      "linear_svm": {
+        "model": "linear_svm",
+        "urgent_n": 24,
+        "urgent_benar": 13,
+        "recall_urgent": 0.542,
+        "pengecoh_n": 16,
+        "pengecoh_salah_dianggap_urgent": 1,
+        "presisi_urgent": 0.929,
+        "urgent_salah_menjadi": {
+          "supplier_inquiry": 9,
+          "out_of_scope": 2
+        },
+        "pengecoh_benar": 12,
+        "pengecoh_salah": [
+          {
+            "teks": "apa beda sumac dan lemon kering di masakan timur tengah?",
+            "seharusnya": "general_faq",
+            "diprediksi": "supplier_inquiry"
+          },
+          {
+            "teks": "kenapa daging kambing harus dimarinasi semalam?",
+            "seharusnya": "general_faq",
+            "diprediksi": "urgent_stockout"
+          },
+          {
+            "teks": "jam buka pasar induk hari minggu kapan?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          },
+          {
+            "teks": "ulasan pelanggan minggu ini bagus nggak?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          }
+        ],
+        "urgent_terlewat": [
+          "dapur kehabisan lemon sejak siang, minuman segar tidak bisa dibuat",
+          "ketumbar bubuk habis total padahal besok masak besar, belikan hari ini ya",
+          "barusan dicek: tepung terigu habis, roti nggak bisa dipanggang, tolong urus cepat",
+          "stok teh hitam di dapur nggak ada lagi, pelanggan nunggu minum",
+          "mohon prioritas, kismis sama almond habis, dessert sudah dipesan tamu",
+          "habis nih santan, gulai nggak bisa dimasak, buruan beli",
+          "lapor, bawang merah di rak dapur tinggal kulitnya, perlu beli segera",
+          "kentang kosong di kitchen, tolong restock kilat",
+          "peringatan dapur: pala biji 0, jadwalkan belanja hari ini juga",
+          "wortel sudah nggak ada sama sekali di dapur, sup tidak bisa dimasak, mohon dibeli segera",
+          "kapulaga hijau tidak tersisa, kopi arab nggak bisa disajikan, perlu stok sekarang"
+        ]
+      }
+    }
+  },
+  "B_dengan_tambahan_ds": {
+    "train": 567,
+    "test": 151,
+    "train_labels": {
+      "general_faq": 53,
+      "out_of_scope": 34,
+      "procurement_request": 159,
+      "supplier_inquiry": 222,
+      "urgent_stockout": 99
+    },
+    "test_labels": {
+      "general_faq": 14,
+      "out_of_scope": 8,
+      "procurement_request": 33,
+      "supplier_inquiry": 55,
+      "urgent_stockout": 41
+    },
+    "group_overlap": 0,
+    "uji_split_gen_ai": {
+      "logistic_regression": {
+        "macro_f1": 0.968,
+        "recall_urgent": 1.0
+      },
+      "linear_svm": {
+        "macro_f1": 0.968,
+        "recall_urgent": 1.0
+      }
+    },
+    "tantangan_beku": {
+      "logistic_regression": {
+        "model": "logistic_regression",
+        "urgent_n": 24,
+        "urgent_benar": 24,
+        "recall_urgent": 1.0,
+        "pengecoh_n": 16,
+        "pengecoh_salah_dianggap_urgent": 2,
+        "presisi_urgent": 0.923,
+        "urgent_salah_menjadi": {},
+        "pengecoh_benar": 12,
+        "pengecoh_salah": [
+          {
+            "teks": "apa beda sumac dan lemon kering di masakan timur tengah?",
+            "seharusnya": "general_faq",
+            "diprediksi": "urgent_stockout"
+          },
+          {
+            "teks": "kenapa daging kambing harus dimarinasi semalam?",
+            "seharusnya": "general_faq",
+            "diprediksi": "urgent_stockout"
+          },
+          {
+            "teks": "jam buka pasar induk hari minggu kapan?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          },
+          {
+            "teks": "ulasan pelanggan minggu ini bagus nggak?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          }
+        ],
+        "urgent_terlewat": []
+      },
+      "linear_svm": {
+        "model": "linear_svm",
+        "urgent_n": 24,
+        "urgent_benar": 24,
+        "recall_urgent": 1.0,
+        "pengecoh_n": 16,
+        "pengecoh_salah_dianggap_urgent": 2,
+        "presisi_urgent": 0.923,
+        "urgent_salah_menjadi": {},
+        "pengecoh_benar": 12,
+        "pengecoh_salah": [
+          {
+            "teks": "apa beda sumac dan lemon kering di masakan timur tengah?",
+            "seharusnya": "general_faq",
+            "diprediksi": "urgent_stockout"
+          },
+          {
+            "teks": "kenapa daging kambing harus dimarinasi semalam?",
+            "seharusnya": "general_faq",
+            "diprediksi": "urgent_stockout"
+          },
+          {
+            "teks": "jam buka pasar induk hari minggu kapan?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          },
+          {
+            "teks": "ulasan pelanggan minggu ini bagus nggak?",
+            "seharusnya": "out_of_scope",
+            "diprediksi": "supplier_inquiry"
+          }
+        ],
+        "urgent_terlewat": []
+      }
+    }
+  }
+}
