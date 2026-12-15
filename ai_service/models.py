@@ -67,6 +67,7 @@ class GenerateRequest(TextRequest):
     catalog: list[CatalogItem] = Field(min_length=1, max_length=500)
     recipes: list[Recipe] = Field(default_factory=list, max_length=100)
     supplier_offers: list[SupplierOffer] = Field(default_factory=list, max_length=1000)
+    confirmed_quantities_only: bool = False
 
     @model_validator(mode="after")
     def references_exist(self) -> "GenerateRequest":
@@ -250,6 +251,14 @@ class StockForecastResponse(StrictModel):
     horizon_hari: int
     data_label: str = "synthetic_demo"
     jumlah_bahan: int = Field(ge=0)
+
+
+class TelegramPreviewRequest(StrictModel):
+    text: str = Field(min_length=1, max_length=4000)
+
+
+class TelegramPreviewResponse(QuickAction):
+    expires_in_seconds: int = Field(ge=30)
 
 
 class ActionExecuteRequest(StrictModel):

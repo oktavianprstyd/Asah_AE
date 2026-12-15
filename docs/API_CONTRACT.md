@@ -1,6 +1,6 @@
 # Kontrak API AE ↔ Full-Stack
 
-Diperbarui 12 Desember 2026. Kontrak di bawah mendokumentasikan endpoint internal AE. Adapter API publik sudah terpasang di VPS. Kontrak widget yang berlaku dan pembagian pekerjaan tercatat di [handoff Full Stack](FULL_STACK_HANDOFF.md). OpenAPI runtime pada versi layanan yang diuji menjadi acuan validasi payload.
+Diperbarui 13 Desember 2026. Kontrak di bawah mendokumentasikan endpoint internal AE. Versi adapter API yang terpasang di VPS tercatat di [handoff Full Stack](FULL_STACK_HANDOFF.md). Endpoint pratinjau Telegram tersedia pada perubahan lokal 13 Desember. OpenAPI runtime pada versi layanan yang diuji menjadi acuan validasi payload. Gunakan `python -m tools.export_openapi --check` untuk memeriksa salinan lokal.
 
 ## Batas layanan
 
@@ -17,12 +17,12 @@ Diperbarui 12 Desember 2026. Kontrak di bawah mendokumentasikan endpoint interna
 
 | Metode dan path | Input inti | Respons inti | Status lokal |
 | --- | --- | --- | --- |
-| `POST /api/v1/procurement/generate` | `message`, `catalog` wajib, `recipes`, `supplier_offers` | `outcome`, `generation_mode`, `draft_items`, `total_estimated_cost_idr`, `unmatched_mentions`, `source_catalog_ids` | Aktif; Gemini atau fallback deterministik |
+| `POST /api/v1/procurement/generate` | `message`, `catalog` wajib, `recipes`, `supplier_offers`, opsional `confirmed_quantities_only` | `outcome`, `generation_mode`, `draft_items`, `total_estimated_cost_idr`, `unmatched_mentions`, `source_catalog_ids` | Jika `confirmed_quantities_only` aktif, AE membaca jumlah dari teks pengguna dan menghitung konversi dengan aturan satuan. |
 | `POST /api/v1/intent/route` | `message` | `in_scope`, `intent`, `confidence` | Aktif; skor bukan probabilitas terkalibrasi |
 | `POST /api/v1/knowledge/search` | `message`; opsional `source_type`, `source_kind`, `category`, `status`, `id_bahan`, `id_toko`, `region`, `available` | `results[]` berisi `source_id`, `source_type`, `content`, `score`, `category`, `status`; `data_label` | BM25 + Chroma. Filter digabungkan dengan AND. `available` membatasi ke penawaran simulasi. |
 | `POST /api/v1/chat/respond` | `message`; opsional snapshot `catalog`, `recipes`, `supplier_offers`, `has_active_draft` | `outcome`, `intent`, `answer`, `sources`, `draft`, `draft_display_items`, `generation_mode`, `data_label`, `request_id` | Endpoint AE tersedia. Adapter API menyimpan konteks enam pesan pengguna secara persisten |
 | `POST /api/v1/assistant/turn` | `message`, `session_id` wajib untuk state | `response` sama seperti chat + `state` (`menu_id`, `menu_name`, `portions`, `stage`) | Alur percakapan bernama: menu → porsi → rekomendasi |
-| `POST /api/v1/assistant/interpret` | `message`; opsional `recent_requests` (maksimal 6 permintaan sebelumnya) dan `routing_mode` | `action`, `message`, `source_type`; `route` untuk klien lama | Mode `actions` memilih aksi terstruktur; backend memvalidasi aksi dan mengambil data terbaru |
+| `POST /api/v1/assistant/interpret` | `message`; opsional `recent_requests`, `routing_mode`, `cart_enabled`, `public_supplier_directory`, dan `purchase_parts` (maksimal 10 fragmen asli untuk belanja kelompok) | `action`, `message`, `source_type`, `cart_item` atau `cart_items` bila relevan; `route` untuk klien lama; `routing_source` dan `routing_provider` opsional | Mode `actions` mengutamakan DeepSeek bila kredensial tersedia. Jika hasil LLM tidak dapat dipakai, classifier memberi rute informasi atau draft. Untuk belanja kelompok, Express mencocokkan tiap item dengan fragmen asal dan Master Bahan sebelum menyimpan batch. |
 | `POST /api/v1/assistant/knowledge` | `message`, `source_type` (`catalog`, `recipe`, `knowledge`, atau `supplier`) | Jawaban, label data, dan sumber yang dipakai | Pencarian RAG sesuai tipe sumber; jawaban menyantumkan bukti RAG |
 | `GET /api/v1/chat/logs?limit=20` | Header token; `limit` 1–100 | Metadata request terbaru tanpa prompt/jawaban/rahasia | Diagnostik lokal SQLite |
 | `GET /api/v1/chat/misses?limit=20` | Header token | `misses[]` berisi alasan (`clarification`, `out_of_scope`, `fallback`, `no_source`), metadata; teks hanya bila diaktifkan | Pencatat miss lokal |
@@ -31,9 +31,12 @@ Diperbarui 12 Desember 2026. Kontrak di bawah mendokumentasikan endpoint interna
 | `POST /api/v1/supplier/recommend` | `id_bahan`, `limit` | `options[]` berisi harga, `composite`, `skor_akhir`, `alasan` | Rekomendasi cepat lokal |
 | `POST /api/v1/stock/forecast` | `id_bahan?`, `material_names?`, `limit`, `horizon_hari` | `items[]` proyeksi, `hari_habis`, `rekomendasi_beli`; `model_terpilih`, `metrik` | Histori sintetis; filter nama bahan diterapkan sebelum ranking. |
 | `POST /api/v1/actions/execute` | `action_id`, `confirmed` | Status `sent`/`mocked`/`failed`/`completed`, `preview`, `data` opsional | Aksi hanya jalan setelah konfirmasi |
+| `POST /api/v1/actions/telegram/preview` | `text` 1–4.000 karakter | Tiket `id`, `kind=telegram_summary`, `requires_confirmation`, `expires_in_seconds` | Membuat tiket sekali pakai. API memegang tiket dan mengaitkannya ke pengguna serta percakapan. Endpoint ini menyiapkan pratinjau tanpa mengirim pesan. |
 | `POST /api/v1/sentiment/analyze` | `message` | `label` (`positive`/`negative`), `confidence` | Aktif lokal; TF-IDF+LogReg dari ulasan sintetis; `503` bila artefak hilang |
 
 ## Bentuk snapshot procurement
+
+Untuk konfirmasi rekomendasi toko dari chat, Express mengirim `has_supplier_offer=true` jika daftar pilihan masih tersimpan untuk percakapan. DeepSeek dapat mengembalikan `cart_apply_supplier_offer`. Express tetap menggunakan ID toko yang sebelumnya ditampilkan dan memeriksa versi keranjang sebelum menyimpan pilihan.
 
 `catalog[]`: `id_bahan` UUID unik, `nama_bahan`, `satuan`; opsional `spesifikasi`, `aliases[]`.
 `recipes[]`: `recipe_id` unik, `menu_name`, `base_portions`, `ingredients[]` dengan `id_bahan`, `quantity`, `unit`.

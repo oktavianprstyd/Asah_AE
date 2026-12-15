@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import logging
 import os
 import re
 from collections import Counter
@@ -16,7 +17,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from ai_service import public_suppliers
 from ai_service.demo_data import PACKAGE
-from ai_service.embeddings import E5_VERSION, encode_e5
+from ai_service.embeddings import EmbeddingUnavailable, E5_VERSION, encode_e5
 from ai_service.retrieval import index as source_index
 
 
@@ -243,14 +244,21 @@ def retrieve(query: str, limit: int = 5, *, available_offers_for: str | None = N
     for key in ("id_bahan", "id_toko"):
         if key in filters:
             filters[key] = filters[key].upper()
-    collection, encoder, pieces, tokenized, frequencies, average_length, parents = query_index(mode, public)
-    clauses = [{key: value} for key, value in filters.items()]
-    where = {"$and": clauses} if len(clauses) > 1 else clauses[0] if clauses else None
-    eligible = sum(matching_filter(piece, filters) for piece in pieces) if filters else collection.count()
-    candidate_count = min(eligible, max(20, limit * 8))
-    if not candidate_count:
-        return []
-    vectors = encoder([query])
+    try:
+        collection, encoder, pieces, tokenized, frequencies, average_length, parents = query_index(mode, public)
+        clauses = [{key: value} for key, value in filters.items()]
+        where = {"$and": clauses} if len(clauses) > 1 else clauses[0] if clauses else None
+        eligible = sum(matching_filter(piece, filters) for piece in pieces) if filters else collection.count()
+        candidate_count = min(eligible, max(20, limit * 8))
+        if not candidate_count:
+            return []
+        vectors = encoder([query])
+    except EmbeddingUnavailable:
+        if embedding_mode is not None or mode != "e5":
+            raise
+        logging.getLogger(__name__).warning("E5 unavailable; using TF-IDF for this query")
+        return retrieve(query, limit, available_offers_for=available_offers_for, metadata_filter=metadata_filter,
+                        embedding_mode="tfidf", strict_public=strict_public)
     embedding = vectors[0] if mode == "e5" else vectors.toarray()[0].astype("float32")
     vector_ids = []
     if np.any(embedding):

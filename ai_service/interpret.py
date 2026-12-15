@@ -2,11 +2,12 @@
 
 import asyncio
 import json
+import re
 from typing import Annotated, Literal
 
 from pydantic import Field
 
-from ai_service import llm, redaction
+from ai_service import guardrails, intent, llm, normalize, redaction
 from ai_service.models import StrictModel, TextRequest
 
 
@@ -14,8 +15,24 @@ class InterpretRequest(TextRequest):
     recent_requests: list[Annotated[str, Field(min_length=1, max_length=500)]] = Field(
         default_factory=list, max_length=6,
     )
+    previous_assistant_reply: str = Field(default="", max_length=1200)
+    previous_action: str = Field(default="", max_length=40)
+    forecast_materials: list[Annotated[str, Field(min_length=1, max_length=150)]] = Field(
+        default_factory=list, max_length=8,
+    )
     routing_mode: Literal["legacy", "actions"] = "legacy"
     public_supplier_directory: bool = False
+    cart_enabled: bool = False
+    has_recipe_draft: bool = False
+    has_supplier_offer: bool = False
+    purchase_parts: list[Annotated[str, Field(min_length=1, max_length=500)]] = Field(default_factory=list, max_length=10)
+
+
+class CartIntent(StrictModel):
+    material: str = Field(min_length=1, max_length=150)
+    quantity: float | None = Field(default=None, gt=0, le=999999999)
+    unit: str | None = Field(default=None, min_length=1, max_length=40)
+    supplier: str | None = Field(default=None, min_length=1, max_length=150)
 
 
 class Interpretation(StrictModel):
@@ -25,8 +42,13 @@ class Interpretation(StrictModel):
         "catalog", "available", "empty", "low", "stock", "menu_impact", "menu_list",
         "supplier", "orders", "incoming", "usage", "draft", "knowledge", "forecast",
         "menu_sales", "greeting", "telegram", "clarify", "out_of_scope", "unavailable",
+        "cart_add", "cart_remove", "cart_update", "cart_show", "cart_telegram", "cart_apply_supplier_offer", "cart_import_recipe", "cart_submit_request",
     ] | None = None
     source_type: Literal["catalog", "recipe", "knowledge", "supplier"] | None = None
+    cart_item: CartIntent | None = None
+    cart_items: list[CartIntent] = Field(default_factory=list, max_length=10)
+    routing_source: Literal["llm", "intent_classifier"] | None = None
+    routing_provider: Literal["deepseek", "gemini"] | None = None
 
 
 DB_ACTIONS = {"catalog", "available", "empty", "low", "stock", "menu_impact",
@@ -42,7 +64,9 @@ Pilihan aksi dan arti message:
 - menu_impact: menu yang terdampak jika bahan habis/kurang; message hanya nama bahan, kosong jika belum jelas.
 - menu_list: daftar menu. supplier: toko untuk bahan; message hanya nama bahan bila ada.
 - menu_sales: pertanyaan tentang menu terlaris, paling laku, atau paling sering dipesan pelanggan.
-- orders: pesanan menunggu. incoming: barang masuk. usage: barang terpakai.
+- orders: pesanan menunggu. incoming: melihat riwayat barang masuk. usage: barang terpakai.
+  Permintaan untuk mencatat barang yang sudah dibeli atau diterima perlu penanganan API.
+  Jangan mengubahnya menjadi permintaan melihat riwayat atau membuat draft belanja baru.
 - draft: memulai atau mengisi draft belanja. "Aku mau buat draft belanja" -> action "draft", message "".
   Jangan isi bahan atau jumlah dari percakapan lain saat pengguna baru memulai draft.
   Jika riwayat terbaru bilang pengguna sedang mengisi rincian draft dan pesan terbaru berisi
@@ -61,11 +85,24 @@ Pilihan aksi dan arti message:
   "belinya di mana?" setelah saran restock -> "supplier". Kalau tidak ada satu nama bahan
   yang disebut pengguna, biarkan message kosong agar backend memakai konteks daftar.
   Jika pengguna secara eksplisit meminta rekomendasi toko, pilih "supplier".
+  "Oke, rekomendasi toko?" setelah forecast -> supplier, message kosong jika tidak ada nama bahan.
+  Jika previous_action adalah supplier, "sesuai rekomendasi" bermakna teruskan pencarian supplier
+  untuk bahan dari forecast_materials; pilih supplier dan message kosong. "Gw pesen sesuai
+  rekomendasi lu" berarti memilih bahan yang disarankan; pilih draft, jangan buat jumlah baru.
 - greeting: sapaan; telegram: hanya permintaan kirim Telegram tanpa permintaan membuat draft;
   clarify: maksud terkait pengadaan masih ambigu;
   out_of_scope: permintaan di luar pengadaan. Untuk aksi tanpa parameter, message kosong.
 Pilih hanya aksi yang sesuai dengan pesan terbaru. Gunakan riwayat untuk rujukan saja dan jangan
 mewarisi bahan dari riwayat ketika pengguna jelas meminta daftar. Jangan menambah angka, harga, atau varian.
+Jika pesan terbaru menyatakan ingin menambah atau membeli bahan, itu aksi belanja. Gunakan draft
+jika nama, jumlah, atau satuan masih kurang, atau ada beberapa bahan. "Saya mau nambah bahan" -> draft
+dengan message kosong. Tepat setelah jawaban saran restock, "yaudah daging kambing sama saffron"
+dan "ya gw mo nambah daging kambing sama saffron cik" berarti memilih bahan, jadi draft dengan
+message "Daging Kambing dan Saffron". Jangan ulangi forecast hanya karena konteks sebelumnya forecast.
+"Yang kurang apa?" meminta saran dan boleh memakai forecast. Setelah forecast, "yaudah itu aja"
+berarti memilih bahan yang baru disarankan. Gunakan draft dan jangan salin jumlah dari forecast.
+Angka dari jawaban prediksi adalah
+saran simulasi. Jangan perlakukan angka itu sebagai kuantitas yang sudah disetujui.
 Jangan menjawab pertanyaan, mengarang fakta, atau menjalankan aksi.
 """.strip()
 
@@ -80,14 +117,43 @@ gunakan action "supplier" seperti biasa.
 """.strip()
 
 
-def _action_result(candidate, *, public_supplier_directory: bool) -> Interpretation:
+CART_ACTIONS = {"cart_add", "cart_remove", "cart_update", "cart_show", "cart_telegram", "cart_apply_supplier_offer", "cart_import_recipe", "cart_submit_request"}
+CART_PROMPT = """
+Klien mendukung keranjang belanja yang dikelola backend. Untuk satu bahan yang ingin dibeli
+dengan jumlah dan satuan jelas, gunakan cart_add. Contoh "beli ayam 4,5 kg dari Daging Ayam Jogja"
+menjadi {"action":"cart_add","message":"","cart_item":{"material":"ayam","quantity":4.5,"unit":"kg","supplier":"Daging Ayam Jogja"}}.
+Untuk "tambah 250 g kapulaga" gunakan cart_add dengan kapulaga dan 250 g.
+Untuk "ayam nggak jadi" gunakan cart_remove dengan material ayam. Untuk "ayam jadi 5 kg" gunakan
+cart_update dengan material ayam dan jumlah baru. Cantumkan supplier untuk mengidentifikasi item
+jika pengguna menyebutkannya. Isi supplier null jika belum disebut. Jangan menyimpulkan varian.
+Untuk "lihat keranjang" gunakan cart_show. Untuk "kirim keranjang ke Telegram" gunakan cart_telegram.
+Untuk dua bahan dalam satu pesan, permintaan eksplisit draft, resep berdasarkan porsi, atau bahan belanja
+yang kurang rinci, gunakan alur draft yang sudah tersedia. Jangan menerjemahkan pencatatan barang
+yang sudah dibeli menjadi cart_add. Gunakan hanya jumlah dan satuan dari pesan terbaru untuk cart_add
+dan cart_update. Backend menangani konfirmasi. Kamu tidak boleh menyatakan Telegram sudah terkirim.
+""".strip()
+
+
+def _action_result(candidate, *, public_supplier_directory: bool, cart_enabled: bool, has_supplier_offer: bool = False) -> Interpretation:
     if not isinstance(candidate, dict):
         return Interpretation(route="unavailable", action="unavailable")
     action = candidate.get("action")
-    route = ("database" if action in DB_ACTIONS else "purchase" if action == "draft"
+    route = ("database" if action in DB_ACTIONS else "purchase" if action == "draft" or action in CART_ACTIONS
              else action if action in {"out_of_scope", "clarify", "unavailable"} else "knowledge")
     message = "" if candidate.get("message") is None else candidate["message"]
     result = Interpretation.model_validate({**candidate, "route": route, "message": message})
+    if result.action in CART_ACTIONS:
+        if result.action == "cart_apply_supplier_offer" and not has_supplier_offer:
+            return Interpretation(route="clarify", action="clarify")
+        if not cart_enabled or (result.action in {"cart_add", "cart_remove", "cart_update"}
+                                and result.cart_item is None and (result.action != "cart_add" or not result.cart_items)):
+            return Interpretation(route="clarify", action="clarify")
+        if result.action != "cart_add":
+            result.cart_items = []
+        return result
+    result.cart_items = []
+    if result.cart_item is not None:
+        result.cart_item = None
     if result.source_type == "supplier" and (not public_supplier_directory or result.action != "knowledge"):
         return Interpretation(route="clarify", action="clarify")
     if (result.action is None or (result.action in {"stock", "knowledge"} and not result.message.strip())
@@ -113,24 +179,92 @@ SYSTEM = (
 )
 
 
+def _classifier_fallback(request: InterpretRequest) -> Interpretation:
+    """Route through the local trained classifier when the action LLM is unavailable."""
+    unavailable = Interpretation(route="unavailable", action="unavailable")
+    if request.routing_mode != "actions" or len(request.message.split()) < 2:
+        return unavailable
+    extra = [*request.forecast_materials, *request.recent_requests[-1:]]
+    if not guardrails.in_domain(request.message, extra_terms=extra):
+        return Interpretation(route="out_of_scope", action="out_of_scope", routing_source="intent_classifier")
+    try:
+        prediction = intent.route(request.message)
+    except (OSError, ValueError):
+        return unavailable
+    text = normalize.normalize(request.message)
+    source = "intent_classifier"
+    if re.search(r"\b(?:prosedur|panduan|sop|cara)\s+(?:penyimpanan|menyimpan)\b", text):
+        return Interpretation(route="knowledge", action="knowledge", message=request.message,
+                              source_type="knowledge", routing_source=source)
+    if prediction.intent == "procurement_request":
+        return Interpretation(route="purchase", action="draft", message=request.message, routing_source=source)
+    if prediction.intent == "supplier_inquiry":
+        from ai_service.retrieval import rows
+        materials = {row["nama_bahan"] for row in rows("01_katalog_resep/katalog_bahan.csv")}
+        names = [name for name in materials if re.search(r"(?<!\w)" + re.escape(normalize.normalize(name)) + r"(?!\w)", text)]
+        return Interpretation(route="database", action="supplier",
+                              message=max(names, key=len, default=""), routing_source=source)
+    if prediction.intent in {"urgent_stockout", "inventory_status"}:
+        return Interpretation(route="database", action="low" if prediction.intent == "urgent_stockout" else "catalog",
+                              routing_source=source)
+    if prediction.intent == "general_faq":
+        return Interpretation(route="knowledge", action="knowledge", message=request.message,
+                              source_type="recipe" if re.search(r"\b(?:resep|komposisi|gramasi)\b", text) else "knowledge",
+                              routing_source=source)
+    return Interpretation(route="clarify", action="clarify", routing_source=source)
+
+
 async def interpret(request: InterpretRequest) -> Interpretation:
     payload = json.dumps({
         "recent_requests": [redaction.redact(item) for item in request.recent_requests],
+        "previous_assistant_reply": redaction.redact(request.previous_assistant_reply),
+        "previous_action": request.previous_action,
+        "forecast_materials": [redaction.redact(name) for name in request.forecast_materials],
         "message": redaction.redact(request.message),
+        "has_supplier_offer": request.has_supplier_offer,
+        "has_recipe_draft": request.has_recipe_draft,
+        "purchase_parts": [redaction.redact(part) for part in request.purchase_parts],
     }, ensure_ascii=False)
     try:
         async with asyncio.timeout(7):
             prompt = ACTION_SYSTEM if request.routing_mode == "actions" else SYSTEM
             if request.routing_mode == "actions" and request.public_supplier_directory:
                 prompt += "\n\n" + PUBLIC_SUPPLIER_PROMPT
-            candidate, _ = await llm.generate_json(prompt, payload, max_tokens=240)
+            if request.routing_mode == "actions" and request.cart_enabled:
+                prompt += "\n\n" + CART_PROMPT
+                if request.has_recipe_draft:
+                    prompt += ("\nDraft resep lengkap tersedia. Jika pengguna meminta memasukkan draft tadi "
+                               "ke keranjang gunakan cart_import_recipe. Jika meminta ajukan atau kirim belanja "
+                               "ke manajemen/manajer gunakan cart_submit_request. Jangan merekonstruksi angka resep.")
+                if request.has_supplier_offer:
+                    prompt += ("\nPilihan toko untuk keranjang baru saja ditampilkan. Jika pengguna secara "
+                               "jelas meminta memilih rekomendasi itu, gunakan cart_apply_supplier_offer "
+                               "dengan message kosong. Jangan gunakan aksi ini jika pengguna baru meminta daftar "
+                               "toko, memilih satu toko bernama, ragu, atau meminta mengirim ke Telegram.")
+            if request.routing_mode == "actions" and request.cart_enabled and request.purchase_parts:
+                prompt += ("\nJika purchase_parts terisi, hanya pilih cart_add bila setiap bagian memuat "
+                           "satu bahan dan jumlah eksplisit. Kembalikan cart_items dalam urutan yang sama "
+                           "dengan satu objek {material, quantity, unit, supplier} per bagian. Gunakan nama "
+                           "yang tertulis, jangan menggunakan jumlah dari bagian lain atau dari riwayat. "
+                           "Jika salah satu bagian belum jelas, pilih clarify.")
+            candidate, provider = await llm.generate_json(
+                prompt, payload, max_tokens=500 if request.purchase_parts else 240,
+                preferred_provider="deepseek" if request.routing_mode == "actions" else None,
+            )
         if request.routing_mode == "actions":
-            return _action_result(candidate, public_supplier_directory=request.public_supplier_directory)
+            result = _action_result(candidate, public_supplier_directory=request.public_supplier_directory,
+                                    cart_enabled=request.cart_enabled, has_supplier_offer=request.has_supplier_offer)
+            if result.action == "unavailable":
+                return _classifier_fallback(request)
+            return result.model_copy(update={
+                "routing_source": "llm",
+                "routing_provider": provider if provider in {"deepseek", "gemini"} else None,
+            })
         result = Interpretation.model_validate(candidate)
         if result.source_type == "supplier":
             return Interpretation(route="unavailable")
     except (TimeoutError, TypeError, ValueError):
-        return Interpretation(route="unavailable", action="unavailable")
+        return _classifier_fallback(request)
     if result.route in {"database", "purchase", "knowledge"} and not result.message.strip():
         return Interpretation(route="unavailable")
     return result

@@ -1,0 +1,82 @@
+{
+  "started_at": "2026-12-15T04:28:43.478812+00:00",
+  "url": "http://127.0.0.1:5201",
+  "destination": "SultafGrup",
+  "data_label": "synthetic_demo",
+  "delivery_attempted": true,
+  "telegram_sent": true,
+  "results": [
+    {
+      "test": "local_database_target_verified",
+      "passed": true
+    },
+    {
+      "test": "telegram_destination_verified",
+      "passed": true,
+      "verified": true,
+      "title": "SultafGrup",
+      "count": 1
+    },
+    {
+      "test": "password_login_koki",
+      "passed": true
+    },
+    {
+      "test": "menu_draft_to_cart",
+      "passed": true,
+      "items": 17
+    },
+    {
+      "test": "chef_submit_idempotence_and_approval_guard",
+      "passed": true,
+      "request_id": 13
+    },
+    {
+      "test": "submitted_snapshot_survives_cart_edit",
+      "passed": true,
+      "cart_items": 16,
+      "submitted_items": 17
+    },
+    {
+      "test": "password_login_manajemen",
+      "passed": true
+    },
+    {
+      "test": "manager_approval_and_confirmation_guards",
+      "passed": true,
+      "request_id": 13
+    },
+    {
+      "test": "telegram_delivery_confirmed",
+      "passed": true,
+      "request_id": 13,
+      "outcome": "sent",
+      "destination": "SultafGrup"
+    },
+    {
+      "test": "confirmation_replay_does_not_resend",
+      "passed": true
+    },
+    {
+      "test": "manager_rejection_visible_to_chef",
+      "passed": true,
+      "request_id": 14
+    },
+    {
+      "test": "no_browser_runtime_exceptions",
+      "passed": true
+    },
+    {
+      "test": "stock_movements_and_purchase_orders_unchanged",
+      "passed": true
+    }
+  ],
+  "approved_request_id": 13,
+  "delivery_attempted_at": "2026-12-15T04:28:49.010742+00:00",
+  "delivery_outcome": "sent",
+  "delivery_request_id": "4ff0b288-0fde-4c14-8cdc-ab0dff8e0542",
+  "finished_at": "2026-12-15T04:28:51.430498+00:00",
+  "passed": 13,
+  "total": 13,
+  "user_provided_matching_telegram_message": true
+}

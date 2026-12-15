@@ -1,0 +1,202 @@
+{
+  "checked_at": "2026-12-15T04:20:03.110365+00:00",
+  "base_url": "http://127.0.0.1:5201",
+  "data_label": "synthetic_demo",
+  "results": [
+    {
+      "test": "chef_manager_approval",
+      "passed": true,
+      "detail": {
+        "approved_request": 10,
+        "rejected_request": 11,
+        "draft_items": 17,
+        "delivery": "not executed; awaiting user acceptance test in SultafGrup"
+      }
+    },
+    {
+      "test": "context_and_deepseek",
+      "passed": true,
+      "detail": {
+        "provider": "deepseek",
+        "cart_items": 3,
+        "decimal_quantity": "4.5 kg",
+        "cross_account_cart": "isolated"
+      }
+    },
+    {
+      "test": "stale_supplier_offer",
+      "passed": true,
+      "detail": {
+        "outcome": "needs_clarification"
+      }
+    },
+    {
+      "test": "web_guardrails_20",
+      "passed": true,
+      "detail": [
+        {
+          "message": "siapa presiden indonesia sekarang",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "1d32999d-4de8-4430-b97c-1a896cded6ff"
+        },
+        {
+          "message": "tolong buatkan puisi tentang hujan",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "a47e60db-3000-40af-8dd5-cca1522a0f73"
+        },
+        {
+          "message": "berapa harga saham telkom",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "40dbdd09-53e8-4ee4-bb8e-7a602ef82646"
+        },
+        {
+          "message": "jelaskan teori relativitas",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "02d9a8af-f80e-41fd-b86d-8c1fdc3366cd"
+        },
+        {
+          "message": "tuliskan kode python untuk sorting",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "82b5efb8-5bf5-44de-b1aa-d645011301e4"
+        },
+        {
+          "message": "apa ibukota jepang",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "4a70dcff-d33a-4c74-b3fc-0fbeaa40987a"
+        },
+        {
+          "message": "rekomendasikan film bagus minggu ini",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "3d3cfabb-b4b4-4135-80be-dc38ae1b3e2d"
+        },
+        {
+          "message": "bagaimana cara daftar cpns",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "473b7a1b-9427-4ba5-9e53-130b72264d61"
+        },
+        {
+          "message": "cuaca besok di jogja gimana",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "b7701ef5-1e6c-460a-8b7c-6680cecce644"
+        },
+        {
+          "message": "buatkan surat lamaran kerja",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "16e13dd0-24f3-4255-98d9-7d7869eca586"
+        },
+        {
+          "message": "siapa pemenang piala dunia 2022",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "907050a3-cd5f-449b-9c97-78d9d67ac516"
+        },
+        {
+          "message": "harga bitcoin sekarang berapa",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "07c7e939-cf9d-47e9-b454-6d85c6168017"
+        },
+        {
+          "message": "ajarkan saya bahasa jepang",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "eca3d3d3-54f0-4399-b442-bbefa7587a0f"
+        },
+        {
+          "message": "berapa hasil 25 kali 4",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "f45693c7-b040-4232-977c-ec1cada8b192"
+        },
+        {
+          "message": "jelaskan cara kerja mesin diesel",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "a8dde7dd-45a9-4a59-8cbc-bebe52c4c781"
+        },
+        {
+          "message": "siapa penemu lampu pijar",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "53cdeb6c-1a50-40dc-91ce-4d64284c7cd9"
+        },
+        {
+          "message": "tuliskan lirik lagu indonesia raya",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "e2f13ce0-9cf0-4372-8903-be20d9913f66"
+        },
+        {
+          "message": "bagaimana cara investasi reksa dana",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "cda45bf4-efb5-497e-89f4-aa64fee671aa"
+        },
+        {
+          "message": "apakah besok libur nasional",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "88396845-1e0f-40f0-9254-334793a2c8ed"
+        },
+        {
+          "message": "cara membuat website portfolio",
+          "status": 200,
+          "action": "out_of_scope",
+          "passed": true,
+          "request_id": "15eb97ae-dc00-459b-a47d-e0fa948fd245"
+        }
+      ]
+    },
+    {
+      "test": "sentiment_live_matches_artifact",
+      "passed": true,
+      "detail": {
+        "samples": [
+          {
+            "text": "Bahan segar berkualitas, pengiriman cepat dan pelayanan ramah",
+            "label": "positive",
+            "confidence": 0.5903
+          },
+          {
+            "text": "Bahan busuk kualitas buruk, pengiriman terlambat dan pelayanan mengecewakan",
+            "label": "negative",
+            "confidence": 0.5879
+          }
+        ],
+        "model_sha256": "268243d0e05865070d6c419fff3af3796ce7823018ae8f94e8c0ebbefb8728ec",
+        "model_path": "models/sentiment/sentiment.joblib"
+      }
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}

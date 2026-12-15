@@ -12,6 +12,7 @@ Everything uses synthetic data (`label_data=synthetic_demo`).
 
 import csv
 import math
+import os
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -27,19 +28,23 @@ HORIZON = 7
 MIN_HISTORY = 21
 
 
-def _round_up(value: float, unit: str) -> float:
-    step = 1.0 if any(word in (unit or "").casefold() for word in ("pcs", "butir", "ikat", "biji")) else 100.0
+def _round_up(value: float, unit: str, weight_step: float = 100.0) -> float:
+    step = 1.0 if any(word in (unit or "").casefold() for word in ("pcs", "butir", "ikat", "biji")) else weight_step
     return float(math.ceil(value / step) * step) if value > 0 else 0.0
 
 
 @lru_cache(maxsize=1)
 def series() -> dict[str, dict]:
     """Chronological stock series per material."""
-    if not HISTORY.exists():
-        raise FileNotFoundError(f"Histori stok belum ada: {HISTORY}")
+    demo_history = os.getenv("AE_FORECAST_DEMO_HISTORY")
+    history = Path(demo_history) if demo_history else HISTORY
+    if not history.exists():
+        raise FileNotFoundError(f"Histori stok belum ada: {history}")
     grouped: dict[str, list[dict]] = {}
-    with HISTORY.open(encoding="utf-8-sig", newline="") as file:
+    with history.open(encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
+            if demo_history and row.get("label_data") != LABEL:
+                raise ValueError("Histori forecast demo harus berlabel synthetic_demo")
             grouped.setdefault(row["id_bahan"], []).append(row)
     result = {}
     for material_id, rows in grouped.items():
@@ -51,8 +56,11 @@ def series() -> dict[str, dict]:
             "stock": np.array([float(row["stok_akhir"]) for row in rows]),
             "outflow": np.array([float(row["keluar"]) for row in rows]),
             "inflow": np.array([float(row["masuk"]) for row in rows]),
-            "minimum": max(1.0, float(rows[0]["stok_akhir"]) * 0 + 1.0),
+            "minimum": float(rows[-1].get("stok_minimum") or 1.0),
         }
+    if demo_history:
+        return result
+
     # Pull the reorder point from the current stock table so recommendations agree with inventory.
     from ai_service.inventory import stock_rows
 
@@ -162,6 +170,7 @@ def days_to_empty(current: float, forecasts: list[float]) -> int | None:
 def forecast(limit: int = 8, material_ids: list[str] | None = None, horizon: int = HORIZON,
              material_names: list[str] | None = None) -> dict:
     model = trained()
+    demo_history = bool(os.getenv("AE_FORECAST_DEMO_HISTORY"))
     best = model["best"]
     items = []
     name_filter = {name.strip().casefold() for name in material_names} if material_names is not None else None
@@ -183,7 +192,9 @@ def forecast(limit: int = 8, material_ids: list[str] | None = None, horizon: int
             projections.append(remaining)
         empty_in = days_to_empty(current, outflows)
         projected = projections[-1] if projections else current
-        deficit = max(0.0, minimum - projected)
+        projected_before_floor = current - sum(outflows) if demo_history else projected
+        deficit = max(0.0, minimum - projected_before_floor)
+        purchase_step = 1.0 if demo_history and data["satuan"] == "g" and minimum < 100 else 100.0
         urgency = "habis" if current <= 0 else ("kritis" if current < minimum * 0.25 else
                                                 ("menipis" if current <= minimum else "aman"))
         items.append({
@@ -196,7 +207,7 @@ def forecast(limit: int = 8, material_ids: list[str] | None = None, horizon: int
             "proyeksi_akhir": round(projected, 1),
             "hari_habis": empty_in,
             "status": urgency,
-            "rekomendasi_beli": _round_up(deficit, data["satuan"]),
+            "rekomendasi_beli": _round_up(deficit, data["satuan"], purchase_step),
             "rata_keluar_7": round(float(np.mean(data["outflow"][-7:])), 1),
         })
     items.sort(key=lambda item: (item["hari_habis"] is None,

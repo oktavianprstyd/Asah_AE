@@ -128,6 +128,28 @@ class ActionEndpointTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         self.assertEqual(response.json()["error"]["code"], "VALIDATION_ERROR")
 
+    def test_explicit_message_waits_for_authenticated_confirmation_and_is_single_use(self):
+        path = "/api/v1/actions/telegram/preview"
+        for text in ("  ", "a" * 4001):
+            self.assertEqual(self.client.post(path, json={"text": text}, headers=TOKEN).status_code, 422)
+        self.assertEqual(self.client.post(path, json={"text": "Cek ayam"}).status_code, 401)
+        with patch.object(telegram, "send_message", wraps=telegram.send_message) as send:
+            message = "Cek ayam\n" * 60
+            response = self.client.post(path, json={"text": message}, headers=TOKEN)
+            self.assertEqual(response.status_code, 200)
+            ticket = response.json()
+            self.assertTrue(ticket["requires_confirmation"])
+            self.assertEqual(ticket["kind"], "telegram_summary")
+            send.assert_not_called()
+            payload = {"action_id": ticket["id"], "confirmed": True}
+            endpoint = "/api/v1/actions/execute"
+            executed = self.client.post(endpoint, json=payload, headers=TOKEN)
+            self.assertEqual(executed.status_code, 200)
+            self.assertEqual(executed.json()["status"], "mocked")
+            self.assertEqual(executed.json()["preview"], message.strip())
+            self.assertEqual(self.client.post(endpoint, json=payload, headers=TOKEN).status_code, 422)
+            send.assert_awaited_once_with(message.strip())
+
     def test_action_cannot_be_replayed(self):
         action_id = self.draft_action()
         first = self.client.post("/api/v1/actions/execute",

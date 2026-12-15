@@ -26,6 +26,7 @@ def _load_e5():
     try:
         options = {"revision": E5_REVISION, "cache_dir": CACHE_DIR, "local_files_only": True}
         tokenizer = AutoTokenizer.from_pretrained(E5_MODEL, **options)
+        torch.set_num_threads(min(torch.get_num_threads(), 4))
         model = AutoModel.from_pretrained(E5_MODEL, use_safetensors=True, **options).to("cpu").eval()
     except OSError as error:
         raise EmbeddingUnavailable("Model E5 belum tersimpan. Jalankan python -m tools.prepare_rag_model.") from error

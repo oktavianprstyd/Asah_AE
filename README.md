@@ -36,6 +36,8 @@ Acuan penomoran adalah tujuh butir Gen AI di **[Asah 2026] Checklist Tech Stack*
 | 6. Perbandingan model | Logistic Regression dan Linear SVM diuji pada split yang sama. Tabel dan alasan pemilihan ada di bawah. |
 | 7. Serving API | FastAPI menyediakan OpenAPI, autentikasi layanan, dan rute yang dapat dipanggil backend. Lihat [kontrak API](docs/API_CONTRACT.md) dan [panduan integrasi](docs/INTEGRATION.md). |
 
+Demo lokal Main Quest tersedia pada dashboard DS **Hasil Model AI → Model AE**, `http://127.0.0.1:18501/ai`. Tab Intent AE memanggil model intent terlatih, menampilkan distribusi data dan preprocessing; tab Evaluasi model menyajikan perbandingan LR/SVM dan alasan pemilihan. Tab Draft menu generatif memanggil FastAPI dengan katalog, resep dan penawaran DS; mode provider aktual ditampilkan agar hasil fallback tidak dianggap bukti generasi cloud. Tab Prediksi stok AE menampilkan model pemakaian harian AE yang terpisah dari estimasi permintaan mingguan DS. Sentimen adalah model tambahan. Integrasi dashboard terbaru masih lokal; verifikasi akses online pada versi ini menunggu persetujuan deploy.
+
 ## Evaluasi model
 
 Kedua model intent memakai representasi TF-IDF yang sama. Pengujian memakai 130 kalimat sintetis dan pengelompokan berdasarkan pola kalimat. Set latih berisi 528 kalimat.
@@ -45,14 +47,46 @@ Kedua model intent memakai representasi TF-IDF yang sama. Pengujian memakai 130 
 | Logistic Regression | 0,892 | 0,839 |
 | **Linear SVM** | **0,908** | **0,880** |
 
-Linear SVM dipilih untuk baseline intent karena Macro F1 lebih tinggi. Recall kelas stok mendesak pada model murni adalah 0,50. Angka ini berasal dari [laporan model intent](models/intent/report.json). Routing chat web memakai LLM dengan daftar aksi yang diizinkan. Evaluasi baseline ini tidak mengukur kualitas router LLM.
+Linear SVM dipilih untuk baseline intent karena Macro F1 lebih tinggi. Recall kelas stok mendesak pada model murni adalah 0,50. Angka ini berasal dari [laporan model intent](models/intent/report.json). Routing chat web memakai LLM dengan daftar aksi yang diizinkan dan classifier sebagai fallback bila interpretasi LLM gagal. Evaluasi baseline ini tidak mengukur kualitas router LLM.
+
+Uji lanjutan memakai split sintetis yang sama. **TF-IDF + Linear SVM berbobot kelas** mencapai macro F1 **0,880** dengan median **0,43 ms** per permintaan setelah pemanasan. **DistilBERT multibahasa beku + Logistic Regression** mencapai macro F1 **0,775**, median **17,21 ms**, dan recall stok mendesak **0,80**. Varian Sastrawi mencapai macro F1 **0,838**. Kami mempertahankan SVM sebagai fallback web dan melaporkan kelemahannya pada kelas mendesak. Waktu dan penggunaan memori diukur pada satu lingkungan CPU. [Eksperimen dan metrik per kelas](docs/intent-stack-evaluation.json)
+
+Checkpoint eksperimen DistilBERT menggunakan lisensi Apache 2.0. Versi dikunci pada revisi `45c032ab32cc946ad88a166f7cb282f58c753c2e`. [Sumber checkpoint](https://huggingface.co/distilbert/distilbert-base-multilingual-cased/tree/45c032ab32cc946ad88a166f7cb282f58c753c2e)
 
 | Alur | Hasil dan batas evaluasi |
 | --- | --- |
 | Draft belanja | 41 dari 41 kasus sintetis yang dapat dinilai lulus pada parser deterministik. Empat kasus konversi satuan belum disepakati. [Laporan procurement](docs/sprint1-evaluation.json) |
 | RAG | Mode TF-IDF dan embedding E5 tersedia dengan ChromaDB + BM25. [Evaluasi retrieval](#evaluasi-retrieval-rag) memakai kasus sintetis. Uji jawaban akhir dengan katalog mitra masih diperlukan. |
-| Penolakan luar domain | 20 dari 20 pertanyaan luar domain ditolak pada set regresi guardrail lokal. Hasil untuk router LLM perlu dinilai terpisah. [Laporan guardrail](docs/guardrail-evaluation.json) |
+| Penolakan luar domain | 20 dari 20 pertanyaan luar domain ditolak pada set regresi guardrail lokal. Uji melalui Express lokal dicatat pada laporan pengujian lokal. [Laporan guardrail](docs/guardrail-evaluation.json) |
 | Prediksi stok | Holdout 30 hari pada 61 bahan simulasi, dengan horizon 7 hari. Macro WAPE 24,54% untuk regresi linear, 25,53% untuk Gradient Boosting, dan 28,38% untuk moving average. MAE dan RMSE disajikan per satuan di [laporan holdout](docs/ds-forecast-holdout.json). Evaluasi yang dipakai model aktif masih ada di [laporan serving](docs/stock-forecast-report.json). |
+
+Pengujian ulang melalui Express lokal mencakup 20 pertanyaan di luar domain, alur Koki–Manajemen sampai pratinjau, konteks pembelian dan pemilihan supplier melalui DeepSeek, serta endpoint sentimen yang dicocokkan ke artefak. [Laporan lokal per skenario](docs/local-task-verification.json)
+
+## Distribusi kelas dan preprocessing
+
+Dataset intent menggabungkan 578 kalimat sintetis dari DS dan 80 kalimat tambahan AE. Split beku berisi 528 kalimat latih dan 130 kalimat uji.
+
+| Kelas | Latih | Uji |
+| --- | ---: | ---: |
+| procurement_request | 159 | 33 |
+| supplier_inquiry | 222 | 55 |
+| urgent_stockout | 60 | 20 |
+| general_faq | 53 | 14 |
+| out_of_scope | 34 | 8 |
+
+Kelas latih terbesar memiliki 222 contoh dan terkecil 34, sehingga classifier diberi bobot kelas berbanding terbalik dengan frekuensi melalui `class_weight="balanced"`. Dalam eksperimen split yang sama, macro F1 SVM naik dari **0,839 tanpa bobot** menjadi **0,880 dengan bobot**. Pemisahan memakai kelompok pola kalimat per label, dengan seed 42 dan nol kelompok yang beririsan. Normalisasi pola mungkin belum menangkap semua parafrasa yang serupa. [Split beku](models/intent/split.csv) · [Pembuat split](tools/train_intent.py) · [Laporan eksperimen](docs/intent-stack-evaluation.json)
+
+Pipeline menormalisasi Unicode, huruf, spasi dan slang sebelum pemodelan. TF-IDF menokenisasi kata, sedangkan RAG memotong dokumen dengan overlap. Eksperimen Sastrawi menyaring kata pengisi dan melakukan stemming, sambil mempertahankan negasi, satuan, dan istilah bahan. Macro F1 varian ini **0,838**, sehingga pipeline SVM berbobot sebelumnya tetap dipakai. Recall urgent SVM **0,50**, sementara encoder DistilBERT beku mencapai **0,80** dengan macro F1 keseluruhan lebih rendah, **0,775**. Hasil ini mengukur dataset sintetis. [Preprocessing eksperimen](tools/evaluate_intent_stack.py)
+
+Reproduksi eksperimen dari akar repo AE:
+
+```powershell
+python -m pip install -r ai_service/requirements-intent-benchmark.txt
+python -m tools.evaluate_intent_stack
+python -m tools.benchmark_rag --mode both
+```
+
+Benchmark transformer memerlukan checkpoint yang revisinya disebut dalam laporan tersimpan pada cache Hugging Face. Pemanggilan tokenizer memakai checkpoint yang sama dengan encoder. Artefak produksi dipertahankan ketika eksperimen memberi hasil lebih rendah.
 
 ## Main Quest Data Science
 
@@ -88,10 +122,10 @@ Kedua mode memakai indeks Chroma terpisah dengan corpus yang sama, 533 potongan 
 
 | Mode | Recall@1 | Recall@5 | MRR@5 | Hasil kosong yang benar | Median pencarian setelah pemanasan |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| TF-IDF + BM25 | 11/14 | 13/14 | 0,845 | 3/3 | 9,4 ms |
-| Multilingual E5-small + BM25 | 11/14 | 14/14 | 0,860 | 2/3 | 40,9 ms |
+| TF-IDF + BM25 | 11/14 | 13/14 | 0,845 | 3/3 | 4,9 ms |
+| Multilingual E5-small + BM25 | 11/14 | 14/14 | 0,860 | 2/3 | 16,5 ms |
 
-TF-IDF menjadi default. E5 dapat diaktifkan untuk menguji parafrasa Indonesia dan campuran Inggris. Latensi diukur di mesin pengembangan. Uji ini mengukur pencarian sumber, sedangkan ketepatan jawaban LLM perlu diuji terpisah. [Kasus uji](data_science/nlp/rag_challenge.json) · [Laporan per kasus](docs/rag-semantic-evaluation.json)
+Library memakai TF-IDF bila environment tidak diatur. Docker demo lokal mengaktifkan E5. LLM interpretasi aksi mengutamakan DeepSeek, sementara generator umum mengikuti konfigurasi provider. Latensi diukur di mesin pengembangan. Uji ini mengukur pencarian sumber, sedangkan ketepatan jawaban LLM perlu diuji terpisah. [Kasus uji](data_science/nlp/rag_challenge.json) · [Laporan per kasus](docs/rag-semantic-evaluation.json)
 
 GridSearch pada tiga fold data latih memilih Linear SVM unigram dengan C=0,25. Macro F1 pada split uji turun dari 0,880 ke 0,781, sehingga artefak intent baseline dipertahankan. [Laporan tuning intent](docs/intent-tuning-report.json)
 
@@ -104,6 +138,10 @@ pengiriman perlu konfirmasi dari penawaran aktual. Lihat
 [dataset](data_science/supplier_jogja/README.md) dan
 [laporan uji endpoint](docs/public-supplier-evaluation.json).
 
+## Status integrasi sentimen
+
+Endpoint sentimen aktif menggunakan model pada `models/sentiment/sentiment.joblib`. Uji positif dan negatif dicocokkan dengan prediksi artefak yang sama. Dashboard DS lokal pada main 7faca73 kini memiliki halaman Hasil Model AI dengan filter ulasan, sumber supplier, metrik model dan form inferensi langsung. Paket snapshot berisi 59 anotasi parafrasa dari 52 ulasan sumber. Review tim DS atas kontrak integrasi masih terbuka. [Handoff dashboard](docs/SENTIMENT_DASHBOARD_HANDOFF.md) · [Hasil uji endpoint](docs/local-task-verification.json)
+
 ## Data dan atribusi
 
 | Data atau komponen | Sumber dan penggunaan |
@@ -113,7 +151,9 @@ pengiriman perlu konfirmasi dari penawaran aktual. Lihat
 | Profil pemasok dan rating publik | 25 profil bersumber, 14 rating dengan atribusi. Ada 59 anotasi parafrasa ulasan untuk eksplorasi NLP. [Sumber per baris dan batas penggunaan](data_science/supplier_jogja/README.md). |
 | SOP dan panduan | Ditulis oleh tim sebagai [basis pengetahuan draft](knowledge_base/README.md). Validasi Sultaf masih diperlukan. |
 | Embedding semantik | [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), lisensi MIT, digunakan lokal pada revisi yang dipatok. |
-| LLM dan library | [DeepSeek](https://platform.deepseek.com/), [Gemini](https://ai.google.dev/), [FastAPI](https://fastapi.tiangolo.com/), [ChromaDB](https://docs.trychroma.com/), dan [scikit-learn](https://scikit-learn.org/). Dependensi tersedia di [requirements.txt](ai_service/requirements.txt). |
+| LLM dan library | [DeepSeek](https://platform.deepseek.com/), [Gemini](https://ai.google.dev/), [FastAPI](https://fastapi.tiangolo.com/), [ChromaDB](https://docs.trychroma.com/), dan [scikit-learn](https://scikit-learn.org/), [Sastrawi](https://github.com/sastrawi/sastrawi), [Transformers](https://github.com/huggingface/transformers), [PyTorch](https://pytorch.org/), [Pydantic](https://docs.pydantic.dev/), [NumPy](https://numpy.org/), [joblib](https://joblib.readthedocs.io/), [httpx](https://www.python-httpx.org/), [Uvicorn](https://www.uvicorn.org/) dan [psutil](https://github.com/giampaolo/psutil). Dependensi tersedia di [requirements.txt](ai_service/requirements.txt). |
+
+Sumber, versi, ketentuan penggunaan dan generator dicatat pada [manifest sumber AE](docs/DATA_SOURCE_MANIFEST.md).
 
 Data simulasi ditandai `synthetic_demo`. Stok riil diambil dari backend pada alur web. Resep operasional, penawaran aktif, dan histori pemakaian perlu berasal dari data mitra yang disetujui.
 

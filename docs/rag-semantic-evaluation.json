@@ -4,15 +4,15 @@
     {
       "mode": "tfidf",
       "chunk_count": 533,
-      "build_seconds": 4.75,
+      "build_seconds": 3.53,
       "positive_cases": 14,
       "negative_cases": 3,
       "recall_at_1": 0.786,
       "recall_at_5": 0.929,
       "mrr_at_5": 0.845,
       "no_source_correct": 3,
-      "median_query_ms": 9.9,
-      "warm_median_query_ms": 9.4,
+      "median_query_ms": 4.9,
+      "warm_median_query_ms": 4.9,
       "cases": [
         {
           "question": "Apa nama cabai yang menghitam itu, maksudku rempah pepper hitam?",
@@ -250,15 +250,15 @@
     {
       "mode": "e5",
       "chunk_count": 533,
-      "build_seconds": 45.6,
+      "build_seconds": 19.8,
       "positive_cases": 14,
       "negative_cases": 3,
       "recall_at_1": 0.786,
       "recall_at_5": 1.0,
       "mrr_at_5": 0.86,
       "no_source_correct": 2,
-      "median_query_ms": 40.9,
-      "warm_median_query_ms": 40.9,
+      "median_query_ms": 16.6,
+      "warm_median_query_ms": 16.5,
       "cases": [
         {
           "question": "Apa nama cabai yang menghitam itu, maksudku rempah pepper hitam?",

@@ -1,0 +1,386 @@
+{
+  "data_label": "synthetic_demo",
+  "split_sha256": "f0ce84e92214a14a55a47b86018ac6a624885bcc88789605a0b9b4ae60523fae",
+  "train_distribution": {
+    "procurement_request": 159,
+    "general_faq": 53,
+    "supplier_inquiry": 222,
+    "out_of_scope": 34,
+    "urgent_stockout": 60
+  },
+  "test_distribution": {
+    "procurement_request": 33,
+    "general_faq": 14,
+    "supplier_inquiry": 55,
+    "out_of_scope": 8,
+    "urgent_stockout": 20
+  },
+  "labels": [
+    "general_faq",
+    "out_of_scope",
+    "procurement_request",
+    "supplier_inquiry",
+    "urgent_stockout"
+  ],
+  "checkpoint": "distilbert/distilbert-base-multilingual-cased",
+  "checkpoint_revision": "45c032ab32cc946ad88a166f7cb282f58c753c2e",
+  "notes": "CPU only; RSS is an in-process snapshot including Python and loaded libraries. DistilBERT weights are frozen. Only the classifier head was trained.",
+  "models": {
+    "tfidf_svm": {
+      "macro_f1": 0.838631903560415,
+      "metrics": {
+        "general_faq": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 14.0
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 8.0
+        },
+        "procurement_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 33.0
+        },
+        "supplier_inquiry": {
+          "precision": 0.8088235294117647,
+          "recall": 1.0,
+          "f1-score": 0.8943089430894309,
+          "support": 55.0
+        },
+        "urgent_stockout": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 20.0
+        },
+        "accuracy": 0.8923076923076924,
+        "macro avg": {
+          "precision": 0.9484313725490197,
+          "recall": 0.8,
+          "f1-score": 0.838631903560415,
+          "support": 130.0
+        },
+        "weighted avg": {
+          "precision": 0.9119381598793364,
+          "recall": 0.8923076923076924,
+          "f1-score": 0.8797761531991978,
+          "support": 130.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          10
+        ]
+      ],
+      "warm_median_ms_per_request": 0.3485000015643891,
+      "stored_weights_bytes": 111246,
+      "process_rss_bytes_after_warmup": 154853376,
+      "elapsed_seconds": 0.04349949999595992
+    },
+    "tfidf_svm_balanced": {
+      "macro_f1": 0.8796835348559486,
+      "metrics": {
+        "general_faq": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 14.0
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 8.0
+        },
+        "procurement_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 33.0
+        },
+        "supplier_inquiry": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1-score": 0.9090909090909091,
+          "support": 55.0
+        },
+        "urgent_stockout": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 20.0
+        },
+        "accuracy": 0.9076923076923077,
+        "macro avg": {
+          "precision": 0.9533333333333335,
+          "recall": 0.85,
+          "f1-score": 0.8796835348559486,
+          "support": 130.0
+        },
+        "weighted avg": {
+          "precision": 0.9223076923076924,
+          "recall": 0.9076923076923077,
+          "f1-score": 0.8977516736137426,
+          "support": 130.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          10
+        ]
+      ],
+      "warm_median_ms_per_request": 0.43340000047464855,
+      "stored_weights_bytes": 111256,
+      "process_rss_bytes_after_warmup": 154980352,
+      "elapsed_seconds": 0.036738200004037935
+    },
+    "tfidf_svm_sastrawi_balanced": {
+      "macro_f1": 0.8379526977087952,
+      "metrics": {
+        "general_faq": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 14.0
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1-score": 0.5454545454545454,
+          "support": 8.0
+        },
+        "procurement_request": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 33.0
+        },
+        "supplier_inquiry": {
+          "precision": 0.8088235294117647,
+          "recall": 1.0,
+          "f1-score": 0.8943089430894309,
+          "support": 55.0
+        },
+        "urgent_stockout": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 20.0
+        },
+        "accuracy": 0.9,
+        "macro avg": {
+          "precision": 0.9617647058823529,
+          "recall": 0.795,
+          "f1-score": 0.8379526977087952,
+          "support": 130.0
+        },
+        "weighted avg": {
+          "precision": 0.9191176470588235,
+          "recall": 0.9,
+          "f1-score": 0.888850986411962,
+          "support": 130.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          12
+        ]
+      ],
+      "warm_median_ms_per_request": 0.44689999776892364,
+      "stored_weights_bytes": 418915,
+      "process_rss_bytes_after_warmup": 155734016,
+      "elapsed_seconds": 8.870366099996318
+    },
+    "frozen_distilbert_multilingual_logistic_regression": {
+      "macro_f1": 0.7751077536152163,
+      "metrics": {
+        "general_faq": {
+          "precision": 0.7368421052631579,
+          "recall": 1.0,
+          "f1-score": 0.8484848484848485,
+          "support": 14.0
+        },
+        "out_of_scope": {
+          "precision": 0.3,
+          "recall": 0.375,
+          "f1-score": 0.3333333333333333,
+          "support": 8.0
+        },
+        "procurement_request": {
+          "precision": 0.8823529411764706,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.8955223880597015,
+          "support": 33.0
+        },
+        "supplier_inquiry": {
+          "precision": 0.98,
+          "recall": 0.8909090909090909,
+          "f1-score": 0.9333333333333333,
+          "support": 55.0
+        },
+        "urgent_stockout": {
+          "precision": 0.9411764705882353,
+          "recall": 0.8,
+          "f1-score": 0.8648648648648649,
+          "support": 20.0
+        },
+        "accuracy": 0.8615384615384616,
+        "macro avg": {
+          "precision": 0.7680743034055727,
+          "recall": 0.7949999999999999,
+          "f1-score": 0.7751077536152163,
+          "support": 130.0
+        },
+        "weighted avg": {
+          "precision": 0.8812074303405573,
+          "recall": 0.8615384615384616,
+          "f1-score": 0.8671409537081178,
+          "support": 130.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          49,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          16
+        ]
+      ],
+      "warm_median_ms_per_request": 17.209249999723397,
+      "stored_weights_bytes": 538968165,
+      "process_rss_bytes_after_warmup": 946307072,
+      "elapsed_seconds": 19.944787599997653
+    }
+  }
+}

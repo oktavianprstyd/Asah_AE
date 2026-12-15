@@ -1,5 +1,7 @@
 # Tech stack dan status implementasi
 
+Lihat [audit 20 butir master plan, 15 Desember 2026](AUDIT_TECH_STACK_2026-12-15.md) untuk pemeriksaan Express/Joi lokal, provider dan mode RAG aktif, serta gap terbaru.
+
 Audit 12 Desember 2026 pada checkout lokal `Asah_AE`, termasuk perubahan yang belum dikomit. Acuan **[Asah 2026] Checklist Tech Stack**, lembar **Tech Stack - 3 LP**, kolom **Gen AI**, dan master plan A26-CS130, lembar **1. Gen AI (Oktavian)**. ✅ berarti bukti lokal tersedia, 🟡 berarti baru sebagian atau masih perlu konfirmasi integrasi, dan ⬜ berarti belum dikerjakan.
 
 | Lapisan | Rencana di master plan | Terlihat lokal / keputusan kerja |
