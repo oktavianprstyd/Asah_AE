@@ -1,10 +1,15 @@
 # Peta dokumen proyek
 
+Untuk melanjutkan pekerjaan dari checkout baru, gunakan [serah terima penerus](SUCCESSOR.md).
+
 Untuk mengambil alih deployment API dan AE, mulai dari [handoff Full Stack](FULL_STACK_HANDOFF.md). Dokumen ini mencatat perubahan yang sudah aktif di VPS dan pekerjaan yang masih terbuka. Status diperbarui 12 Desember 2026.
 
 | Dokumen | Untuk apa |
 | --- | --- |
 | [FULL_STACK_HANDOFF.md](FULL_STACK_HANDOFF.md) | Pintu masuk tim FE/API/BE, daftar perubahan, kontrak dan urutan rilis |
+| [REQUEST_FS_WIDGET_KERANJANG.md](REQUEST_FS_WIDGET_KERANJANG.md) | Permintaan fitur widget, keranjang dan Telegram untuk tim FS |
+| [UJI_SKENARIO_KERANJANG.md](UJI_SKENARIO_KERANJANG.md) | Hasil uji HTTP lokal dan PostgreSQL untuk keranjang dan Telegram tiruan |
+| [PLAN_TECH_STACK_DATA_SAINS.md](PLAN_TECH_STACK_DATA_SAINS.md) | Audit repo DS dan rencana penutupan Tech Stack Asah |
 | [STAGING_API_VERIFICATION.md](STAGING_API_VERIFICATION.md) | Hasil tes API online, request ID dan backup adapter |
 | [AE_DOCKER_VPS.md](AE_DOCKER_VPS.md) | Container AE aktif, volume, operasi dan rollback |
 | [SUPPLIER_DATABASE_INTEGRATION.md](SUPPLIER_DATABASE_INTEGRATION.md) | Migrasi DB, rating publik, NLP, LLM dan cara impor ulang |

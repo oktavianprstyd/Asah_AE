@@ -6,6 +6,48 @@ from ai_service.interpret import InterpretRequest, interpret
 
 
 class AssistantInterpretTests(unittest.IsolatedAsyncioTestCase):
+    async def test_supplier_acceptance_requires_active_offer(self):
+        model = AsyncMock(return_value=({"action": "cart_apply_supplier_offer", "message": ""}, "deepseek"))
+        request = InterpretRequest(message="ambil pilihan toko yang barusan kamu kasih", routing_mode="actions",
+                                   cart_enabled=True)
+        with patch("ai_service.interpret.llm.generate_json", model):
+            self.assertEqual((await interpret(request)).action, "clarify")
+            result = await interpret(request.model_copy(update={"has_supplier_offer": True}))
+        self.assertEqual(result.action, "cart_apply_supplier_offer")
+        self.assertEqual(result.routing_provider, "deepseek")
+
+    async def test_grouped_fallback_requests_deepseek_and_keeps_item_order(self):
+        model = AsyncMock(return_value=({
+            "action": "cart_add",
+            "cart_items": [
+                {"material": "jintan putih", "quantity": 50, "unit": "g"},
+                {"material": "pala biji", "quantity": 25, "unit": "gr"},
+            ],
+        }, "deepseek"))
+        with patch("ai_service.interpret.llm.generate_json", model):
+            result = await interpret(InterpretRequest(
+                message="beli 50 g jintan putih, 25 gr pala biji", routing_mode="actions",
+                cart_enabled=True, purchase_parts=["50 g jintan putih", "25 gr pala biji"],
+            ))
+        self.assertEqual(model.await_args.kwargs["preferred_provider"], "deepseek")
+        self.assertEqual(result.routing_provider, "deepseek")
+        self.assertEqual([item.material for item in result.cart_items], ["jintan putih", "pala biji"])
+
+    async def test_cart_actions_are_opt_in_and_keep_decimal_quantity(self):
+        model = AsyncMock(return_value=({
+            "action": "cart_add",
+            "cart_item": {"material": "ayam", "quantity": 4.5, "unit": "kg", "supplier": "Daging Ayam Jogja"},
+        }, "test"))
+        request = InterpretRequest(
+            message="beli ayam 4,5 kg dari Daging Ayam Jogja", routing_mode="actions",
+        )
+        with patch("ai_service.interpret.llm.generate_json", model):
+            self.assertEqual((await interpret(request)).action, "clarify")
+            result = await interpret(request.model_copy(update={"cart_enabled": True}))
+        self.assertEqual(result.action, "cart_add")
+        self.assertEqual(result.cart_item.quantity, 4.5)
+        self.assertIn("cart_remove", model.await_args.args[0])
+
     async def test_opening_a_draft_accepts_empty_details(self):
         for message in ("", None):
             model = AsyncMock(return_value=({"action": "draft", "message": message}, "test"))

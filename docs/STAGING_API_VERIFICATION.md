@@ -1,5 +1,20 @@
 # Verifikasi integrasi API dan AE
 
+## Perbaikan chat 13 Desember 2026
+
+API dan AE dibangun ulang dari source VPS yang aktif. Pengujian di container sementara mencakup stok dari DB, permintaan mencatat pembelian, jawaban supplier, pratinjau Telegram, penolakan konfirmasi lintas percakapan, dan penolakan pengulangan setelah eksekusi tiruan. Konfigurasi Telegram produksi terdeteksi. Tes produksi berhenti di pratinjau.
+
+| Uji HTTPS setelah deploy | Hasil |
+| --- | --- |
+| Health | HTTP 200 |
+| Stok kambing | Jawaban cocok dengan API Barang. Request ID 60b34d68-8886-4431-b17d-6b42675ce476 |
+| Pencatatan ayam | `manual_entry_required`. Request ID 4141cce8-d2bd-4926-9fff-02a3e887fc7f |
+| Supplier ayam | Jawaban berisi kandidat terformat dan sumber. Request ID 2a325949-0206-46ec-b612-71411dd8e94a |
+| Telegram | Pratinjau dengan kode konfirmasi. Request ID ee44c305-f7aa-4f4f-a90b-2a491b740343 |
+| Kode Telegram di percakapan lain | Tetap memerlukan konfirmasi yang sah. Request ID 92a4297a-8cad-4131-9ed2-49e1221796a1 |
+
+API menggunakan image `sha256:17328cfdac51fb701e8b2c547a78a22b11f132de10a78827d8b2489277e486752`. AE menggunakan image `sha256:7dd37858a1ff6e74a8fc99a896d39a8f9981c03b601d87d596e3c99544b4f1a0e`. Rilis ini memakai schema PostgreSQL yang sudah ada. Backup source berada di `/var/backups/sultaf-chat-polish-20261213`. Image rollback bertag `sultaf-api:before-chat-polish-20261213` dan `sultaf-ae:before-chat-polish-20261213`. Retag ke image yang dipakai Compose dan jalankan `up -d --no-build` bila rollback diperlukan. Rendering widget dan pengiriman ke grup sungguhan masih menunggu uji penerimaan.
+
 AE kemudian dimigrasikan ke container `sultaf-ae-ae-1`. Stok, draft DeepSeek, dan forecast berhasil diuji ulang lewat API publik. [Bukti migrasi Docker](AE_DOCKER_VPS.md).
 
 ## Hasil setelah pemasangan adapter

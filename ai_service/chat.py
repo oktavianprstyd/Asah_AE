@@ -376,8 +376,10 @@ def draft_chat_response(draft_request: GenerateRequest, draft: GenerateResponse,
         quick_actions.append(QuickAction(**actions.propose(
             actions.KIND_TELEGRAM_SUMMARY, "Kirim permintaan beli ke grup staf",
             {"text": purchase_message(draft_request, draft)})))
+    recipe_ids = dict.fromkeys(item.source_recipe_id for item in draft.draft_items if item.source_recipe_id)
+    sources = [Source(source_id=f"resep:{recipe_id}", score=1.0) for recipe_id in recipe_ids] if data_label == "synthetic_demo" else []
     return ChatResponse(outcome=draft.outcome, intent=intent,
-                        answer=answer or draft_summary(draft_request, draft), sources=[], draft=draft,
+                        answer=answer or draft_summary(draft_request, draft), sources=sources, draft=draft,
                         draft_display_items=display,
                         generation_mode=draft.generation_mode, data_label=data_label,
                         quick_actions=quick_actions)

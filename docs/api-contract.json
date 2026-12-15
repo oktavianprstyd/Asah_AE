@@ -1,600 +1,256 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.0",
   "info": {
-    "title": "Sultaf Gen AI Service API",
-    "version": "0.7.0",
-    "description": "Usulan kontrak FastAPI milik Oktavian untuk Express, disusun dari Tech Stack Master Plan A26-CS130. Perlu persetujuan Gurat sebelum final. Layanan ini tidak menyimpan transaksi pengadaan."
+    "title": "Sultaf Gen AI Service",
+    "version": "0.12.0"
   },
-  "servers": [
-    {
-      "url": "http://localhost:8000",
-      "description": "FastAPI lokal; URL deploy diatur lewat GENAI_SERVICE_URL."
-    }
-  ],
-  "security": [
-    {
-      "ServiceToken": []
-    }
-  ],
   "paths": {
     "/api/v1/procurement/generate": {
       "post": {
-        "operationId": "generateProcurementDraft",
-        "summary": "Ubah kebutuhan koki menjadi draft belanja terstruktur",
-        "description": "Express mengirim snapshot katalog, resep terkurasi DS, dan penawaran supplier. AI tidak boleh mengarang ID, gramasi resep, harga, atau toko. Koki meninjau draft sebelum Express menyimpan permintaan. Maksimum 15 detik; UI menyediakan input manual saat gagal.",
-        "tags": [
-          "Procurement"
-        ],
+        "summary": "Generate",
+        "operationId": "generate_api_v1_procurement_generate_post",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/GenerateRequest"
-              },
-              "example": {
-                "message": "Siapkan bahan Nasi Mandhi untuk 20 porsi besok",
-                "catalog": [
-                  {
-                    "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
-                    "nama_bahan": "Kapulaga",
-                    "satuan": "g",
-                    "spesifikasi": "Kapulaga hijau utuh"
-                  }
-                ],
-                "recipes": [
-                  {
-                    "recipe_id": "nasi-mandhi",
-                    "menu_name": "Nasi Mandhi",
-                    "base_portions": 10,
-                    "ingredients": [
-                      {
-                        "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
-                        "quantity": 25,
-                        "unit": "g"
-                      }
-                    ]
-                  }
-                ],
-                "supplier_offers": [
-                  {
-                    "id_toko": "a5ddaaae-d284-4dfd-8c07-3086b7df55fb",
-                    "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
-                    "nama_toko": "Toko Rempah A",
-                    "unit": "g",
-                    "price_per_unit_idr": 300,
-                    "available": true
-                  }
-                ]
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Draft atau alasan klarifikasi; bukan transaksi tersimpan.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GenerateResponse"
-                },
-                "example": {
-                  "outcome": "draft_ready",
-                  "intent": "procurement_request",
-                  "assistant_message": "Tinjau bahan, jumlah, toko, dan biaya sebelum mengirim.",
-                  "draft_items": [
-                    {
-                      "id_bahan": "6d6f6a76-82aa-4f0b-a035-b2585920b243",
-                      "quantity": 50,
-                      "unit": "g",
-                      "id_toko": "a5ddaaae-d284-4dfd-8c07-3086b7df55fb",
-                      "estimated_cost_idr": 15000,
-                      "source_recipe_id": "nasi-mandhi",
-                      "note": ""
-                    }
-                  ],
-                  "unmatched_mentions": [],
-                  "source_catalog_ids": [
-                    "6d6f6a76-82aa-4f0b-a035-b2585920b243"
-                  ],
-                  "total_estimated_cost_idr": 15000,
-                  "generation_mode": "gemini"
                 }
               }
             }
           },
           "401": {
-            "$ref": "#/components/responses/Unauthorized"
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
-            "$ref": "#/components/responses/ValidationError"
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "503": {
-            "$ref": "#/components/responses/Unavailable"
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "504": {
-            "$ref": "#/components/responses/Timeout"
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
-            "$ref": "#/components/responses/RateLimited"
+            "description": "Kuota AI dibatasi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/api/v1/intent/route": {
       "post": {
-        "operationId": "routeIntent",
-        "summary": "Klasifikasikan empat intent dan tandai pesan di luar konteks",
-        "description": "Empat label sesuai Tech Stack Master Plan. Untuk pesan di luar konteks, in_scope=false dan intent=null.",
-        "tags": [
-          "Intent"
-        ],
+        "summary": "Route Intent",
+        "operationId": "route_intent_api_v1_intent_route_post",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/TextRequest"
-              },
-              "example": {
-                "message": "Kapulaga habis di dapur"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Intent berhasil diklasifikasikan.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/IntentResponse"
-                },
-                "example": {
-                  "in_scope": true,
-                  "intent": "urgent_stockout",
-                  "confidence": 0.91
                 }
               }
             }
           },
           "401": {
-            "$ref": "#/components/responses/Unauthorized"
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
-            "$ref": "#/components/responses/ValidationError"
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "503": {
-            "$ref": "#/components/responses/Unavailable"
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "504": {
-            "$ref": "#/components/responses/Timeout"
-          }
-        }
-      }
-    },
-    "/api/v1/sentiment/analyze": {
-      "post": {
-        "operationId": "analyzeSentiment",
-        "summary": "Analisis sentimen ulasan bahan atau menu",
-        "description": "Model dua kelas (TF-IDF + Logistic Regression) dari ulasan sintetis. 503 bila artefak belum ada.",
-        "tags": [
-          "Sentiment"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TextRequest"
-              },
-              "example": {
-                "message": "Aroma kapulaga dari supplier ini bagus"
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "Intent berhasil diklasifikasikan.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SentimentResponse"
-                },
-                "example": {
-                  "label": "positive",
-                  "confidence": 0.86
-                }
-              }
-            }
-          },
-          "401": {
-            "$ref": "#/components/responses/Unauthorized"
-          },
-          "422": {
-            "$ref": "#/components/responses/ValidationError"
-          },
-          "503": {
-            "$ref": "#/components/responses/Unavailable",
-            "description": "Artefak model sentimen belum tersedia"
-          },
-          "504": {
-            "$ref": "#/components/responses/Timeout"
+        "security": [
+          {
+            "APIKeyHeader": []
           }
-        }
+        ]
       }
     },
     "/api/v1/knowledge/search": {
       "post": {
-        "operationId": "searchKnowledge",
-        "summary": "Cari sumber dataset sintetis dan dokumen knowledge draft dengan BM25 + Chroma",
-        "tags": [
-          "Knowledge"
-        ],
+        "summary": "Search Knowledge",
+        "operationId": "search_knowledge_api_v1_knowledge_search_post",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/KnowledgeSearchRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Hasil retrieval dengan source ID; belum menghasilkan jawaban RAG.",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "results",
-                    "data_label"
-                  ],
-                  "properties": {
-                    "results": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "required": [
-                          "source_id",
-                          "source_type",
-                          "content",
-                          "score"
-                        ],
-                        "properties": {
-                          "source_id": {
-                            "type": "string"
-                          },
-                          "source_type": {
-                            "type": "string",
-                            "enum": [
-                              "catalog",
-                              "recipe",
-                              "supplier",
-                              "knowledge"
-                            ]
-                          },
-                          "content": {
-                            "type": "string"
-                          },
-                          "score": {
-                            "type": "number"
-                          },
-                          "category": {
-                            "type": "string"
-                          },
-                          "status": {
-                            "type": "string",
-                            "enum": [
-                              "draft",
-                              "approved",
-                              "synthetic"
-                            ]
-                          }
-                        }
-                      }
-                    },
-                    "data_label": {
-                      "type": "string"
-                    }
-                  }
+                  "$ref": "#/components/schemas/SearchResponse"
                 }
               }
             }
           },
           "401": {
-            "description": "Token tidak valid"
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
-            "description": "Request tidak valid"
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "503": {
-            "description": "Layanan tidak tersedia"
-          }
-        }
-      }
-    },
-    "/api/v1/chat/respond": {
-      "post": {
-        "operationId": "respondToChat",
-        "summary": "Router chat untuk draft belanja dan jawaban berbasis sumber",
-        "description": "Express memanggil endpoint ini. Untuk demo sintetis tanpa context, AE_USE_SYNTHETIC_DEMO=1 harus diaktifkan secara eksplisit. Jawaban sumber merujuk source_id; tugas/pembelian tetap perlu konfirmasi manusia. data_label membedakan data demo dan context caller.",
-        "tags": [
-          "Chat"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChatRequest"
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "Hasil chat, draft opsional, dan source IDs",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChatResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-Request-ID": {
-                "description": "Korelasi respons dengan audit log AE",
-                "schema": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Request tidak valid"
-          },
-          "503": {
-            "description": "Layanan tidak tersedia"
-          }
-        }
-      }
-    },
-    "/api/v1/chat/logs": {
-      "get": {
-        "operationId": "getChatLogs",
-        "summary": "Baca metadata audit chat terbaru",
-        "description": "Hanya untuk backend dengan X-Service-Token. Tidak menyimpan pesan, jawaban, atau kredensial. Jangan panggil langsung dari browser FE.",
-        "tags": [
-          "Chat"
-        ],
-        "parameters": [
+        "security": [
           {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20
-            }
+            "APIKeyHeader": []
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Log metadata terbaru",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChatLogsResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Limit tidak valid"
-          },
-          "503": {
-            "description": "Penyimpanan audit tidak tersedia"
-          }
-        }
-      }
-    },
-    "/api/v1/chat/misses": {
-      "get": {
-        "operationId": "getChatMisses",
-        "summary": "Baca jawaban yang perlu ditinjau",
-        "description": "Mencatat klarifikasi, jawaban di luar konteks, dan fallback. Teks pesan hanya disimpan bila GENAI_MISS_LOG_TEXT=1 atau AE_USE_SYNTHETIC_DEMO=1.",
-        "tags": [
-          "Chat"
-        ],
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Daftar miss terbaru",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChatMissesResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Limit tidak valid"
-          },
-          "503": {
-            "description": "Penyimpanan audit tidak tersedia"
-          }
-        }
-      }
-    },
-    "/api/v1/supplier/assess": {
-      "post": {
-        "operationId": "assessSuppliers",
-        "summary": "Skor aspek supplier berbobot",
-        "description": "Skor dihitung lokal dari ulasan sintetis; Gemini hanya menulis narasi dan angka yang tidak ada di payload ditolak. Bobot aspek dapat diatur caller.",
-        "tags": [
-          "Supplier"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SupplierAssessRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Peringkat supplier dan narasi",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SupplierAssessResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Bobot atau parameter tidak valid"
-          },
-          "503": {
-            "description": "Data ulasan belum tersedia"
-          }
-        }
-      }
-    },
-    "/api/v1/supplier/recommend": {
-      "post": {
-        "operationId": "recommendSuppliers",
-        "summary": "Rekomendasi cepat supplier untuk satu bahan",
-        "description": "Menggabungkan harga penawaran valid dan skor aspek supplier. Angka dihitung lokal; keputusan pembelian tetap milik manusia.",
-        "tags": [
-          "Supplier"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SupplierRecommendRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Opsi supplier terurut",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SupplierRecommendResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Parameter tidak valid"
-          }
-        }
-      }
-    },
-    "/api/v1/actions/execute": {
-      "post": {
-        "operationId": "executeQuickAction",
-        "summary": "Jalankan quick action setelah konfirmasi",
-        "description": "Aksi dari quick_actions pada respons chat. confirmed=false ditolak; tiket sekali pakai dan kedaluwarsa. Tanpa kredensial Telegram, pengiriman hanya mock dengan preview.",
-        "tags": [
-          "Chat"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ActionExecuteRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Hasil eksekusi aksi",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ActionResult"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Aksi tidak valid, kedaluwarsa, atau belum dikonfirmasi"
-          },
-          "429": {
-            "description": "Kuota permintaan dibatasi"
-          }
-        }
+        ]
       }
     },
     "/api/v1/assistant/interpret": {
       "post": {
-        "operationId": "interpretAssistantMessage",
-        "summary": "Tulis ulang permintaan chat yang belum tertangani",
-        "tags": [
-          "Chat"
-        ],
+        "summary": "Interpret Assistant Message",
+        "operationId": "interpret_assistant_message_api_v1_assistant_interpret_post",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/InterpretRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Rute yang disarankan dan pertanyaan mandiri",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -604,40 +260,70 @@
             }
           },
           "401": {
-            "description": "Token tidak valid"
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
-            "description": "Request tidak valid"
-          },
-          "429": {
-            "description": "Kuota permintaan dibatasi"
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "503": {
-            "description": "Token layanan belum dikonfigurasi"
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/api/v1/assistant/knowledge": {
       "post": {
-        "operationId": "answerAssistantKnowledge",
-        "summary": "Jawaban RAG dari katalog, resep, atau panduan",
-        "tags": [
-          "Chat"
-        ],
+        "summary": "Answer Assistant Knowledge",
+        "operationId": "answer_assistant_knowledge_api_v1_assistant_knowledge_post",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/KnowledgeSearchRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Jawaban dengan sumber atau penjelasan bahwa sumber tidak ditemukan",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
@@ -647,59 +333,51 @@
             }
           },
           "401": {
-            "description": "Token tidak valid"
-          },
-          "422": {
-            "description": "Request atau jenis sumber tidak valid"
-          },
-          "429": {
-            "description": "Kuota permintaan dibatasi"
-          },
-          "503": {
-            "description": "Token layanan belum dikonfigurasi"
-          }
-        }
-      }
-    },
-    "/api/v1/assistant/turn": {
-      "post": {
-        "operationId": "assistantTurn",
-        "summary": "Satu giliran percakapan + state asisten",
-        "description": "State sesi (menu, porsi, tahap) disimpan di memori AE; Express tetap pemilik riwayat permanen. Jawaban memuat ringkasan konteks dan saran langkah berikutnya.",
-        "tags": [
-          "Chat"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "": "#/components/schemas/ChatRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Respons chat beserta state sesi",
+            "description": "Token layanan tidak valid.",
             "content": {
               "application/json": {
                 "schema": {
-                  "": "#/components/schemas/AssistantTurnResponse"
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           },
-          "401": {
-            "description": "Token tidak valid"
-          },
           "422": {
-            "description": "Request tidak valid"
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
-          "429": {
-            "description": "Kuota permintaan dibatasi"
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/api/v1/restaurant/menu": {
@@ -770,50 +448,753 @@
         },
         "security": [
           {
-            "ServiceToken": []
+            "APIKeyHeader": []
           }
         ]
       }
     },
     "/api/v1/stock/forecast": {
       "post": {
-        "operationId": "forecastStock",
-        "summary": "Proyeksi stok dan rekomendasi beli",
-        "description": "Model outflow dari histori sintetis; membandingkan moving average vs regresi linier dengan split waktu. Proyeksi mengasumsikan tanpa restock.",
-        "tags": [
-          "Inventory"
-        ],
+        "summary": "Stock Forecast",
+        "description": "Proyeksi stok dari histori sintetis: outflow model, days-to-empty, rekomendasi beli.",
+        "operationId": "stock_forecast_api_v1_stock_forecast_post",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/StockForecastRequest"
+                "$ref": "#/components/schemas/StockForecastRequest"
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
-            "description": "Proyeksi per bahan",
+            "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "": "#/components/schemas/StockForecastResponse"
+                  "$ref": "#/components/schemas/StockForecastResponse"
                 }
               }
             }
           },
           "401": {
-            "description": "Token tidak valid"
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
-            "description": "Parameter tidak valid"
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "503": {
-            "description": "Histori stok belum tersedia"
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/actions/telegram/preview": {
+      "post": {
+        "summary": "Propose Telegram",
+        "operationId": "propose_telegram_api_v1_actions_telegram_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelegramPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelegramPreviewResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/actions/execute": {
+      "post": {
+        "summary": "Execute Action",
+        "description": "Run a proposed quick action. A human confirmation is mandatory.",
+        "operationId": "execute_action_api_v1_actions_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionExecuteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/supplier/assess": {
+      "post": {
+        "summary": "Supplier Assess",
+        "description": "Weighted aspect scores per supplier; numbers local, prose from Gemini or template.",
+        "operationId": "supplier_assess_api_v1_supplier_assess_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierAssessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierAssessResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/supplier/recommend": {
+      "post": {
+        "summary": "Supplier Recommend",
+        "description": "Quick recommendation: price plus supplier aspect score for one material.",
+        "operationId": "supplier_recommend_api_v1_supplier_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierRecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierRecommendResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/chat/respond": {
+      "post": {
+        "summary": "Handle Chat",
+        "operationId": "handle_chat_api_v1_chat_respond_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assistant/turn": {
+      "post": {
+        "summary": "Assistant Turn",
+        "description": "One conversation turn that also returns the assistant state (menu, porsi, tahap).",
+        "operationId": "assistant_turn_api_v1_assistant_turn_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantTurnResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/chat/logs": {
+      "get": {
+        "summary": "Chat Logs",
+        "operationId": "chat_logs_api_v1_chat_logs_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatLogsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
+      }
+    },
+    "/api/v1/chat/misses": {
+      "get": {
+        "summary": "Chat Misses",
+        "description": "Answers worth reviewing: clarification, out-of-scope, or fallback.",
+        "operationId": "chat_misses_api_v1_chat_misses_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMissesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sentiment/analyze": {
+      "post": {
+        "summary": "Analyze Sentiment",
+        "operationId": "analyze_sentiment_api_v1_sentiment_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentimentResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token layanan tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request tidak valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model atau layanan belum tersedia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Layanan AI melewati batas waktu.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
     "/api/v1/supplier/grounded": {
@@ -859,15 +1240,1503 @@
     }
   },
   "components": {
-    "securitySchemes": {
-      "ServiceToken": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-Service-Token",
-        "description": "Rahasia server-to-server dari environment; tidak dikirim browser."
-      }
-    },
     "schemas": {
+      "ActionExecuteRequest": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "title": "Action Id"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action_id"
+        ],
+        "title": "ActionExecuteRequest"
+      },
+      "ActionResult": {
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "title": "Action Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "mocked",
+              "failed",
+              "completed"
+            ],
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action_id",
+          "kind",
+          "status",
+          "detail"
+        ],
+        "title": "ActionResult"
+      },
+      "AspectBreakdown": {
+        "properties": {
+          "mentions": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Mentions"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Score"
+          },
+          "weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight"
+          },
+          "weighted": {
+            "type": "number",
+            "title": "Weighted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mentions",
+          "score",
+          "weight",
+          "weighted"
+        ],
+        "title": "AspectBreakdown"
+      },
+      "AssistantTurnResponse": {
+        "properties": {
+          "response": {
+            "$ref": "#/components/schemas/ChatResponse"
+          },
+          "state": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "State"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "response"
+        ],
+        "title": "AssistantTurnResponse"
+      },
+      "CartIntent": {
+        "properties": {
+          "material": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Material"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 999999999.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "supplier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "material"
+        ],
+        "title": "CartIntent"
+      },
+      "CatalogItem": {
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id Bahan"
+          },
+          "nama_bahan": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Nama Bahan"
+          },
+          "satuan": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Satuan"
+          },
+          "spesifikasi": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Spesifikasi",
+            "default": ""
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Aliases"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_bahan",
+          "nama_bahan",
+          "satuan"
+        ],
+        "title": "CatalogItem"
+      },
+      "ChatLogEntry": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          },
+          "generation_mode": {
+            "type": "string",
+            "title": "Generation Mode"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids"
+          },
+          "draft_item_count": {
+            "type": "integer",
+            "title": "Draft Item Count"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms"
+          },
+          "http_status": {
+            "type": "integer",
+            "title": "Http Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "created_at",
+          "intent",
+          "outcome",
+          "generation_mode",
+          "source_ids",
+          "draft_item_count",
+          "latency_ms",
+          "http_status"
+        ],
+        "title": "ChatLogEntry"
+      },
+      "ChatLogsResponse": {
+        "properties": {
+          "logs": {
+            "items": {
+              "$ref": "#/components/schemas/ChatLogEntry"
+            },
+            "type": "array",
+            "title": "Logs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "logs"
+        ],
+        "title": "ChatLogsResponse"
+      },
+      "ChatMissEntry": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          },
+          "generation_mode": {
+            "type": "string",
+            "title": "Generation Mode"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "message_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Text"
+          },
+          "message_chars": {
+            "type": "integer",
+            "title": "Message Chars"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "created_at",
+          "intent",
+          "outcome",
+          "generation_mode",
+          "reason",
+          "message_text",
+          "message_chars"
+        ],
+        "title": "ChatMissEntry"
+      },
+      "ChatMissesResponse": {
+        "properties": {
+          "misses": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMissEntry"
+            },
+            "type": "array",
+            "title": "Misses"
+          },
+          "text_capture": {
+            "type": "boolean",
+            "title": "Text Capture"
+          }
+        },
+        "type": "object",
+        "required": [
+          "misses",
+          "text_capture"
+        ],
+        "title": "ChatMissesResponse"
+      },
+      "ChatRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "catalog": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Catalog"
+          },
+          "recipes": {
+            "items": {
+              "$ref": "#/components/schemas/Recipe"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Recipes"
+          },
+          "supplier_offers": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierOffer"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Supplier Offers"
+          },
+          "has_active_draft": {
+            "type": "boolean",
+            "title": "Has Active Draft",
+            "default": false
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GenerateResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draft_display_items": {
+            "items": {
+              "$ref": "#/components/schemas/DraftDisplayItem"
+            },
+            "type": "array",
+            "title": "Draft Display Items"
+          },
+          "generation_mode": {
+            "type": "string",
+            "title": "Generation Mode"
+          },
+          "data_label": {
+            "type": "string",
+            "title": "Data Label",
+            "default": "none"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "quick_actions": {
+            "items": {
+              "$ref": "#/components/schemas/QuickAction"
+            },
+            "type": "array",
+            "title": "Quick Actions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "outcome",
+          "intent",
+          "answer",
+          "sources",
+          "generation_mode"
+        ],
+        "title": "ChatResponse"
+      },
+      "DraftDisplayItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "supplier_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Name"
+          },
+          "estimated_cost_idr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost Idr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "quantity",
+          "unit",
+          "supplier_name",
+          "estimated_cost_idr"
+        ],
+        "title": "DraftDisplayItem"
+      },
+      "DraftItem": {
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id Bahan"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "id_toko": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Toko"
+          },
+          "estimated_cost_idr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Cost Idr"
+          },
+          "source_recipe_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Recipe Id"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_bahan",
+          "quantity",
+          "unit",
+          "id_toko",
+          "estimated_cost_idr",
+          "source_recipe_id",
+          "note"
+        ],
+        "title": "DraftItem"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "UNAUTHORIZED",
+              "VALIDATION_ERROR",
+              "RATE_LIMITED",
+              "SERVICE_UNAVAILABLE",
+              "TIMEOUT"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GenerateRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "catalog": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Catalog"
+          },
+          "recipes": {
+            "items": {
+              "$ref": "#/components/schemas/Recipe"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Recipes"
+          },
+          "supplier_offers": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierOffer"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Supplier Offers"
+          },
+          "confirmed_quantities_only": {
+            "type": "boolean",
+            "title": "Confirmed Quantities Only",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message",
+          "catalog"
+        ],
+        "title": "GenerateRequest"
+      },
+      "GenerateResponse": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "draft_ready",
+              "needs_clarification",
+              "answered",
+              "out_of_scope"
+            ],
+            "title": "Outcome"
+          },
+          "generation_mode": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "deepseek",
+              "deterministic_fallback"
+            ],
+            "title": "Generation Mode"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "procurement_request",
+                  "supplier_inquiry",
+                  "urgent_stockout",
+                  "general_faq",
+                  "inventory_status"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "assistant_message": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Assistant Message"
+          },
+          "draft_items": {
+            "items": {
+              "$ref": "#/components/schemas/DraftItem"
+            },
+            "type": "array",
+            "title": "Draft Items"
+          },
+          "unmatched_mentions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unmatched Mentions"
+          },
+          "source_catalog_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Source Catalog Ids"
+          },
+          "total_estimated_cost_idr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Estimated Cost Idr"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "outcome",
+          "generation_mode",
+          "intent",
+          "assistant_message",
+          "draft_items",
+          "unmatched_mentions",
+          "source_catalog_ids",
+          "total_estimated_cost_idr"
+        ],
+        "title": "GenerateResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntentResponse": {
+        "properties": {
+          "in_scope": {
+            "type": "boolean",
+            "title": "In Scope"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "procurement_request",
+                  "supplier_inquiry",
+                  "urgent_stockout",
+                  "general_faq",
+                  "inventory_status"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "in_scope",
+          "intent",
+          "confidence"
+        ],
+        "title": "IntentResponse"
+      },
+      "InterpretRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "recent_requests": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Recent Requests"
+          },
+          "previous_assistant_reply": {
+            "type": "string",
+            "maxLength": 1200,
+            "title": "Previous Assistant Reply",
+            "default": ""
+          },
+          "previous_action": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Previous Action",
+            "default": ""
+          },
+          "forecast_materials": {
+            "items": {
+              "type": "string",
+              "maxLength": 150,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Forecast Materials"
+          },
+          "routing_mode": {
+            "type": "string",
+            "enum": [
+              "legacy",
+              "actions"
+            ],
+            "title": "Routing Mode",
+            "default": "legacy"
+          },
+          "public_supplier_directory": {
+            "type": "boolean",
+            "title": "Public Supplier Directory",
+            "default": false
+          },
+          "cart_enabled": {
+            "type": "boolean",
+            "title": "Cart Enabled",
+            "default": false
+          },
+          "has_recipe_draft": {
+            "type": "boolean",
+            "title": "Has Recipe Draft",
+            "default": false
+          },
+          "has_supplier_offer": {
+            "type": "boolean",
+            "title": "Has Supplier Offer",
+            "default": false
+          },
+          "purchase_parts": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Purchase Parts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "InterpretRequest"
+      },
+      "Interpretation": {
+        "properties": {
+          "route": {
+            "type": "string",
+            "enum": [
+              "database",
+              "purchase",
+              "knowledge",
+              "clarify",
+              "out_of_scope",
+              "unavailable"
+            ],
+            "title": "Route"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Message",
+            "default": ""
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "catalog",
+                  "available",
+                  "empty",
+                  "low",
+                  "stock",
+                  "menu_impact",
+                  "menu_list",
+                  "supplier",
+                  "orders",
+                  "incoming",
+                  "usage",
+                  "draft",
+                  "knowledge",
+                  "forecast",
+                  "menu_sales",
+                  "greeting",
+                  "telegram",
+                  "clarify",
+                  "out_of_scope",
+                  "unavailable",
+                  "cart_add",
+                  "cart_remove",
+                  "cart_update",
+                  "cart_show",
+                  "cart_telegram",
+                  "cart_apply_supplier_offer",
+                  "cart_import_recipe",
+                  "cart_submit_request"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "source_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "catalog",
+                  "recipe",
+                  "supplier",
+                  "knowledge"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Type"
+          },
+          "cart_item": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CartIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cart_items": {
+            "items": {
+              "$ref": "#/components/schemas/CartIntent"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Cart Items"
+          },
+          "routing_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "llm",
+                  "intent_classifier"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routing Source"
+          },
+          "routing_provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "deepseek",
+                  "gemini"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routing Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "route"
+        ],
+        "title": "Interpretation"
+      },
+      "KnowledgeSearchRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "source_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "catalog",
+                  "recipe",
+                  "supplier",
+                  "knowledge"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Type"
+          },
+          "source_kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "catalog",
+                  "recipe",
+                  "shop",
+                  "offer",
+                  "knowledge"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Kind"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "id_bahan": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Bahan"
+          },
+          "id_toko": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Toko"
+          },
+          "available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "approved",
+                  "synthetic",
+                  "public"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "KnowledgeSearchRequest"
+      },
+      "MenuEvidence": {
+        "properties": {
+          "menu_id": {
+            "type": "string",
+            "title": "Menu Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "tenant_catalog",
+              "public_reference"
+            ],
+            "title": "Basis"
+          },
+          "menu_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2083,
+                "minLength": 1,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Menu Source"
+          },
+          "recipe_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2083,
+                "minLength": 1,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipe Source"
+          },
+          "has_recipe": {
+            "type": "boolean",
+            "title": "Has Recipe"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "menu_id",
+          "name",
+          "basis",
+          "menu_source",
+          "recipe_source",
+          "has_recipe"
+        ],
+        "title": "MenuEvidence"
+      },
+      "QuickAction": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "telegram_summary",
+              "supplier_assess",
+              "supplier_recommend"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "requires_confirmation": {
+            "type": "boolean",
+            "title": "Requires Confirmation",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label"
+        ],
+        "title": "QuickAction"
+      },
+      "Recipe": {
+        "properties": {
+          "recipe_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Recipe Id"
+          },
+          "menu_name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Menu Name"
+          },
+          "base_portions": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Base Portions"
+          },
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/RecipeIngredient"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Ingredients"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "recipe_id",
+          "menu_name",
+          "base_portions",
+          "ingredients"
+        ],
+        "title": "Recipe"
+      },
+      "RecipeIngredient": {
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id Bahan"
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Quantity"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Unit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_bahan",
+          "quantity",
+          "unit"
+        ],
+        "title": "RecipeIngredient"
+      },
+      "RestaurantMenu": {
+        "properties": {
+          "menu_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Menu Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "tenant_catalog",
+              "public_reference"
+            ],
+            "title": "Basis",
+            "default": "tenant_catalog"
+          },
+          "menu_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2083,
+                "minLength": 1,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Menu Source"
+          },
+          "recipe_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2083,
+                "minLength": 1,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipe Source"
+          },
+          "base_portions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Portions"
+          },
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/RecipeIngredient"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Ingredients"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "menu_id",
+          "name"
+        ],
+        "title": "RestaurantMenu"
+      },
       "RestaurantMenuRequest": {
         "properties": {
           "restaurant_id": {
@@ -1019,272 +2888,33 @@
         ],
         "title": "RestaurantMenuResponse"
       },
-      "RestaurantMenu": {
+      "SearchResponse": {
         "properties": {
-          "menu_id": {
-            "type": "string",
-            "maxLength": 100,
-            "minLength": 1,
-            "title": "Menu Id"
-          },
-          "name": {
-            "type": "string",
-            "maxLength": 150,
-            "minLength": 1,
-            "title": "Name"
-          },
-          "basis": {
-            "type": "string",
-            "enum": [
-              "tenant_catalog",
-              "public_reference"
-            ],
-            "title": "Basis",
-            "default": "tenant_catalog"
-          },
-          "menu_source": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2083,
-                "minLength": 1,
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Menu Source"
-          },
-          "recipe_source": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2083,
-                "minLength": 1,
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Recipe Source"
-          },
-          "base_portions": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 10000.0,
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Base Portions"
-          },
-          "ingredients": {
+          "results": {
             "items": {
-              "$ref": "#/components/schemas/RecipeIngredient"
+              "$ref": "#/components/schemas/SearchResult"
             },
             "type": "array",
-            "maxItems": 100,
-            "title": "Ingredients"
+            "title": "Results"
+          },
+          "data_label": {
+            "type": "string",
+            "title": "Data Label",
+            "default": "synthetic_demo"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "menu_id",
-          "name"
+          "results"
         ],
-        "title": "RestaurantMenu"
+        "title": "SearchResponse"
       },
-      "MenuEvidence": {
+      "SearchResult": {
         "properties": {
-          "menu_id": {
+          "source_id": {
             "type": "string",
-            "title": "Menu Id"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "basis": {
-            "type": "string",
-            "enum": [
-              "tenant_catalog",
-              "public_reference"
-            ],
-            "title": "Basis"
-          },
-          "menu_source": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2083,
-                "minLength": 1,
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Menu Source"
-          },
-          "recipe_source": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2083,
-                "minLength": 1,
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Recipe Source"
-          },
-          "has_recipe": {
-            "type": "boolean",
-            "title": "Has Recipe"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "menu_id",
-          "name",
-          "basis",
-          "menu_source",
-          "recipe_source",
-          "has_recipe"
-        ],
-        "title": "MenuEvidence"
-      },
-      "TextRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "message"
-        ],
-        "properties": {
-          "message": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2000,
-            "description": "Trim spasi; tolak pesan kosong dengan 422."
-          }
-        }
-      },
-      "InterpretRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "message"
-        ],
-        "properties": {
-          "message": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2000
-          },
-          "routing_mode": {
-            "type": "string",
-            "enum": [
-              "legacy",
-              "actions"
-            ],
-            "default": "legacy"
-          },
-          "public_supplier_directory": {
-            "type": "boolean",
-            "default": false
-          },
-          "recent_requests": {
-            "type": "array",
-            "maxItems": 6,
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 500
-            }
-          }
-        }
-      },
-      "Interpretation": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "route"
-        ],
-        "properties": {
-          "route": {
-            "type": "string",
-            "enum": [
-              "database",
-              "purchase",
-              "knowledge",
-              "clarify",
-              "out_of_scope",
-              "unavailable"
-            ]
-          },
-          "message": {
-            "type": "string",
-            "maxLength": 1000,
-            "default": ""
-          },
-          "action": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "catalog",
-              "available",
-              "empty",
-              "low",
-              "stock",
-              "menu_impact",
-              "menu_list",
-              "supplier",
-              "orders",
-              "incoming",
-              "usage",
-              "draft",
-              "knowledge",
-              "forecast",
-              "menu_sales",
-              "greeting",
-              "telegram",
-              "clarify",
-              "out_of_scope",
-              "unavailable"
-            ]
-          },
-          "source_type": {
-            "type": "string",
-            "nullable": true,
-            "enum": [
-              "catalog",
-              "recipe",
-              "knowledge",
-              "supplier"
-            ]
-          }
-        }
-      },
-      "KnowledgeSearchRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "message"
-        ],
-        "properties": {
-          "message": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2000
+            "title": "Source Id"
           },
           "source_type": {
             "type": "string",
@@ -1293,1103 +2923,170 @@
               "recipe",
               "supplier",
               "knowledge"
-            ]
+            ],
+            "title": "Source Type"
           },
-          "source_kind": {
+          "content": {
             "type": "string",
-            "enum": [
-              "catalog",
-              "recipe",
-              "shop",
-              "offer",
-              "knowledge"
-            ]
+            "title": "Content"
           },
-          "id_bahan": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{1,64}$"
-          },
-          "id_toko": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{1,64}$"
-          },
-          "region": {
-            "type": "string",
-            "maxLength": 80
-          },
-          "available": {
-            "type": "boolean",
-            "description": "Status ketersediaan yang diamati pada penawaran simulasi."
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
           },
           "category": {
             "type": "string",
-            "maxLength": 50
+            "title": "Category",
+            "default": ""
           },
           "status": {
             "type": "string",
-            "enum": [
-              "draft",
-              "approved",
-              "synthetic",
-              "public"
-            ]
+            "title": "Status",
+            "default": "synthetic"
           }
-        }
-      },
-      "CatalogItem": {
-        "type": "object",
+        },
         "additionalProperties": false,
-        "required": [
-          "id_bahan",
-          "nama_bahan",
-          "satuan"
-        ],
-        "properties": {
-          "id_bahan": {
-            "type": "string",
-            "format": "uuid",
-            "description": "bahan_baku.id_bahan"
-          },
-          "nama_bahan": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100
-          },
-          "satuan": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 20
-          },
-          "spesifikasi": {
-            "type": "string",
-            "maxLength": 500
-          },
-          "aliases": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Sebutan lain bahan dari katalog; opsional, untuk pencocokan teks."
-          }
-        }
-      },
-      "RecipeIngredient": {
         "type": "object",
-        "additionalProperties": false,
         "required": [
-          "id_bahan",
-          "quantity",
-          "unit"
+          "source_id",
+          "source_type",
+          "content",
+          "score"
         ],
-        "properties": {
-          "id_bahan": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "quantity": {
-            "type": "number",
-            "minimum": 0,
-            "exclusiveMinimum": true
-          },
-          "unit": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 20
-          }
-        }
-      },
-      "Recipe": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "recipe_id",
-          "menu_name",
-          "base_portions",
-          "ingredients"
-        ],
-        "properties": {
-          "recipe_id": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100
-          },
-          "menu_name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 150
-          },
-          "base_portions": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "ingredients": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/components/schemas/RecipeIngredient"
-            }
-          }
-        }
-      },
-      "SupplierOffer": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id_toko",
-          "id_bahan",
-          "nama_toko",
-          "unit",
-          "price_per_unit_idr",
-          "available"
-        ],
-        "properties": {
-          "id_toko": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "id_bahan": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "nama_toko": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 150
-          },
-          "unit": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 20
-          },
-          "price_per_unit_idr": {
-            "type": "number",
-            "minimum": 0
-          },
-          "available": {
-            "type": "boolean"
-          }
-        }
-      },
-      "GenerateRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "message",
-          "catalog"
-        ],
-        "properties": {
-          "message": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2000,
-            "description": "Instruksi koki, termasuk menu atau jumlah porsi bila relevan."
-          },
-          "catalog": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 500,
-            "items": {
-              "$ref": "#/components/schemas/CatalogItem"
-            },
-            "description": "Snapshot katalog aktif; id_bahan harus unik."
-          },
-          "recipes": {
-            "type": "array",
-            "maxItems": 100,
-            "items": {
-              "$ref": "#/components/schemas/Recipe"
-            },
-            "description": "Formula resep terkurasi DS; ingredient ID harus ada di katalog. Kosong bila belum tersedia."
-          },
-          "supplier_offers": {
-            "type": "array",
-            "maxItems": 1000,
-            "items": {
-              "$ref": "#/components/schemas/SupplierOffer"
-            },
-            "description": "Penawaran aktif dari database; ID bahan dan toko harus valid. Kosong bila belum tersedia."
-          }
-        }
-      },
-      "DraftItem": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id_bahan",
-          "quantity",
-          "unit",
-          "id_toko",
-          "estimated_cost_idr",
-          "source_recipe_id",
-          "note"
-        ],
-        "properties": {
-          "id_bahan": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Harus ada dalam catalog request."
-          },
-          "quantity": {
-            "type": "number",
-            "minimum": 0,
-            "exclusiveMinimum": true,
-            "nullable": true,
-            "description": "null bila jumlah belum jelas."
-          },
-          "unit": {
-            "type": "string",
-            "description": "Satuan katalog setelah konversi yang valid."
-          },
-          "id_toko": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true,
-            "description": "null bila tidak ada offer cocok."
-          },
-          "estimated_cost_idr": {
-            "type": "number",
-            "minimum": 0,
-            "nullable": true,
-            "description": "null bila harga atau jumlah tidak tersedia."
-          },
-          "source_recipe_id": {
-            "type": "string",
-            "nullable": true,
-            "description": "null bila tidak berasal dari resep."
-          },
-          "note": {
-            "type": "string",
-            "maxLength": 500
-          }
-        }
-      },
-      "GenerateResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "outcome",
-          "generation_mode",
-          "intent",
-          "assistant_message",
-          "draft_items",
-          "unmatched_mentions",
-          "source_catalog_ids",
-          "total_estimated_cost_idr"
-        ],
-        "properties": {
-          "outcome": {
-            "type": "string",
-            "enum": [
-              "draft_ready",
-              "needs_clarification",
-              "answered",
-              "out_of_scope"
-            ],
-            "description": "draft_ready hanya bila bahan dan jumlah jelas."
-          },
-          "generation_mode": {
-            "type": "string",
-            "enum": [
-              "gemini",
-              "deterministic_fallback",
-              "deepseek"
-            ],
-            "description": "Asal interpretasi. Gemini hanya memilih bahan atau resep; perhitungan tetap lokal."
-          },
-          "intent": {
-            "type": "string",
-            "enum": [
-              "procurement_request",
-              "supplier_inquiry",
-              "urgent_stockout",
-              "general_faq",
-              "inventory_status"
-            ],
-            "nullable": true,
-            "description": "null bila out_of_scope."
-          },
-          "assistant_message": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 1000
-          },
-          "draft_items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DraftItem"
-            }
-          },
-          "unmatched_mentions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "source_catalog_ids": {
-            "type": "array",
-            "uniqueItems": true,
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          "total_estimated_cost_idr": {
-            "type": "number",
-            "minimum": 0,
-            "nullable": true,
-            "description": "null bila satu atau lebih estimasi item tidak tersedia."
-          }
-        }
-      },
-      "IntentResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "in_scope",
-          "intent",
-          "confidence"
-        ],
-        "properties": {
-          "in_scope": {
-            "type": "boolean"
-          },
-          "intent": {
-            "type": "string",
-            "enum": [
-              "procurement_request",
-              "supplier_inquiry",
-              "urgent_stockout",
-              "general_faq",
-              "inventory_status"
-            ],
-            "nullable": true,
-            "description": "Wajib null bila in_scope=false."
-          },
-          "confidence": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
-        }
+        "title": "SearchResult"
       },
       "SentimentResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "label",
-          "confidence"
-        ],
         "properties": {
           "label": {
             "type": "string",
             "enum": [
               "positive",
               "negative"
-            ]
+            ],
+            "title": "Label"
           },
           "confidence": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 1
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
           }
-        }
-      },
-      "ErrorResponse": {
-        "type": "object",
+        },
         "additionalProperties": false,
+        "type": "object",
         "required": [
-          "error"
+          "label",
+          "confidence"
         ],
+        "title": "SentimentResponse"
+      },
+      "Source": {
         "properties": {
-          "error": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "code",
-              "message"
-            ],
-            "properties": {
-              "code": {
-                "type": "string",
-                "enum": [
-                  "UNAUTHORIZED",
-                  "VALIDATION_ERROR",
-                  "RATE_LIMITED",
-                  "SERVICE_UNAVAILABLE",
-                  "TIMEOUT"
-                ]
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
               },
-              "message": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 500
+              {
+                "type": "null"
               }
-            }
+            ],
+            "title": "Url"
+          },
+          "rating_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating Url"
           }
-        }
-      },
-      "ChatRequest": {
-        "type": "object",
+        },
         "additionalProperties": false,
-        "required": [
-          "message"
-        ],
-        "properties": {
-          "message": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 2000
-          },
-          "catalog": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CatalogItem"
-            }
-          },
-          "recipes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Recipe"
-            }
-          },
-          "supplier_offers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SupplierOffer"
-            }
-          },
-          "has_active_draft": {
-            "type": "boolean",
-            "default": false
-          },
-          "session_id": {
-            "type": "string",
-            "nullable": true,
-            "minLength": 8,
-            "maxLength": 64,
-            "pattern": "^[A-Za-z0-9._:-]+$",
-            "description": "Kunci singkat untuk mengedit draft sebelumnya; Express tetap pemilik riwayat."
-          }
-        }
-      },
-      "ChatSource": {
         "type": "object",
-        "additionalProperties": false,
         "required": [
           "source_id",
           "score"
         ],
-        "properties": {
-          "source_id": {
-            "type": "string"
-          },
-          "score": {
-            "type": "number"
-          },
-          "url": {
-            "type": "string",
-            "nullable": true
-          },
-          "rating_url": {
-            "type": "string",
-            "nullable": true
-          }
-        }
+        "title": "Source"
       },
-      "ChatResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "outcome",
-          "intent",
-          "answer",
-          "sources",
-          "draft",
-          "generation_mode",
-          "data_label",
-          "request_id"
-        ],
+      "StockForecastItem": {
         "properties": {
-          "outcome": {
+          "id_bahan": {
             "type": "string",
-            "enum": [
-              "draft_ready",
-              "needs_clarification",
-              "answered",
-              "out_of_scope"
-            ]
+            "title": "Id Bahan"
           },
-          "intent": {
+          "nama_bahan": {
             "type": "string",
-            "nullable": true,
-            "enum": [
-              "procurement_request",
-              "supplier_inquiry",
-              "urgent_stockout",
-              "general_faq",
-              "inventory_status"
-            ]
+            "title": "Nama Bahan"
           },
-          "answer": {
-            "type": "string"
+          "satuan": {
+            "type": "string",
+            "title": "Satuan"
           },
-          "sources": {
-            "type": "array",
+          "stok_sekarang": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Stok Sekarang"
+          },
+          "stok_minimum": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Stok Minimum"
+          },
+          "proyeksi": {
             "items": {
-              "$ref": "#/components/schemas/ChatSource"
-            }
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Proyeksi"
           },
-          "draft": {
-            "allOf": [
+          "proyeksi_akhir": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Proyeksi Akhir"
+          },
+          "hari_habis": {
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/GenerateResponse"
+                "type": "integer"
+              },
+              {
+                "type": "null"
               }
             ],
-            "nullable": true
-          },
-          "generation_mode": {
-            "type": "string",
-            "enum": [
-              "deterministic_fallback",
-              "extractive_fallback",
-              "gemini",
-              "gemini_rag",
-              "no_source",
-              "rule",
-              "structured_data",
-              "deepseek"
-            ]
-          },
-          "data_label": {
-            "type": "string",
-            "enum": [
-              "none",
-              "synthetic_demo",
-              "caller_context"
-            ],
-            "description": "synthetic_demo hanya untuk data handoff demo; caller_context untuk katalog yang dikirim backend; none bila belum ada data."
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true,
-            "description": "ID dari server untuk menghubungkan respons dengan log AE."
-          },
-          "quick_actions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/QuickAction"
-            },
-            "default": [],
-            "description": "Tombol aksi yang hanya berjalan setelah pengguna mengonfirmasi."
-          }
-        }
-      },
-      "ChatLogEntry": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "request_id",
-          "created_at",
-          "intent",
-          "outcome",
-          "generation_mode",
-          "source_ids",
-          "draft_item_count",
-          "latency_ms",
-          "http_status"
-        ],
-        "properties": {
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "intent": {
-            "type": "string",
-            "nullable": true
-          },
-          "outcome": {
-            "type": "string"
-          },
-          "generation_mode": {
-            "type": "string"
-          },
-          "source_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "draft_item_count": {
-            "type": "integer"
-          },
-          "latency_ms": {
-            "type": "integer"
-          },
-          "http_status": {
-            "type": "integer"
-          }
-        }
-      },
-      "ChatLogsResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "logs"
-        ],
-        "properties": {
-          "logs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ChatLogEntry"
-            }
-          }
-        }
-      },
-      "QuickAction": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "kind",
-          "label",
-          "requires_confirmation"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 64
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "telegram_summary",
-              "supplier_assess",
-              "supplier_recommend"
-            ]
-          },
-          "label": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 80
-          },
-          "requires_confirmation": {
-            "type": "boolean",
-            "default": true
-          }
-        }
-      },
-      "ActionExecuteRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "action_id"
-        ],
-        "properties": {
-          "action_id": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 64,
-            "pattern": "^[A-Za-z0-9._:-]+$"
-          },
-          "confirmed": {
-            "type": "boolean",
-            "default": false
-          }
-        }
-      },
-      "ActionResult": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "action_id",
-          "kind",
-          "status",
-          "detail"
-        ],
-        "properties": {
-          "action_id": {
-            "type": "string"
-          },
-          "kind": {
-            "type": "string"
+            "title": "Hari Habis"
           },
           "status": {
             "type": "string",
-            "enum": [
-              "sent",
-              "mocked",
-              "failed",
-              "completed"
-            ]
+            "title": "Status"
           },
-          "detail": {
-            "type": "string"
-          },
-          "preview": {
-            "type": "string",
-            "nullable": true
-          },
-          "data": {
-            "type": "object",
-            "nullable": true,
-            "additionalProperties": true
-          }
-        }
-      },
-      "AspectBreakdown": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "mentions",
-          "score",
-          "weight",
-          "weighted"
-        ],
-        "properties": {
-          "mentions": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "score": {
+          "rekomendasi_beli": {
             "type": "number",
-            "minimum": -1,
-            "maximum": 1
+            "minimum": 0.0,
+            "title": "Rekomendasi Beli"
           },
-          "weight": {
+          "rata_keluar_7": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          },
-          "weighted": {
-            "type": "number"
+            "minimum": 0.0,
+            "title": "Rata Keluar 7"
           }
-        }
-      },
-      "SupplierAssessment": {
-        "type": "object",
+        },
         "additionalProperties": false,
-        "required": [
-          "id_toko",
-          "nama_toko",
-          "review_count",
-          "composite",
-          "label",
-          "aspects"
-        ],
-        "properties": {
-          "id_toko": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 20
-          },
-          "nama_toko": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 150
-          },
-          "review_count": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "composite": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100
-          },
-          "label": {
-            "type": "string"
-          },
-          "aspects": {
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/components/schemas/AspectBreakdown"
-            }
-          }
-        }
-      },
-      "SupplierAssessRequest": {
         "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "supplier_ids",
-          "weights",
-          "top"
-        ],
-        "properties": {
-          "supplier_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 50,
-            "nullable": true
-          },
-          "weights": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "number"
-            },
-            "nullable": true
-          },
-          "top": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 50,
-            "default": 10
-          }
-        }
-      },
-      "SupplierAssessResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "ranking",
-          "recommendation",
-          "generation_mode",
-          "data_label"
-        ],
-        "properties": {
-          "ranking": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SupplierAssessment"
-            }
-          },
-          "recommendation": {
-            "type": "string"
-          },
-          "generation_mode": {
-            "type": "string",
-            "enum": [
-              "gemini",
-              "template",
-              "deepseek"
-            ]
-          },
-          "data_label": {
-            "type": "string",
-            "default": "synthetic_demo"
-          }
-        }
-      },
-      "SupplierOption": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id_toko",
-          "nama_toko",
-          "harga_per_satuan",
-          "satuan_harga",
-          "harga_per_satuan_baku",
-          "composite",
-          "skor_akhir",
-          "alasan"
-        ],
-        "properties": {
-          "id_toko": {
-            "type": "string"
-          },
-          "nama_toko": {
-            "type": "string"
-          },
-          "harga_per_satuan": {
-            "type": "number",
-            "minimum": 0
-          },
-          "satuan_harga": {
-            "type": "string"
-          },
-          "harga_per_satuan_baku": {
-            "type": "number",
-            "minimum": 0
-          },
-          "composite": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100
-          },
-          "skor_akhir": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100
-          },
-          "alasan": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "SupplierRecommendRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id_bahan"
-        ],
-        "properties": {
-          "id_bahan": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 20
-          },
-          "limit": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 10,
-            "default": 3
-          }
-        }
-      },
-      "SupplierRecommendResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id_bahan",
-          "nama_bahan",
-          "options",
-          "data_label"
-        ],
-        "properties": {
-          "id_bahan": {
-            "type": "string"
-          },
-          "nama_bahan": {
-            "type": "string"
-          },
-          "options": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SupplierOption"
-            }
-          },
-          "data_label": {
-            "type": "string",
-            "default": "synthetic_demo"
-          }
-        }
-      },
-      "ChatMissEntry": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "request_id",
-          "created_at",
-          "intent",
-          "outcome",
-          "generation_mode",
-          "reason",
-          "message_text",
-          "message_chars"
-        ],
-        "properties": {
-          "request_id": {
-            "type": "string"
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "intent": {
-            "type": "string",
-            "nullable": true
-          },
-          "outcome": {
-            "type": "string"
-          },
-          "generation_mode": {
-            "type": "string"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "message_text": {
-            "type": "string",
-            "nullable": true
-          },
-          "message_chars": {
-            "type": "integer",
-            "minimum": 0
-          }
-        }
-      },
-      "ChatMissesResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "misses",
-          "text_capture"
-        ],
-        "properties": {
-          "misses": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ChatMissEntry"
-            }
-          },
-          "text_capture": {
-            "type": "boolean"
-          }
-        }
-      },
-      "AssistantTurnResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "response",
-          "state"
-        ],
-        "properties": {
-          "response": {
-            "": "#/components/schemas/ChatResponse"
-          },
-          "state": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "menu_id, menu_name, portions, stage untuk sesi ini"
-          }
-        }
-      },
-      "StockForecastRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id_bahan": {
-            "type": "string",
-            "maxLength": 20,
-            "nullable": true
-          },
-          "material_names": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 500,
-            "nullable": true,
-            "description": "Nama katalog yang diikutkan sebelum ranking; daftar kosong tidak memilih bahan."
-          },
-          "limit": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 20,
-            "default": 5
-          },
-          "horizon_hari": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 30,
-            "default": 7
-          }
-        }
-      },
-      "StockForecastItem": {
-        "type": "object",
-        "additionalProperties": false,
         "required": [
           "id_bahan",
           "nama_bahan",
@@ -2398,93 +3095,234 @@
           "stok_minimum",
           "proyeksi",
           "proyeksi_akhir",
-          "hari_habis",
           "status",
           "rekomendasi_beli",
           "rata_keluar_7"
         ],
+        "title": "StockForecastItem"
+      },
+      "StockForecastRequest": {
         "properties": {
           "id_bahan": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Bahan"
           },
-          "nama_bahan": {
-            "type": "string"
+          "material_names": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Names"
           },
-          "satuan": {
-            "type": "string"
-          },
-          "stok_sekarang": {
-            "type": "number",
-            "minimum": 0
-          },
-          "stok_minimum": {
-            "type": "number",
-            "minimum": 0
-          },
-          "proyeksi": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "proyeksi_akhir": {
-            "type": "number",
-            "minimum": 0
-          },
-          "hari_habis": {
+          "limit": {
             "type": "integer",
-            "nullable": true
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 5
           },
-          "status": {
-            "type": "string"
-          },
-          "rekomendasi_beli": {
-            "type": "number",
-            "minimum": 0
-          },
-          "rata_keluar_7": {
-            "type": "number",
-            "minimum": 0
+          "horizon_hari": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Horizon Hari",
+            "default": 7
           }
-        }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StockForecastRequest"
       },
       "StockForecastResponse": {
-        "type": "object",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StockForecastItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "model_terpilih": {
+            "type": "string",
+            "title": "Model Terpilih"
+          },
+          "metrik": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Metrik"
+          },
+          "horizon_hari": {
+            "type": "integer",
+            "title": "Horizon Hari"
+          },
+          "data_label": {
+            "type": "string",
+            "title": "Data Label",
+            "default": "synthetic_demo"
+          },
+          "jumlah_bahan": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Jumlah Bahan"
+          }
+        },
         "additionalProperties": false,
+        "type": "object",
         "required": [
           "items",
           "model_terpilih",
           "metrik",
           "horizon_hari",
-          "data_label",
           "jumlah_bahan"
         ],
+        "title": "StockForecastResponse"
+      },
+      "SupplierAssessRequest": {
         "properties": {
-          "items": {
-            "type": "array",
+          "supplier_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Ids"
+          },
+          "weights": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights"
+          },
+          "top": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top",
+            "default": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SupplierAssessRequest"
+      },
+      "SupplierAssessResponse": {
+        "properties": {
+          "ranking": {
             "items": {
-              "": "#/components/schemas/StockForecastItem"
-            }
+              "$ref": "#/components/schemas/SupplierAssessment"
+            },
+            "type": "array",
+            "title": "Ranking"
           },
-          "model_terpilih": {
-            "type": "string"
+          "recommendation": {
+            "type": "string",
+            "title": "Recommendation"
           },
-          "metrik": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "number"
-            }
-          },
-          "horizon_hari": {
-            "type": "integer"
+          "generation_mode": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "deepseek",
+              "template"
+            ],
+            "title": "Generation Mode"
           },
           "data_label": {
-            "type": "string"
-          },
-          "jumlah_bahan": {
-            "type": "integer"
+            "type": "string",
+            "title": "Data Label",
+            "default": "synthetic_demo"
           }
-        }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ranking",
+          "recommendation",
+          "generation_mode"
+        ],
+        "title": "SupplierAssessResponse"
+      },
+      "SupplierAssessment": {
+        "properties": {
+          "id_toko": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Id Toko"
+          },
+          "nama_toko": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nama Toko"
+          },
+          "review_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Review Count"
+          },
+          "composite": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Composite"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "aspects": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AspectBreakdown"
+            },
+            "type": "object",
+            "title": "Aspects"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_toko",
+          "nama_toko",
+          "review_count",
+          "composite",
+          "label",
+          "aspects"
+        ],
+        "title": "SupplierAssessment"
       },
       "SupplierEvidence": {
         "properties": {
@@ -2565,100 +3403,289 @@
           "candidates"
         ],
         "title": "SupplierEvidenceRequest"
-      }
-    },
-    "responses": {
-      "Unauthorized": {
-        "description": "X-Service-Token hilang atau salah.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
-            },
-            "example": {
-              "error": {
-                "code": "UNAUTHORIZED",
-                "message": "Akses layanan ditolak."
-              }
-            }
+      },
+      "SupplierOffer": {
+        "properties": {
+          "id_toko": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id Toko"
+          },
+          "id_bahan": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id Bahan"
+          },
+          "nama_toko": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nama Toko"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Unit"
+          },
+          "price_per_unit_idr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Price Per Unit Idr"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
           }
-        }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_toko",
+          "id_bahan",
+          "nama_toko",
+          "unit",
+          "price_per_unit_idr",
+          "available"
+        ],
+        "title": "SupplierOffer"
+      },
+      "SupplierOption": {
+        "properties": {
+          "id_toko": {
+            "type": "string",
+            "title": "Id Toko"
+          },
+          "nama_toko": {
+            "type": "string",
+            "title": "Nama Toko"
+          },
+          "harga_per_satuan": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Harga Per Satuan"
+          },
+          "satuan_harga": {
+            "type": "string",
+            "title": "Satuan Harga"
+          },
+          "harga_per_satuan_baku": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Harga Per Satuan Baku"
+          },
+          "composite": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Composite"
+          },
+          "skor_akhir": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Skor Akhir"
+          },
+          "alasan": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alasan"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_toko",
+          "nama_toko",
+          "harga_per_satuan",
+          "satuan_harga",
+          "harga_per_satuan_baku",
+          "composite",
+          "skor_akhir",
+          "alasan"
+        ],
+        "title": "SupplierOption"
+      },
+      "SupplierRecommendRequest": {
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Id Bahan"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 3
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_bahan"
+        ],
+        "title": "SupplierRecommendRequest"
+      },
+      "SupplierRecommendResponse": {
+        "properties": {
+          "id_bahan": {
+            "type": "string",
+            "title": "Id Bahan"
+          },
+          "nama_bahan": {
+            "type": "string",
+            "title": "Nama Bahan"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierOption"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "data_label": {
+            "type": "string",
+            "title": "Data Label",
+            "default": "synthetic_demo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id_bahan",
+          "nama_bahan",
+          "options"
+        ],
+        "title": "SupplierRecommendResponse"
+      },
+      "TelegramPreviewRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TelegramPreviewRequest"
+      },
+      "TelegramPreviewResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "telegram_summary",
+              "supplier_assess",
+              "supplier_recommend"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "requires_confirmation": {
+            "type": "boolean",
+            "title": "Requires Confirmation",
+            "default": true
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "minimum": 30.0,
+            "title": "Expires In Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "expires_in_seconds"
+        ],
+        "title": "TelegramPreviewResponse"
+      },
+      "TextRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "TextRequest"
       },
       "ValidationError": {
-        "description": "Request tidak sesuai skema atau referensi ID tidak valid.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
             },
-            "example": {
-              "error": {
-                "code": "VALIDATION_ERROR",
-                "message": "message wajib diisi."
-              }
-            }
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
-        }
-      },
-      "Unavailable": {
-        "description": "Penyedia AI tidak tersedia atau kuota habis.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
-            },
-            "example": {
-              "error": {
-                "code": "SERVICE_UNAVAILABLE",
-                "message": "Layanan AI sedang sibuk. Gunakan input manual."
-              }
-            }
-          }
-        }
-      },
-      "Timeout": {
-        "description": "Pemrosesan AI melewati 15 detik.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
-            },
-            "example": {
-              "error": {
-                "code": "TIMEOUT",
-                "message": "Layanan AI terlalu lama merespons. Gunakan input manual."
-              }
-            }
-          }
-        }
-      },
-      "RateLimited": {
-        "description": "Kuota AI dibatasi; UI beralih ke input manual.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
-            },
-            "example": {
-              "error": {
-                "code": "RATE_LIMITED",
-                "message": "Layanan AI sedang sibuk. Gunakan input manual."
-              }
-            }
-          }
-        }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Service-Token"
       }
     }
-  },
-  "tags": [
-    {
-      "name": "Procurement"
-    },
-    {
-      "name": "Intent"
-    },
-    {
-      "name": "Sentiment"
-    }
-  ]
+  }
 }

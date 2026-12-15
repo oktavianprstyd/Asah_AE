@@ -63,6 +63,17 @@ class BudgetTests(unittest.TestCase):
 
 
 class DeepSeekCallTests(unittest.TestCase):
+    def test_request_preference_overrides_default_provider(self):
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.assertTrue(request.url.path.endswith("/chat/completions"))
+            return deepseek_response("ready")
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "d", "GEMINI_API_KEY": "g", "LLM_PROVIDER": "gemini"}):
+            text, name = asyncio.run(llm.generate(
+                "system", "user", preferred_provider="deepseek", transport=httpx.MockTransport(handler),
+            ))
+        self.assertEqual((text, name), ("ready", "deepseek"))
+
     def test_deepseek_request_shape_and_parse(self):
         seen = {}
 

@@ -21,7 +21,10 @@ def preview(text: str, limit: int = 400) -> str:
 
 
 async def send_message(text: str, *, transport: httpx.AsyncBaseTransport | None = None) -> dict:
-    body = preview(text)
+    body = text.strip()
+    if not body or len(body) > 4000:
+        return {"status": "failed", "detail": "Pesan Telegram harus berisi 1–4000 karakter.",
+                "preview": preview(body)}
     chat_ids = [part.strip() for part in os.getenv("TELEGRAM_CHAT_ID", "").split(",") if part.strip()]
     if not configured() or not chat_ids:
         return {

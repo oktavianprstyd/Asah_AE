@@ -33,7 +33,7 @@ DOMAIN_TERMS = STRONG_TERMS | {
     "kunyit", "ketumbar", "jintan", "kapulaga", "cengkeh", "pala", "lada",
     "kemiri", "santan", "roti", "kurma", "kismis", "almond", "kacang", "nasi",
     "mandhi", "kebuli", "biryani", "briyani", "rendang", "sate", "sambal",
-    "acar", "sup", "kari", "hidangan", "makanan", "minuman",
+    "acar", "sup", "kari", "hidangan", "makanan", "minuman", "serai", "sereh", "daun salam",
 }
 
 UNRELATED_TERMS = {

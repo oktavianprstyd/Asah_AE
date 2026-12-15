@@ -16,6 +16,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from fastapi.security import APIKeyHeader
+from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 from dotenv import load_dotenv
 
@@ -52,6 +53,8 @@ from ai_service.models import (
     StockForecastResponse,
     SupplierRecommendRequest,
     SupplierRecommendResponse,
+    TelegramPreviewRequest,
+    TelegramPreviewResponse,
     TextRequest,
 )
 from ai_service.supplier_evidence import SupplierEvidenceRequest, select_evidence
@@ -60,6 +63,12 @@ from ai_service.supplier_evidence import SupplierEvidenceRequest, select_evidenc
 load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
 
 app = FastAPI(title="Sultaf Gen AI Service", version="0.12.0")
+cors_origins = [origin.strip() for origin in os.getenv("AE_CORS_ORIGINS", "").split(",") if origin.strip()]
+if cors_origins:
+    app.add_middleware(
+        CORSMiddleware, allow_origins=cors_origins, allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-Service-Token", "X-Request-ID"], expose_headers=["X-Request-ID"],
+    )
 STARTED_AT = datetime.now(timezone.utc).isoformat(timespec="seconds")
 logger = logging.getLogger(__name__)
 service_token = APIKeyHeader(name="X-Service-Token", auto_error=False)
@@ -132,7 +141,7 @@ def health() -> dict[str, str]:
     dependencies=[Depends(require_service_token), Depends(rate_limit)],
 )
 async def generate(request: GenerateRequest) -> GenerateResponse:
-    if not os.getenv("GEMINI_API_KEY"):
+    if request.confirmed_quantities_only or not os.getenv("GEMINI_API_KEY"):
         return build_draft(request)
     try:
         interpretation = await interpret_with_gemini(request)
@@ -274,6 +283,24 @@ async def stock_forecast(request: StockForecastRequest) -> StockForecastResponse
             "code": "SERVICE_UNAVAILABLE", "message": "Histori stok belum tersedia.",
         }) from error
     return StockForecastResponse(**payload)
+
+
+@app.post(
+    "/api/v1/actions/telegram/preview",
+    response_model=TelegramPreviewResponse,
+    responses=common_errors,
+    dependencies=[Depends(require_service_token), Depends(rate_limit)],
+)
+def propose_telegram(request: TelegramPreviewRequest):
+    text = request.text.strip()
+    if not text:
+        raise HTTPException(status_code=422, detail={
+            "code": "VALIDATION_ERROR", "message": "Isi pesan Telegram wajib diisi.",
+        })
+    return {
+        **actions.propose(actions.KIND_TELEGRAM_SUMMARY, "Kirim ke Telegram", {"text": text}),
+        "expires_in_seconds": actions.ttl_seconds(),
+    }
 
 
 @app.post(

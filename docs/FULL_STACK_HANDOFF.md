@@ -1,5 +1,7 @@
 # Handoff Full Stack · perubahan VPS 12 Desember 2026
 
+Untuk perubahan lokal 13 Desember dan uji penerimaan Telegram, mulai dari [serah terima penerus](SUCCESSOR.md).
+
 Mulai dari dokumen ini untuk mengambil alih API dan AE yang sudah berjalan. Adapter chat, Docker AE, dan supplier publik telah dipasang ke VPS. Source adapter dan migrasi disertakan dalam rilis GitHub Asah_API. [Patch lengkap API](../deploy/asah-api-adapter.patch) tersedia untuk review.
 
 ## Kondisi yang sudah aktif
