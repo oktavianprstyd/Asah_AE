@@ -25,6 +25,26 @@ class CircuitTests(TestCase):
 
 
 class ProviderFallbackTests(IsolatedAsyncioTestCase):
+    async def test_nontext_deepseek_content_uses_fallback(self):
+        for content in (None, 123, {"text": "unexpected"}):
+            with self.subTest(content=content):
+                transport = httpx.MockTransport(lambda _: httpx.Response(
+                    200, json={"choices": [{"message": {"content": content}}]},
+                ))
+                with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test", "LLM_PROVIDER": "deepseek"}), \
+                        patch.dict(llm._BREAKERS, {"deepseek": CircuitBreaker()}), \
+                        patch("ai_service.llm.asyncio.sleep", new_callable=AsyncMock):
+                    self.assertEqual(await llm.generate("test", "test", transport=transport), (None, "deepseek"))
+
+    async def test_malformed_gemini_candidates_use_fallback(self):
+        for candidate in (None, {"content": {"parts": [None]}}, {"content": {"parts": [{"text": 42}]}}):
+            with self.subTest(candidate=candidate):
+                transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"candidates": [candidate]}))
+                with patch.dict(os.environ, {"GEMINI_API_KEY": "test", "LLM_PROVIDER": "gemini"}), \
+                        patch.dict(llm._BREAKERS, {"gemini": CircuitBreaker()}), \
+                        patch("ai_service.llm.asyncio.sleep", new_callable=AsyncMock):
+                    self.assertEqual(await llm.generate("test", "test", transport=transport), (None, "gemini"))
+
     async def test_open_circuit_skips_provider_after_repeated_429(self):
         breaker = CircuitBreaker(failures=1)
         transport = httpx.MockTransport(lambda _: httpx.Response(429))

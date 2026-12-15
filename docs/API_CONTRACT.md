@@ -38,6 +38,22 @@ Diperbarui 13 Desember 2026. Kontrak di bawah mendokumentasikan endpoint interna
 
 Untuk konfirmasi rekomendasi toko dari chat, Express mengirim `has_supplier_offer=true` jika daftar pilihan masih tersimpan untuk percakapan. DeepSeek dapat mengembalikan `cart_apply_supplier_offer`. Express tetap menggunakan ID toko yang sebelumnya ditampilkan dan memeriksa versi keranjang sebelum menyimpan pilihan.
 
+Adapter Express juga dapat mengirim `has_recipe_draft`, `previous_assistant_reply`, `previous_action`, dan `forecast_materials`. Seluruh field konteks bersifat opsional untuk klien lama. Contoh payload minimum adapter keranjang:
+
+```json
+{
+  "message": "cek stok daging kambing",
+  "recent_requests": [],
+  "routing_mode": "actions",
+  "cart_enabled": true,
+  "public_supplier_directory": true,
+  "has_recipe_draft": false,
+  "has_supplier_offer": false
+}
+```
+
+Runtime lama yang hanya menerima `message`, `recent_requests`, dan `routing_mode` akan menolak contoh ini dengan 422. Pasang source/image AE dari rilis yang sesuai dengan adapter; merge atau Compose repo API saja tidak memperbarui runtime AE. Regresi payload lengkap tersedia pada `tests/test_backend_contract.py`.
+
 `catalog[]`: `id_bahan` UUID unik, `nama_bahan`, `satuan`; opsional `spesifikasi`, `aliases[]`.
 `recipes[]`: `recipe_id` unik, `menu_name`, `base_portions`, `ingredients[]` dengan `id_bahan`, `quantity`, `unit`.
 `supplier_offers[]`: `id_toko`, `id_bahan`, `nama_toko`, `unit`, `price_per_unit_idr`, `available`.

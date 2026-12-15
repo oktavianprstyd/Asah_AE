@@ -75,12 +75,13 @@ def _gemini_payload(system: str, user: str, json_mode: bool, max_tokens: int) ->
 def _extract(name: str, body: dict) -> str | None:
     try:
         if name == "deepseek":
-            return str(body["choices"][0]["message"]["content"])
+            content = body["choices"][0]["message"]["content"]
+            return content if isinstance(content, str) else None
         candidate = body["candidates"][0]
         if candidate.get("finishReason") not in (None, "STOP"):
             return None
         return "".join(part.get("text", "") for part in candidate["content"]["parts"])
-    except (KeyError, IndexError, TypeError):
+    except (KeyError, IndexError, TypeError, AttributeError):
         return None
 
 
