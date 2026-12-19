@@ -15,7 +15,7 @@ def tampilkan(bundle):
 
     with intent_tab:
         report = bundle['reports']['intent']
-        st.write('Model aktif · TF-IDF + Linear SVM berbobot kelas. Data berasal dari 578 kalimat DS '
+        st.write('Snapshot evaluasi baseline · TF-IDF + Linear SVM berbobot kelas. Data berasal dari 578 kalimat DS '
                  'ditambah 80 kalimat sintetis AE. Empat intent bisnis dan satu kelas di luar domain.')
         st.dataframe(pd.DataFrame({'Latih':report['train_distribution'], 'Uji':report['test_distribution']}))
         st.caption('Preprocessing aktif menggunakan tokenisasi, lowercase dan TF-IDF. '
