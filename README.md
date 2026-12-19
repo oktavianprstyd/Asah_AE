@@ -36,7 +36,7 @@ Acuan penomoran adalah tujuh butir Gen AI di **[Asah 2026] Checklist Tech Stack*
 | 6. Perbandingan model | Logistic Regression dan Linear SVM diuji pada split yang sama. Tabel dan alasan pemilihan ada di bawah. |
 | 7. Serving API | FastAPI menyediakan OpenAPI, autentikasi layanan, dan rute yang dapat dipanggil backend. Lihat [kontrak API](docs/API_CONTRACT.md) dan [panduan integrasi](docs/INTEGRATION.md). |
 
-FastAPI lokal menyediakan uji intent, draft menu dengan data simulasi, dan analisis sentimen. Dashboard AE mandiri tersedia pada branch terpisah agar dapat dirilis sendiri.
+Demo Main Quest tersedia di [dashboard mandiri AE](dashboard/README.md). Mode lokal menyediakan draft menu, uji intent, dan analisis sentimen lewat FastAPI. Mode publik memakai snapshot hasil evaluasi serta prediksi dan penawaran simulasi. [Matriks bukti Tech Stack](docs/AE_GAPS_AND_DASHBOARD.md) memisahkan evaluasi model, verifikasi runtime lokal, dan pekerjaan rilis yang tersisa.
 
 ## Evaluasi model
 
