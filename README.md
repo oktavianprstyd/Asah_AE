@@ -219,3 +219,8 @@ Container memakai retrieval TF-IDF bawaan. Gunakan `GENAI_SERVICE_TOKEN` di
 `.env`. Pada Compose VPS, tempatkan AE di jaringan internal dan arahkan
 API bisnis ke `http://ae:8000`. Gunakan volume untuk `/app/.local_chroma`
 dan `/app/.local_data` jika indeks dan log perlu dipertahankan.
+
+
+## Dashboard hasil model mandiri AE
+
+Dashboard Streamlit berada di repo ini; integrasi dashboard ke repo DS dibatalkan. Jalankan `docker compose -p sultaf-ae-dashboard -f deploy/compose.dashboard.yml up --build -d --wait`, lalu buka http://127.0.0.1:18502. Detail konfigurasi, sumber data dan tes ada di [dashboard/README.md](dashboard/README.md). [Kekurangan AE terkini](docs/AE_GAPS_AND_DASHBOARD.md) membedakan bukti lokal, kualitas model dan pekerjaan rilis. SLM lokal tidak digunakan.

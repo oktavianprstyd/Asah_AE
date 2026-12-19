@@ -1,0 +1,14 @@
+services:
+  dashboard:
+    build:
+      context: ..
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "127.0.0.1:${AE_DASHBOARD_PORT:-18502}:8501"
+    environment:
+      AE_DASHBOARD_MODE: ${AE_DASHBOARD_MODE:-public}
+      AE_DASHBOARD_SERVICE_URL: ${AE_DASHBOARD_SERVICE_URL:-}
+      AE_DASHBOARD_SERVICE_TOKEN: ${AE_DASHBOARD_SERVICE_TOKEN:-}
+      AE_DASHBOARD_API_URL: ${AE_DASHBOARD_API_URL:-}
+      AE_DASHBOARD_AI_KEY: ${AE_DASHBOARD_AI_KEY:-}
+    restart: unless-stopped

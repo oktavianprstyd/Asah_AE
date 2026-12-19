@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 AE_DASHBOARD_MODE=public
+COPY dashboard/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && useradd --create-home dashboard
+COPY dashboard /app/dashboard
+COPY dashboard/.streamlit /app/.streamlit
+USER dashboard
+EXPOSE 8501
+HEALTHCHECK --interval=15s --timeout=3s --start-period=25s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=2)"
+CMD ["streamlit","run","dashboard/app.py","--server.address=0.0.0.0","--server.port=8501"]
