@@ -127,3 +127,17 @@ Lihat [INTEGRATION.md](INTEGRATION.md) untuk skenario uji end-to-end.
 memvalidasi akses pengguna ke restoran. Aksi `menu_list`, `menu_impact`,
 `recipe`, dan `draft` diproses dari katalog yang dikirim. Resep publik
 menghasilkan `estimate_only` untuk draft. Lihat [panduan katalog](RESTAURANT_CATALOG.md).
+
+### Percakapan web bilingual
+
+Contoh POST /api/v1/assistant/interpret untuk tindak lanjut belanja:
+
+```json
+{"routing_mode":"actions","cart_enabled":true,"message":"remove ayam please","reply_language":"en","conversation_turns":[{"user":"beli daging ayam 2 kg","assistant":"Sudah masuk keranjang."}],"cart_context":[{"material":"Daging Ayam","quantity":"2","unit":"kg","supplier":null}],"pending_materials":[]}
+```
+
+Keempat field konteks bersifat opsional. Express mengirim hingga enam pasang pesan,
+100 baris keranjang, enam calon bahan dan bahasa id/en. Respons dapat memuat
+clarification saat detail kurang. available berarti stok positif, safe berarti
+di atas minimum. Express memeriksa jumlah, hak akses, dan konfirmasi Telegram.
+Pasang AE sebelum adapter Express karena versi lama menolak field baru.

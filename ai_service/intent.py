@@ -10,7 +10,7 @@ import numpy as np
 from ai_service.models import IntentResponse
 
 
-MODEL_PATH = Path(__file__).resolve().parents[1] / "models/intent/linear_svm.joblib"
+MODEL_PATH = Path(__file__).resolve().parents[1] / "models/intent/linear_svm_routing_v2.joblib"
 
 
 @lru_cache(maxsize=1)

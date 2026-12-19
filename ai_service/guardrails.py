@@ -40,7 +40,7 @@ UNRELATED_TERMS = {
     "presiden", "saham", "bitcoin", "crypto", "kripto", "puisi", "pantun",
     "film", "piala", "cuaca", "ramalan", "relativitas", "fisika", "matematika",
     "sejarah", "cpns", "pns", "lamaran", "python", "javascript", "coding",
-    "algoritma", "ibukota", "politik", "pemilu", "agama", "doa",
+    "algoritma", "ibukota", "politik", "pemilu", "agama", "doa", "offside", "sepak bola",
 }
 
 AFFIRMATION = re.compile(

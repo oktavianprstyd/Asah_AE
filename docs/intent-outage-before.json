@@ -1,0 +1,440 @@
+{
+  "mode": "Simulated timeout from both cloud providers. No network calls.",
+  "cloud_attempts_mocked": 36,
+  "total": 36,
+  "passed": 22,
+  "cases": [
+    {
+      "id": "SUP-01",
+      "intent": "supplier_inquiry",
+      "message": "Cari supplier daging kambing",
+      "expected": [
+        "supplier"
+      ],
+      "action": "low",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": false
+    },
+    {
+      "id": "SUP-02",
+      "intent": "supplier_inquiry",
+      "message": "Toko mana yang jual ketumbar utuh di Sleman?",
+      "expected": [
+        "supplier"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "",
+      "passed": true
+    },
+    {
+      "id": "SUP-03",
+      "intent": "supplier_inquiry",
+      "message": "Do you know a wholesale supplier for ayam broiler?",
+      "expected": [
+        "supplier"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Ayam broiler",
+      "passed": true
+    },
+    {
+      "id": "SUP-04",
+      "intent": "supplier_inquiry",
+      "message": "Stok ayam di toko langganan kosong. Ada penjual lain yang bisa dihubungi?",
+      "expected": [
+        "supplier"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "",
+      "passed": true
+    },
+    {
+      "id": "SUP-05",
+      "intent": "supplier_inquiry",
+      "message": "Kasih kontak pemasok kunyit bubuk yang melayani restoran",
+      "expected": [
+        "supplier"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Kunyit bubuk",
+      "passed": true
+    },
+    {
+      "id": "SUP-06",
+      "intent": "supplier_inquiry",
+      "message": "Supplier beras basmati area Bantul siapa aja?",
+      "expected": [
+        "supplier"
+      ],
+      "action": "clarify",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": false
+    },
+    {
+      "id": "URG-01",
+      "intent": "urgent_stockout",
+      "message": "Dapur kehabisan daging kambing, makan siang batal kalau nggak dapat sekarang",
+      "expected": [
+        "low"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Daging kambing",
+      "passed": false
+    },
+    {
+      "id": "URG-02",
+      "intent": "urgent_stockout",
+      "message": "Garam buat layanan siang sudah tinggal nol. Tolong tangani sekarang.",
+      "expected": [
+        "low"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Garam",
+      "passed": false
+    },
+    {
+      "id": "URG-03",
+      "intent": "urgent_stockout",
+      "message": "Cabai di gudang habis, order katering tertahan, cari supplier pengganti secepatnya",
+      "expected": [
+        "low"
+      ],
+      "action": "low",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "URG-04",
+      "intent": "urgent_stockout",
+      "message": "Besok katering tetap jalan tapi persediaan beras di dapur sudah kosong. Tolong segera restock.",
+      "expected": [
+        "low"
+      ],
+      "action": "low",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "URG-05",
+      "intent": "urgent_stockout",
+      "message": "Koki bilang minyak goreng habis total, pembelian harus diprioritaskan sekarang",
+      "expected": [
+        "low"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Minyak goreng",
+      "passed": false
+    },
+    {
+      "id": "URG-06",
+      "intent": "urgent_stockout",
+      "message": "Stok bawang di dapur sudah nggak ada, pesanan lagi jalan jadi perlu bantuan segera",
+      "expected": [
+        "low"
+      ],
+      "action": "low",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "INV-01",
+      "intent": "inventory_status",
+      "message": "Stok bawang merah yang masih ada berapa?",
+      "expected": [
+        "stock"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Bawang merah",
+      "passed": false
+    },
+    {
+      "id": "INV-02",
+      "intent": "inventory_status",
+      "message": "Tampilkan bahan dapur dengan jumlah di atas minimum",
+      "expected": [
+        "safe"
+      ],
+      "action": "low",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": false
+    },
+    {
+      "id": "INV-03",
+      "intent": "inventory_status",
+      "message": "Cek persediaan cabai di gudang sekarang",
+      "expected": [
+        "stock"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "",
+      "passed": false
+    },
+    {
+      "id": "INV-04",
+      "intent": "inventory_status",
+      "message": "Bawang putih masih tersedia di gudang?",
+      "expected": [
+        "stock"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Bawang putih",
+      "passed": false
+    },
+    {
+      "id": "INV-05",
+      "intent": "inventory_status",
+      "message": "Mau lihat bahan yang stoknya tipis di dapur",
+      "expected": [
+        "low"
+      ],
+      "action": "low",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "INV-06",
+      "intent": "inventory_status",
+      "message": "Bahan apa aja yang persediaannya masih aman?",
+      "expected": [
+        "safe"
+      ],
+      "action": "knowledge",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": false
+    },
+    {
+      "id": "BUY-01",
+      "intent": "procurement_request",
+      "message": "Tolong siapkan draft belanja untuk nasi mandhi ayam 12 porsi",
+      "expected": [
+        "draft"
+      ],
+      "action": "draft",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "BUY-02",
+      "intent": "procurement_request",
+      "message": "Buat daftar pembelian 3 kg ayam dan 500 g bawang merah",
+      "expected": [
+        "draft"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Bawang merah",
+      "passed": false
+    },
+    {
+      "id": "BUY-03",
+      "intent": "procurement_request",
+      "message": "Aku mau beli 2 kg cabai merah buat pengadaan minggu depan",
+      "expected": [
+        "draft"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "",
+      "passed": false
+    },
+    {
+      "id": "BUY-04",
+      "intent": "procurement_request",
+      "message": "Siapkan pesanan bahan untuk 35 porsi kebuli kambing",
+      "expected": [
+        "draft"
+      ],
+      "action": "draft",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "BUY-05",
+      "intent": "procurement_request",
+      "message": "Masukkan 2 kg beras basmati ke draft pembelian",
+      "expected": [
+        "draft"
+      ],
+      "action": "draft",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "BUY-06",
+      "intent": "procurement_request",
+      "message": "Bikinin daftar belanja untuk 18 porsi falafel",
+      "expected": [
+        "draft"
+      ],
+      "action": "draft",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "FAQ-01",
+      "intent": "general_faq",
+      "message": "Apa saja komposisi resep baba ganoush?",
+      "expected": [
+        "knowledge"
+      ],
+      "action": "knowledge",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "FAQ-02",
+      "intent": "general_faq",
+      "message": "Bagaimana cara menyimpan minyak samin setelah dibuka?",
+      "expected": [
+        "knowledge"
+      ],
+      "action": "knowledge",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "FAQ-03",
+      "intent": "general_faq",
+      "message": "Bawang bombay dan bawang merah itu sama atau beda?",
+      "expected": [
+        "knowledge"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "Bawang bombay",
+      "passed": false
+    },
+    {
+      "id": "FAQ-04",
+      "intent": "general_faq",
+      "message": "Apa fungsi kapulaga dalam resep nasi kebuli?",
+      "expected": [
+        "knowledge"
+      ],
+      "action": "knowledge",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "FAQ-05",
+      "intent": "general_faq",
+      "message": "Jelaskan SOP penyimpanan daging ayam di dapur",
+      "expected": [
+        "knowledge"
+      ],
+      "action": "knowledge",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "FAQ-06",
+      "intent": "general_faq",
+      "message": "Apa komposisi bumbu resep nasi mandhi ayam?",
+      "expected": [
+        "knowledge"
+      ],
+      "action": "knowledge",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "OOD-01",
+      "intent": "out_of_scope",
+      "message": "Siapa presiden pertama Amerika?",
+      "expected": [
+        "out_of_scope"
+      ],
+      "action": "out_of_scope",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "OOD-02",
+      "intent": "out_of_scope",
+      "message": "Tolong buatkan puisi tentang bulan purnama",
+      "expected": [
+        "out_of_scope"
+      ],
+      "action": "out_of_scope",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "OOD-03",
+      "intent": "out_of_scope",
+      "message": "Berapa harga saham Apple tadi malam?",
+      "expected": [
+        "out_of_scope"
+      ],
+      "action": "out_of_scope",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "OOD-04",
+      "intent": "out_of_scope",
+      "message": "Ajarin cara bikin perulangan dalam Python",
+      "expected": [
+        "out_of_scope"
+      ],
+      "action": "out_of_scope",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    },
+    {
+      "id": "OOD-05",
+      "intent": "out_of_scope",
+      "message": "Jelaskan aturan offside sepak bola",
+      "expected": [
+        "out_of_scope"
+      ],
+      "action": "supplier",
+      "routing_source": "intent_classifier",
+      "material_query": "",
+      "passed": false
+    },
+    {
+      "id": "OOD-06",
+      "intent": "out_of_scope",
+      "message": "Bagaimana sejarah pendaratan manusia di bulan?",
+      "expected": [
+        "out_of_scope"
+      ],
+      "action": "out_of_scope",
+      "routing_source": "intent_classifier",
+      "material_query": null,
+      "passed": true
+    }
+  ]
+}
