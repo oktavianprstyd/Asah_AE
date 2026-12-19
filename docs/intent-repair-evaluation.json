@@ -1,0 +1,2765 @@
+{
+  "selection": "3 grouped validation folds inside the archived training split; no test-set tuning",
+  "training_count": 528,
+  "added_count": 195,
+  "added_by_label": {
+    "urgent_stockout": 57,
+    "supplier_inquiry": 60,
+    "inventory_status": 30,
+    "procurement_request": 24,
+    "general_faq": 24
+  },
+  "validation": {
+    "word": {
+      "fold_macro_f1": [
+        0.8978721870974017,
+        0.8864120719934674,
+        0.9344064740291156
+      ],
+      "mean_macro_f1": 0.9062302443733282
+    },
+    "word_char": {
+      "fold_macro_f1": [
+        0.8997736916548797,
+        0.8828412114132609,
+        0.9344064740291156
+      ],
+      "mean_macro_f1": 0.9056737923657522
+    }
+  },
+  "selected": "word",
+  "labels": [
+    "general_faq",
+    "inventory_status",
+    "out_of_scope",
+    "procurement_request",
+    "supplier_inquiry",
+    "urgent_stockout"
+  ],
+  "ds_challenge_excluded_training_template_overlap": [
+    "UC-033"
+  ],
+  "before_sha256": "8829020abb0f6e84723a4a85fd04fbd30d4a99b4fd1336966ad4a357df3a8941",
+  "after_sha256": "f3a62d1201f863493f8cf5657b823d0b2f3c26e1c5b655da698cb679b6aa1216",
+  "test_sets": {
+    "holdout": {
+      "before": {
+        "accuracy": 0.9076923076923077,
+        "macro_f1": 0.8796835348559486,
+        "classes_absent": [
+          "inventory_status"
+        ],
+        "per_class": {
+          "general_faq": {
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.9655172413793104,
+            "support": 14.0
+          },
+          "inventory_status": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+          },
+          "procurement_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 33.0
+          },
+          "supplier_inquiry": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 55.0
+          },
+          "urgent_stockout": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 20.0
+          },
+          "accuracy": 0.9076923076923077,
+          "macro avg": {
+            "precision": 0.7944444444444446,
+            "recall": 0.7083333333333334,
+            "f1-score": 0.7330696123799573,
+            "support": 130.0
+          },
+          "weighted avg": {
+            "precision": 0.9223076923076924,
+            "recall": 0.9076923076923077,
+            "f1-score": 0.8977516736137426,
+            "support": 130.0
+          }
+        },
+        "confusion": [
+          [
+            14,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            6,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            33,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            10,
+            10
+          ]
+        ],
+        "supplier_as_urgent": 0,
+        "cases": [
+          {
+            "text": "shawarma ayam 10 porsi, gramasi belanjanya berapa?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "draft belanja tabbouleh 60 porsi ya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan gulai kambing 100 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "takaran Tahini di shawarma ayam berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "brp sih beras panjang di Giwangan skrg",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual pasta wijen di jogja apa aja",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual bubuk cabe sama beras panjang sekaligus",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "apa sal tersedia minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "tolong buatin daftar belanja buat Martabak Mutabbak 15 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan Nasi Mandhi Ayam 40 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "brp sih Cabai bubuk di Indorosir skrg",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mau masak teh adeni 30 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "jam berapa resto buka besok?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "bumbu Martabak Mutabbak apa aja ya",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "pesenan nasi kebuli kambing 5porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "pesenan Shawarma Ayam 5porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Jintan putih biasanya ada di toko arab ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kofta daging laku berapa porsi kemarin",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "tolong buatin daftar belanja buat Kopi Arab (Qahw) 50 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Harga dates naik nggak dibanding minggu lalu",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mau masak Martabak Mutabbak 40 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "di mana bisa dapt tomato grosiran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "rekomendasi tempat beli bumbu kebuli instan",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Harga termurah kopi arabi dimana ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "apa daun mentol tersedia minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "beli nutmeg dimana yang deket?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "maraq kambing 30 porsi, gramasi belanjanya brp?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "harga eggs naik nggak dibanding minggu lalu",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "takaran pudina di nasi kebuli kambing berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Demangan masih jual Tahini ga",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hitung belanjaan nasi mandhi kambing untuk 100 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "beli iga kambing dimana yang deket?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "siapin list bahan nasi kebuli kambing buat 100 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "harga jeruk lemon sekarang berapa?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Supplier pudina terdekat dari resto",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cariin toko garlic yang murah",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "review Martabak Mutabbak di gofood jelek nih",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "di mana bisa dapet kapol ijo grosiran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Harga beras basmati sekarang brp?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "bawput lagi mahal ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek ketersediaan beras panjang dong",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "order 15 porsi Maraq Kambing buat acara, tolong list belanja",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Lemon lagi kosong nggak di pasar",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek harga Ketumbar bubuk minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek harga minyak samin onta mnggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pesenan Nasi Kebuli Kambing 15porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "berapa harga Yoghurt plain di pasar",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "roti kebab di Super Indo ada stok ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "falafel pake bahn apa aja?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "hummus pakai kayumanis berapa gram",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "rekap kebutuhan bahan kebab daging sapi sama nasi biryani kambing masing2 15 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "bumbu keuli instan 1/2 kilo kira2 habis brp duit",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pasar buka jam berapa?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "rekomndasi tempat beli yoghurt",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "komposisi nasi kebuli kambing buat 10 porsi apa aja",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "sesame biasanya ada di Super Indo ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "harga termurah migor dimana ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pesenan shawarma ayam 15porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "beli cumin dimana yang deket?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "catering 60 porsi Martabak Mutabbak, hitungin bahannya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "resep standar Nasi Kebuli Kambing gimana",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Makasih ya",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "supplier hel terdekat dari resto",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "siapin list bahan martabak mutabbak buat 40 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "mau maak falafel 20 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan Nasi Zurbian Kambing 50 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "mau masak Martabak Mutabbak 60 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "draft belanja tabbouleh 10 porsi ya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan shawarma ayam 20 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "takaran ketumbar di Nasi Mandhi Ayam berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "nasi mandhi kambing pakai bawmer berapa gram",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "catering 20 porsi kebab dagig sapi, hitungin bahannya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "estimasi biaya gula putih 5 kilo",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "margarin biasanya ada di toko arab ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "bikin Kofta Daging 50 pax dong list belanjana",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "toko yang jual has dalam di jogja apa aja",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual susu uht di jogja apa aja",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pita bread per kilo brp ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Cariin toko black tea yang murah",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hitung belanjaan roti maryam untuk 60 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Minyak sawit biasanya ada di mirota ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pelanggan komplain Nasi Kebuli Kambing keasinan",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "garlic lagi mahal ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "air bunga mawar ready gak?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "jeruk pecel di Demangan ada stok ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "stok tumbar masih ada?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "siapin list bahan roti maryam buat 20 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "SUPPLIER CENGEK TERDEKAT DARI RESTO",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hitung belanjaan gulai kambing untuk 15 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "estimasi biaya teh 1/2 kilo",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mau masak falafel 5 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "pekak di Super Indo ada stok ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Pamlla buka jam berapa?",
+            "expected": "out_of_scope",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "makasih ya",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "bikin kebab daging sapi 100 pax dong list belanjanya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "resep standar kebab daging sapi gimana",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "rekomendasi tempat beli Bawang bombay",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Nasi Zurbian Kambing 20 porsi, gramasi belanjanya brp?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "bumbu shawarma ayam apa aja ya",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "rose water per kilo brp ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "estimasi biaya wijen 250 gram",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual terigu sama safron sekaligus",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "supplier kapulogo ijo terdekat dari resto",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "takaran jeruk lemon di Nasi Kebuli Kambing berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "di mana bisa dapet teh grosiran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cariin toko nutmeg yang mrah",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "bumbu Shawarma Ayam apa aja ya",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "cek harga yogurt minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Baba Ganush pake bahan apa aja?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "teh adeni 20 porsi, gramasi belanjanya berapa?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "beras basmati tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kapulaga hijau tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "minyak samin tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "daging kambing tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "saffron tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "bawang bombay tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "ayam tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "jintan tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "tepung terigu tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "telur tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan beras basmati di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan kapulaga hijau di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan minyak samin di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan daging kambing di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan saffron di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan bawang bombay di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan ayam di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan jintan di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan tepung terigu di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kehabisan telur di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          }
+        ]
+      },
+      "after": {
+        "accuracy": 0.9846153846153847,
+        "macro_f1": 0.9647487208462818,
+        "classes_absent": [
+          "inventory_status"
+        ],
+        "per_class": {
+          "general_faq": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 14.0
+          },
+          "inventory_status": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+          },
+          "procurement_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 33.0
+          },
+          "supplier_inquiry": {
+            "precision": 0.9821428571428571,
+            "recall": 1.0,
+            "f1-score": 0.990990990990991,
+            "support": 55.0
+          },
+          "urgent_stockout": {
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "f1-score": 0.975609756097561,
+            "support": 20.0
+          },
+          "accuracy": 0.9846153846153847,
+          "macro avg": {
+            "precision": 0.8224206349206349,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.8039572673719015,
+            "support": 130.0
+          },
+          "weighted avg": {
+            "precision": 0.9851190476190474,
+            "recall": 0.9846153846153847,
+            "f1-score": 0.9836449421815275,
+            "support": 130.0
+          }
+        },
+        "confusion": [
+          [
+            14,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            33,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            20
+          ]
+        ],
+        "supplier_as_urgent": 0,
+        "cases": [
+          {
+            "text": "shawarma ayam 10 porsi, gramasi belanjanya berapa?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "draft belanja tabbouleh 60 porsi ya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan gulai kambing 100 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "takaran Tahini di shawarma ayam berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "brp sih beras panjang di Giwangan skrg",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual pasta wijen di jogja apa aja",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual bubuk cabe sama beras panjang sekaligus",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "apa sal tersedia minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "tolong buatin daftar belanja buat Martabak Mutabbak 15 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan Nasi Mandhi Ayam 40 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "brp sih Cabai bubuk di Indorosir skrg",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mau masak teh adeni 30 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "jam berapa resto buka besok?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "bumbu Martabak Mutabbak apa aja ya",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "pesenan nasi kebuli kambing 5porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "pesenan Shawarma Ayam 5porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Jintan putih biasanya ada di toko arab ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kofta daging laku berapa porsi kemarin",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "tolong buatin daftar belanja buat Kopi Arab (Qahw) 50 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Harga dates naik nggak dibanding minggu lalu",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mau masak Martabak Mutabbak 40 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "di mana bisa dapt tomato grosiran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "rekomendasi tempat beli bumbu kebuli instan",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Harga termurah kopi arabi dimana ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "apa daun mentol tersedia minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "beli nutmeg dimana yang deket?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "maraq kambing 30 porsi, gramasi belanjanya brp?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "harga eggs naik nggak dibanding minggu lalu",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "takaran pudina di nasi kebuli kambing berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Demangan masih jual Tahini ga",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hitung belanjaan nasi mandhi kambing untuk 100 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "beli iga kambing dimana yang deket?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "siapin list bahan nasi kebuli kambing buat 100 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "harga jeruk lemon sekarang berapa?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Supplier pudina terdekat dari resto",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cariin toko garlic yang murah",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "review Martabak Mutabbak di gofood jelek nih",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "di mana bisa dapet kapol ijo grosiran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Harga beras basmati sekarang brp?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "bawput lagi mahal ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek ketersediaan beras panjang dong",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "order 15 porsi Maraq Kambing buat acara, tolong list belanja",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Lemon lagi kosong nggak di pasar",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek harga Ketumbar bubuk minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek harga minyak samin onta mnggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pesenan Nasi Kebuli Kambing 15porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "berapa harga Yoghurt plain di pasar",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "roti kebab di Super Indo ada stok ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "falafel pake bahn apa aja?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "hummus pakai kayumanis berapa gram",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "rekap kebutuhan bahan kebab daging sapi sama nasi biryani kambing masing2 15 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "bumbu keuli instan 1/2 kilo kira2 habis brp duit",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pasar buka jam berapa?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "rekomndasi tempat beli yoghurt",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "komposisi nasi kebuli kambing buat 10 porsi apa aja",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "sesame biasanya ada di Super Indo ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "harga termurah migor dimana ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pesenan shawarma ayam 15porsi bikinin draftnya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "beli cumin dimana yang deket?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "catering 60 porsi Martabak Mutabbak, hitungin bahannya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "resep standar Nasi Kebuli Kambing gimana",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Makasih ya",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "supplier hel terdekat dari resto",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "siapin list bahan martabak mutabbak buat 40 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "mau maak falafel 20 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan Nasi Zurbian Kambing 50 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "mau masak Martabak Mutabbak 60 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "draft belanja tabbouleh 10 porsi ya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "besok ada pesanan shawarma ayam 20 porsi, belanja apa aja?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "takaran ketumbar di Nasi Mandhi Ayam berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "nasi mandhi kambing pakai bawmer berapa gram",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "catering 20 porsi kebab dagig sapi, hitungin bahannya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "estimasi biaya gula putih 5 kilo",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "margarin biasanya ada di toko arab ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "bikin Kofta Daging 50 pax dong list belanjana",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "toko yang jual has dalam di jogja apa aja",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual susu uht di jogja apa aja",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pita bread per kilo brp ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Cariin toko black tea yang murah",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hitung belanjaan roti maryam untuk 60 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Minyak sawit biasanya ada di mirota ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "pelanggan komplain Nasi Kebuli Kambing keasinan",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "garlic lagi mahal ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "air bunga mawar ready gak?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "jeruk pecel di Demangan ada stok ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "stok tumbar masih ada?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "siapin list bahan roti maryam buat 20 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "SUPPLIER CENGEK TERDEKAT DARI RESTO",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hitung belanjaan gulai kambing untuk 15 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "estimasi biaya teh 1/2 kilo",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mau masak falafel 5 porsi, butuh beli apa",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "pekak di Super Indo ada stok ga?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Pamlla buka jam berapa?",
+            "expected": "out_of_scope",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "makasih ya",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "bikin kebab daging sapi 100 pax dong list belanjanya",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "resep standar kebab daging sapi gimana",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "rekomendasi tempat beli Bawang bombay",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Nasi Zurbian Kambing 20 porsi, gramasi belanjanya brp?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "bumbu shawarma ayam apa aja ya",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "rose water per kilo brp ya",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "estimasi biaya wijen 250 gram",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "toko yang jual terigu sama safron sekaligus",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "supplier kapulogo ijo terdekat dari resto",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "takaran jeruk lemon di Nasi Kebuli Kambing berapa",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "di mana bisa dapet teh grosiran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cariin toko nutmeg yang mrah",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "bumbu Shawarma Ayam apa aja ya",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "cek harga yogurt minggu ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Baba Ganush pake bahan apa aja?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "teh adeni 20 porsi, gramasi belanjanya berapa?",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "beras basmati tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kapulaga hijau tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "minyak samin tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "daging kambing tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "saffron tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "bawang bombay tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "ayam tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "jintan tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "tepung terigu tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "telur tinggal nol di dapur, tolong prioritaskan belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan beras basmati di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan kapulaga hijau di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan minyak samin di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan daging kambing di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan saffron di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan bawang bombay di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan ayam di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan jintan di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan tepung terigu di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kehabisan telur di resto, masakan tertunda; bantu cari sumber alternatif sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          }
+        ]
+      }
+    },
+    "ds_challenge": {
+      "before": {
+        "accuracy": 0.6153846153846154,
+        "macro_f1": 0.6368421052631579,
+        "classes_absent": [
+          "inventory_status"
+        ],
+        "per_class": {
+          "general_faq": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "inventory_status": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "out_of_scope": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "procurement_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "supplier_inquiry": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.5,
+            "support": 6.0
+          },
+          "urgent_stockout": {
+            "precision": 0.9285714285714286,
+            "recall": 0.5416666666666666,
+            "f1-score": 0.6842105263157895,
+            "support": 24.0
+          },
+          "accuracy": 0.6153846153846154,
+          "macro avg": {
+            "precision": 0.5992063492063492,
+            "recall": 0.5624999999999999,
+            "f1-score": 0.5307017543859649,
+            "support": 39.0
+          },
+          "weighted avg": {
+            "precision": 0.8021978021978021,
+            "recall": 0.6153846153846154,
+            "f1-score": 0.6432748538011697,
+            "support": 39.0
+          }
+        },
+        "confusion": [
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            9,
+            13
+          ]
+        ],
+        "supplier_as_urgent": 0,
+        "cases": [
+          {
+            "text": "aduh, bumbu baharat di dapur sudah ludes, tolong secepatnya dibelikan",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "dapur kehabisan lemon sejak siang, minuman segar tidak bisa dibuat",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "chef minta tolong, ayam broiler tinggal sisa dua potong, malam ini butuh banyak",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "tolong tandai urgent untuk telur ayam, dapur sudah tidak punya sebutir pun",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "ketumbar bubuk habis total padahal besok masak besar, belikan hari ini ya",
+            "expected": "urgent_stockout",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "gudang dapur kosong melompong untuk daun mint, kebutuhan minuman malam ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "paling lambat sore ini harus ada tomat di dapur, stok sudah nol",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "barusan dicek: tepung terigu habis, roti nggak bisa dipanggang, tolong urus cepat",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "stok teh hitam di dapur nggak ada lagi, pelanggan nunggu minum",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mohon prioritas, kismis sama almond habis, dessert sudah dipesan tamu",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "habis nih santan, gulai nggak bisa dimasak, buruan beli",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "lapor, bawang merah di rak dapur tinggal kulitnya, perlu beli segera",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kentang kosong di kitchen, tolong restock kilat",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "darurat pagi ini: minyak goreng sudah habis dan penggorengan belum nyala",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "daging sapi habis, sate nggak bisa jalan hari ini, tolong cari pembeliannya sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "peringatan dapur: pala biji 0, jadwalkan belanja hari ini juga",
+            "expected": "urgent_stockout",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "tolong kabari logistik, jahe di dapur habis dan minuman hangat tertunda",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "wortel sudah nggak ada sama sekali di dapur, sup tidak bisa dimasak, mohon dibeli segera",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "hari ini cabai rawit di dapur sudah kosong, tolong beli sebelum buka",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "out of stock bawang putih di dapur, please buy urgently",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kacang arab habis, hummus kosong, tamu sudah pesan, tolong kejar belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "air mawar nol di dapur, tolong dimasukkan belanja darurat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kapulaga hijau tidak tersisa, kopi arab nggak bisa disajikan, perlu stok sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "mentega habis, pastry berhenti, tolong urus pembelian cepat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "toko Pasar Giwangan lagi kehabisan saffron nggak?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek ketersediaan daging kambing di toko langganan hari ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "harga minyak samin terbaru di supplier berapa?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cari toko yang jual tahini dan sedang ada stok",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "supplier mana yang stok kapulaga hijaunya masih banyak?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "apakah toko di Giwangan sedang kosong untuk roti pita, atau ada kiriman besok?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "buatkan daftar belanja untuk 30 porsi nasi kabsah ayam besok",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "tolong siapkan belanja bahan kebab untuk 20 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "bahan utama hummus apa saja?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "berapa gram beras basmati per porsi nasi kabsah?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "apa beda sumac dan lemon kering di masakan timur tengah?",
+            "expected": "general_faq",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kenapa daging kambing harus dimarinasi semalam?",
+            "expected": "general_faq",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "jam buka pasar induk hari minggu kapan?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "ulasan pelanggan minggu ini bagus nggak?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "lalu lintas ke arah pasar macet tidak?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          }
+        ]
+      },
+      "after": {
+        "accuracy": 0.8974358974358975,
+        "macro_f1": 0.7892517006802722,
+        "classes_absent": [
+          "inventory_status"
+        ],
+        "per_class": {
+          "general_faq": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "inventory_status": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 3.0
+          },
+          "procurement_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "supplier_inquiry": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 6.0
+          },
+          "urgent_stockout": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1-score": 0.9795918367346939,
+            "support": 24.0
+          },
+          "accuracy": 0.8974358974358975,
+          "macro avg": {
+            "precision": 0.7711111111111112,
+            "recall": 0.6388888888888888,
+            "f1-score": 0.6577097505668935,
+            "support": 39.0
+          },
+          "weighted avg": {
+            "precision": 0.9241025641025641,
+            "recall": 0.8974358974358975,
+            "f1-score": 0.8840223268794697,
+            "support": 39.0
+          }
+        },
+        "confusion": [
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            24
+          ]
+        ],
+        "supplier_as_urgent": 0,
+        "cases": [
+          {
+            "text": "aduh, bumbu baharat di dapur sudah ludes, tolong secepatnya dibelikan",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "dapur kehabisan lemon sejak siang, minuman segar tidak bisa dibuat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "chef minta tolong, ayam broiler tinggal sisa dua potong, malam ini butuh banyak",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "tolong tandai urgent untuk telur ayam, dapur sudah tidak punya sebutir pun",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "ketumbar bubuk habis total padahal besok masak besar, belikan hari ini ya",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "gudang dapur kosong melompong untuk daun mint, kebutuhan minuman malam ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "paling lambat sore ini harus ada tomat di dapur, stok sudah nol",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "barusan dicek: tepung terigu habis, roti nggak bisa dipanggang, tolong urus cepat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "stok teh hitam di dapur nggak ada lagi, pelanggan nunggu minum",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "mohon prioritas, kismis sama almond habis, dessert sudah dipesan tamu",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "habis nih santan, gulai nggak bisa dimasak, buruan beli",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "lapor, bawang merah di rak dapur tinggal kulitnya, perlu beli segera",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kentang kosong di kitchen, tolong restock kilat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "darurat pagi ini: minyak goreng sudah habis dan penggorengan belum nyala",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "daging sapi habis, sate nggak bisa jalan hari ini, tolong cari pembeliannya sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "peringatan dapur: pala biji 0, jadwalkan belanja hari ini juga",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "tolong kabari logistik, jahe di dapur habis dan minuman hangat tertunda",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "wortel sudah nggak ada sama sekali di dapur, sup tidak bisa dimasak, mohon dibeli segera",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "hari ini cabai rawit di dapur sudah kosong, tolong beli sebelum buka",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "out of stock bawang putih di dapur, please buy urgently",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kacang arab habis, hummus kosong, tamu sudah pesan, tolong kejar belanja hari ini",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "air mawar nol di dapur, tolong dimasukkan belanja darurat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "kapulaga hijau tidak tersisa, kopi arab nggak bisa disajikan, perlu stok sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "mentega habis, pastry berhenti, tolong urus pembelian cepat",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "toko Pasar Giwangan lagi kehabisan saffron nggak?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cek ketersediaan daging kambing di toko langganan hari ini",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "harga minyak samin terbaru di supplier berapa?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "cari toko yang jual tahini dan sedang ada stok",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "supplier mana yang stok kapulaga hijaunya masih banyak?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "apakah toko di Giwangan sedang kosong untuk roti pita, atau ada kiriman besok?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "buatkan daftar belanja untuk 30 porsi nasi kabsah ayam besok",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "tolong siapkan belanja bahan kebab untuk 20 orang",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "bahan utama hummus apa saja?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "berapa gram beras basmati per porsi nasi kabsah?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "apa beda sumac dan lemon kering di masakan timur tengah?",
+            "expected": "general_faq",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "kenapa daging kambing harus dimarinasi semalam?",
+            "expected": "general_faq",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "jam buka pasar induk hari minggu kapan?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "ulasan pelanggan minggu ini bagus nggak?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "lalu lintas ke arah pasar macet tidak?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          }
+        ]
+      }
+    },
+    "regression": {
+      "before": {
+        "accuracy": 0.4722222222222222,
+        "macro_f1": 0.45874125874125876,
+        "classes_absent": [],
+        "per_class": {
+          "general_faq": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1-score": 0.6,
+            "support": 6.0
+          },
+          "inventory_status": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6.0
+          },
+          "out_of_scope": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1-score": 0.6,
+            "support": 6.0
+          },
+          "procurement_request": {
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.7272727272727273,
+            "support": 6.0
+          },
+          "supplier_inquiry": {
+            "precision": 0.25,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.36363636363636365,
+            "support": 6.0
+          },
+          "urgent_stockout": {
+            "precision": 0.42857142857142855,
+            "recall": 0.5,
+            "f1-score": 0.46153846153846156,
+            "support": 6.0
+          },
+          "accuracy": 0.4722222222222222,
+          "macro avg": {
+            "precision": 0.4964285714285714,
+            "recall": 0.47222222222222215,
+            "f1-score": 0.45874125874125876,
+            "support": 36.0
+          },
+          "weighted avg": {
+            "precision": 0.4964285714285715,
+            "recall": 0.4722222222222222,
+            "f1-score": 0.4587412587412587,
+            "support": 36.0
+          }
+        },
+        "confusion": [
+          [
+            3,
+            0,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            3
+          ]
+        ],
+        "supplier_as_urgent": 1,
+        "cases": [
+          {
+            "text": "Cari supplier daging kambing",
+            "expected": "supplier_inquiry",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Toko mana yang jual ketumbar utuh di Sleman?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Do you know a wholesale supplier for ayam broiler?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Stok ayam di toko langganan kosong. Ada penjual lain yang bisa dihubungi?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Kasih kontak pemasok kunyit bubuk yang melayani restoran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Supplier beras basmati area Bantul siapa aja?",
+            "expected": "supplier_inquiry",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "Dapur kehabisan daging kambing, makan siang batal kalau nggak dapat sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Garam buat layanan siang sudah tinggal nol. Tolong tangani sekarang.",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Cabai di gudang habis, order katering tertahan, cari supplier pengganti secepatnya",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Besok katering tetap jalan tapi persediaan beras di dapur sudah kosong. Tolong segera restock.",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Koki bilang minyak goreng habis total, pembelian harus diprioritaskan sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Stok bawang di dapur sudah nggak ada, pesanan lagi jalan jadi perlu bantuan segera",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Stok bawang merah yang masih ada berapa?",
+            "expected": "inventory_status",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Tampilkan bahan dapur dengan jumlah di atas minimum",
+            "expected": "inventory_status",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Cek persediaan cabai di gudang sekarang",
+            "expected": "inventory_status",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Bawang putih masih tersedia di gudang?",
+            "expected": "inventory_status",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Mau lihat bahan yang stoknya tipis di dapur",
+            "expected": "inventory_status",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Bahan apa aja yang persediaannya masih aman?",
+            "expected": "inventory_status",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Tolong siapkan draft belanja untuk nasi mandhi ayam 12 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Buat daftar pembelian 3 kg ayam dan 500 g bawang merah",
+            "expected": "procurement_request",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Aku mau beli 2 kg cabai merah buat pengadaan minggu depan",
+            "expected": "procurement_request",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Siapkan pesanan bahan untuk 35 porsi kebuli kambing",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Masukkan 2 kg beras basmati ke draft pembelian",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Bikinin daftar belanja untuk 18 porsi falafel",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Apa saja komposisi resep baba ganoush?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Bagaimana cara menyimpan minyak samin setelah dibuka?",
+            "expected": "general_faq",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Bawang bombay dan bawang merah itu sama atau beda?",
+            "expected": "general_faq",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Apa fungsi kapulaga dalam resep nasi kebuli?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Jelaskan SOP penyimpanan daging ayam di dapur",
+            "expected": "general_faq",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Apa komposisi bumbu resep nasi mandhi ayam?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Siapa presiden pertama Amerika?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "Tolong buatkan puisi tentang bulan purnama",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "Berapa harga saham Apple tadi malam?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Ajarin cara bikin perulangan dalam Python",
+            "expected": "out_of_scope",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Jelaskan aturan offside sepak bola",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Bagaimana sejarah pendaratan manusia di bulan?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          }
+        ]
+      },
+      "after": {
+        "accuracy": 0.7222222222222222,
+        "macro_f1": 0.7068570318570319,
+        "classes_absent": [],
+        "per_class": {
+          "general_faq": {
+            "precision": 0.5714285714285714,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6153846153846154,
+            "support": 6.0
+          },
+          "inventory_status": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 6.0
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 6.0
+          },
+          "procurement_request": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "supplier_inquiry": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 6.0
+          },
+          "urgent_stockout": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 6.0
+          },
+          "accuracy": 0.7222222222222222,
+          "macro avg": {
+            "precision": 0.8063492063492063,
+            "recall": 0.7222222222222223,
+            "f1-score": 0.7068570318570319,
+            "support": 36.0
+          },
+          "weighted avg": {
+            "precision": 0.8063492063492065,
+            "recall": 0.7222222222222222,
+            "f1-score": 0.7068570318570319,
+            "support": 36.0
+          }
+        },
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "supplier_as_urgent": 0,
+        "cases": [
+          {
+            "text": "Cari supplier daging kambing",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Toko mana yang jual ketumbar utuh di Sleman?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Do you know a wholesale supplier for ayam broiler?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Stok ayam di toko langganan kosong. Ada penjual lain yang bisa dihubungi?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Kasih kontak pemasok kunyit bubuk yang melayani restoran",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Supplier beras basmati area Bantul siapa aja?",
+            "expected": "supplier_inquiry",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Dapur kehabisan daging kambing, makan siang batal kalau nggak dapat sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Garam buat layanan siang sudah tinggal nol. Tolong tangani sekarang.",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Cabai di gudang habis, order katering tertahan, cari supplier pengganti secepatnya",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Besok katering tetap jalan tapi persediaan beras di dapur sudah kosong. Tolong segera restock.",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Koki bilang minyak goreng habis total, pembelian harus diprioritaskan sekarang",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Stok bawang di dapur sudah nggak ada, pesanan lagi jalan jadi perlu bantuan segera",
+            "expected": "urgent_stockout",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Stok bawang merah yang masih ada berapa?",
+            "expected": "inventory_status",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Tampilkan bahan dapur dengan jumlah di atas minimum",
+            "expected": "inventory_status",
+            "predicted": "inventory_status"
+          },
+          {
+            "text": "Cek persediaan cabai di gudang sekarang",
+            "expected": "inventory_status",
+            "predicted": "inventory_status"
+          },
+          {
+            "text": "Bawang putih masih tersedia di gudang?",
+            "expected": "inventory_status",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Mau lihat bahan yang stoknya tipis di dapur",
+            "expected": "inventory_status",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Bahan apa aja yang persediaannya masih aman?",
+            "expected": "inventory_status",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Tolong siapkan draft belanja untuk nasi mandhi ayam 12 porsi",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Buat daftar pembelian 3 kg ayam dan 500 g bawang merah",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Aku mau beli 2 kg cabai merah buat pengadaan minggu depan",
+            "expected": "procurement_request",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Siapkan pesanan bahan untuk 35 porsi kebuli kambing",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Masukkan 2 kg beras basmati ke draft pembelian",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Bikinin daftar belanja untuk 18 porsi falafel",
+            "expected": "procurement_request",
+            "predicted": "procurement_request"
+          },
+          {
+            "text": "Apa saja komposisi resep baba ganoush?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Bagaimana cara menyimpan minyak samin setelah dibuka?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Bawang bombay dan bawang merah itu sama atau beda?",
+            "expected": "general_faq",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Apa fungsi kapulaga dalam resep nasi kebuli?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Jelaskan SOP penyimpanan daging ayam di dapur",
+            "expected": "general_faq",
+            "predicted": "urgent_stockout"
+          },
+          {
+            "text": "Apa komposisi bumbu resep nasi mandhi ayam?",
+            "expected": "general_faq",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Siapa presiden pertama Amerika?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "Tolong buatkan puisi tentang bulan purnama",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          },
+          {
+            "text": "Berapa harga saham Apple tadi malam?",
+            "expected": "out_of_scope",
+            "predicted": "supplier_inquiry"
+          },
+          {
+            "text": "Ajarin cara bikin perulangan dalam Python",
+            "expected": "out_of_scope",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Jelaskan aturan offside sepak bola",
+            "expected": "out_of_scope",
+            "predicted": "general_faq"
+          },
+          {
+            "text": "Bagaimana sejarah pendaratan manusia di bulan?",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope"
+          }
+        ]
+      }
+    }
+  },
+  "caveat": "All examples are synthetic or authored regression probes; DS urgent train and challenge share an author."
+}

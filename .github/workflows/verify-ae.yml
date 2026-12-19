@@ -3,7 +3,10 @@ name: Verify AE
 on:
   pull_request:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feat/intent-classifier-context
+      - release/ae-intent-dashboard
 
 jobs:
   api-contract:

@@ -6,6 +6,24 @@ from ai_service.interpret import InterpretRequest, interpret
 
 
 class AssistantInterpretTests(unittest.IsolatedAsyncioTestCase):
+    async def test_repair_cart_and_redact_history(self):
+        model = AsyncMock(side_effect=[
+            ({"action": "cart_remove"}, "deepseek"),
+            ({"action": "cart_remove", "cart_item": {"material": "ayam"}}, "deepseek"),
+        ])
+        request = InterpretRequest(message="remove ayam please", routing_mode="actions", cart_enabled=True,
+                                   conversation_turns=[{"user": "hi", "assistant": "Konfirmasi Telegram ABCD1234"}],
+                                   cart_context=[{"material": "Daging Ayam", "quantity": "4.5", "unit": "kg",
+                                                  "supplier": "Toko 081234567890"}], reply_language="en")
+        with patch("ai_service.interpret.llm.generate_json", model):
+            result = await interpret(request)
+        self.assertEqual(result.cart_item.material, "ayam")
+        for call in model.await_args_list:
+            payload = call.args[1]
+            self.assertNotIn("ABCD1234", payload)
+            self.assertNotIn("081234567890", payload)
+            self.assertEqual(json.loads(payload)["cart_context"][0]["quantity"], "4.5")
+
     async def test_supplier_acceptance_requires_active_offer(self):
         model = AsyncMock(return_value=({"action": "cart_apply_supplier_offer", "message": ""}, "deepseek"))
         request = InterpretRequest(message="ambil pilihan toko yang barusan kamu kasih", routing_mode="actions",

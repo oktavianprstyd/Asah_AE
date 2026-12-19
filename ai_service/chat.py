@@ -543,6 +543,14 @@ async def chat(request: ChatRequest) -> ChatResponse:
                                 answer=f"Belum ada menu dengan {'/'.join(conflict)} pada data resep. "
                                        f"Yang tersedia: {', '.join(options)}. Sebutkan salah satunya.",
                                 sources=[], generation_mode="rule")
+        if (os.getenv("AE_USE_SYNTHETIC_DEMO") == "1" and not portions_in(request.message)
+                and re.match(r"^(?:apa\s+)?bahan\s+untuk\b", norm_early)):
+            info = menu_flow.menu_info(mentioned_recipe)
+            session_ctx.remember_menu(request.session_id, mentioned_recipe["recipe_id"], mentioned_recipe["nama_menu"])
+            session_ctx.set_stage(request.session_id, "menu")
+            return ChatResponse(outcome="answered", intent="general_faq", answer=info["answer"],
+                                sources=[Source(source_id=source_id, score=1.0) for source_id in info["sources"]],
+                                generation_mode="structured_data", data_label="synthetic_demo")
 
     # "Saya harus beli berapa?" -> safe target minus current stock, not a stock dump.
     if re.search(r"\b(beli berapa|berapa (?:yang )?(?:harus|perlu) (?:dibeli|beli)|"
@@ -759,8 +767,9 @@ async def chat(request: ChatRequest) -> ChatResponse:
         if llm.available():
             try:
                 interpretation = await interpret_with_gemini(draft_request)
-                mode = llm.provider() if llm.provider() != "none" else "gemini"
-                draft = build_draft_from_interpretation(draft_request, interpretation, generation_mode=mode)
+                draft = build_draft_from_interpretation(
+                    draft_request, interpretation, generation_mode=interpretation.provider
+                )
             except (GeminiError, ValueError):
                 draft = build_draft(draft_request)
         else:

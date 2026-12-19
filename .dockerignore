@@ -7,6 +7,8 @@
 !knowledge_base/**
 !models/
 !models/**
+!dashboard/
+!dashboard/**
 **/__pycache__
 **/*.pyc
 **/.env

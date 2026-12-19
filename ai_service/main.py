@@ -141,12 +141,11 @@ def health() -> dict[str, str]:
     dependencies=[Depends(require_service_token), Depends(rate_limit)],
 )
 async def generate(request: GenerateRequest) -> GenerateResponse:
-    if request.confirmed_quantities_only or not os.getenv("GEMINI_API_KEY"):
+    if request.confirmed_quantities_only or not llm.available():
         return build_draft(request)
     try:
         interpretation = await interpret_with_gemini(request)
-        mode = llm.provider() if llm.provider() != "none" else "gemini"
-        return build_draft_from_interpretation(request, interpretation, generation_mode=mode)
+        return build_draft_from_interpretation(request, interpretation, generation_mode=interpretation.provider)
     except GeminiTimeout as error:
         if limits.upstream_strict():
             raise HTTPException(status_code=504, detail={

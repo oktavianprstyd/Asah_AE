@@ -1,0 +1,1177 @@
+tanggal,id_bahan,nama_bahan,satuan,stok_awal,masuk,keluar,stok_akhir,label_data,stok_minimum
+2026-09-21,DEMO-LAMB,Daging Kambing,g,6800.0,0.0,594.9,6205.1,synthetic_demo,1800
+2026-09-22,DEMO-LAMB,Daging Kambing,g,6205.1,0.0,721.1,5484.0,synthetic_demo,1800
+2026-09-23,DEMO-LAMB,Daging Kambing,g,5484.0,0.0,916.4,4567.6,synthetic_demo,1800
+2026-09-24,DEMO-LAMB,Daging Kambing,g,4567.6,0.0,810.0,3757.6,synthetic_demo,1800
+2026-09-25,DEMO-LAMB,Daging Kambing,g,3757.6,4500,1152.5,7105.1,synthetic_demo,1800
+2026-09-26,DEMO-LAMB,Daging Kambing,g,7105.1,0.0,1316.1,5789.0,synthetic_demo,1800
+2026-09-27,DEMO-LAMB,Daging Kambing,g,5789.0,0.0,1094.1,4694.9,synthetic_demo,1800
+2026-09-28,DEMO-LAMB,Daging Kambing,g,4694.9,0.0,681.9,4013.0,synthetic_demo,1800
+2026-09-29,DEMO-LAMB,Daging Kambing,g,4013.0,4500,786.4,7726.6,synthetic_demo,1800
+2026-09-30,DEMO-LAMB,Daging Kambing,g,7726.6,0.0,717.9,7008.7,synthetic_demo,1800
+2026-10-01,DEMO-LAMB,Daging Kambing,g,7008.7,0.0,780.4,6228.3,synthetic_demo,1800
+2026-10-02,DEMO-LAMB,Daging Kambing,g,6228.3,0.0,1053.8,5174.5,synthetic_demo,1800
+2026-10-03,DEMO-LAMB,Daging Kambing,g,5174.5,0.0,1329.4,3845.1,synthetic_demo,1800
+2026-10-04,DEMO-LAMB,Daging Kambing,g,3845.1,0.0,1182.5,2662.6,synthetic_demo,1800
+2026-10-05,DEMO-LAMB,Daging Kambing,g,2662.6,0.0,674.9,1987.7,synthetic_demo,1800
+2026-10-06,DEMO-LAMB,Daging Kambing,g,1987.7,6500,687.7,7800.0,synthetic_demo,1800
+2026-10-07,DEMO-LAMB,Daging Kambing,g,7800.0,0.0,727.4,7072.6,synthetic_demo,1800
+2026-10-08,DEMO-LAMB,Daging Kambing,g,7072.6,0.0,777.5,6295.1,synthetic_demo,1800
+2026-10-09,DEMO-LAMB,Daging Kambing,g,6295.1,0.0,887.0,5408.1,synthetic_demo,1800
+2026-10-10,DEMO-LAMB,Daging Kambing,g,5408.1,0.0,1351.0,4057.1,synthetic_demo,1800
+2026-10-11,DEMO-LAMB,Daging Kambing,g,4057.1,0.0,1316.5,2740.6,synthetic_demo,1800
+2026-10-12,DEMO-LAMB,Daging Kambing,g,2740.6,0.0,728.5,2012.1,synthetic_demo,1800
+2026-10-13,DEMO-LAMB,Daging Kambing,g,2012.1,6500,661.8,7850.3,synthetic_demo,1800
+2026-10-14,DEMO-LAMB,Daging Kambing,g,7850.3,0.0,938.1,6912.2,synthetic_demo,1800
+2026-10-15,DEMO-LAMB,Daging Kambing,g,6912.2,0.0,804.5,6107.7,synthetic_demo,1800
+2026-10-16,DEMO-LAMB,Daging Kambing,g,6107.7,0.0,935.2,5172.5,synthetic_demo,1800
+2026-10-17,DEMO-LAMB,Daging Kambing,g,5172.5,0.0,1532.5,3640.0,synthetic_demo,1800
+2026-10-18,DEMO-LAMB,Daging Kambing,g,3640.0,0.0,1098.9,2541.1,synthetic_demo,1800
+2026-10-19,DEMO-LAMB,Daging Kambing,g,2541.1,0.0,746.0,1795.1,synthetic_demo,1800
+2026-10-20,DEMO-LAMB,Daging Kambing,g,1795.1,6500,778.1,7517.0,synthetic_demo,1800
+2026-10-21,DEMO-LAMB,Daging Kambing,g,7517.0,0.0,761.9,6755.1,synthetic_demo,1800
+2026-10-22,DEMO-LAMB,Daging Kambing,g,6755.1,0.0,797.1,5958.0,synthetic_demo,1800
+2026-10-23,DEMO-LAMB,Daging Kambing,g,5958.0,0.0,1063.4,4894.6,synthetic_demo,1800
+2026-10-24,DEMO-LAMB,Daging Kambing,g,4894.6,0.0,1094.9,3799.7,synthetic_demo,1800
+2026-10-25,DEMO-LAMB,Daging Kambing,g,3799.7,0.0,1095.6,2704.1,synthetic_demo,1800
+2026-10-26,DEMO-LAMB,Daging Kambing,g,2704.1,0.0,740.8,1963.3,synthetic_demo,1800
+2026-10-27,DEMO-LAMB,Daging Kambing,g,1963.3,6500,692.6,7770.7,synthetic_demo,1800
+2026-10-28,DEMO-LAMB,Daging Kambing,g,7770.7,0.0,871.6,6899.1,synthetic_demo,1800
+2026-10-29,DEMO-LAMB,Daging Kambing,g,6899.1,0.0,833.9,6065.2,synthetic_demo,1800
+2026-10-30,DEMO-LAMB,Daging Kambing,g,6065.2,0.0,927.9,5137.3,synthetic_demo,1800
+2026-10-31,DEMO-LAMB,Daging Kambing,g,5137.3,0.0,1146.2,3991.1,synthetic_demo,1800
+2026-11-01,DEMO-LAMB,Daging Kambing,g,3991.1,0.0,1224.7,2766.4,synthetic_demo,1800
+2026-11-02,DEMO-LAMB,Daging Kambing,g,2766.4,0.0,653.5,2112.9,synthetic_demo,1800
+2026-11-03,DEMO-LAMB,Daging Kambing,g,2112.9,6500,809.3,7803.6,synthetic_demo,1800
+2026-11-04,DEMO-LAMB,Daging Kambing,g,7803.6,0.0,740.9,7062.7,synthetic_demo,1800
+2026-11-05,DEMO-LAMB,Daging Kambing,g,7062.7,0.0,815.8,6246.9,synthetic_demo,1800
+2026-11-06,DEMO-LAMB,Daging Kambing,g,6246.9,0.0,918.5,5328.4,synthetic_demo,1800
+2026-11-07,DEMO-LAMB,Daging Kambing,g,5328.4,0.0,1202.1,4126.3,synthetic_demo,1800
+2026-11-08,DEMO-LAMB,Daging Kambing,g,4126.3,0.0,1195.5,2930.8,synthetic_demo,1800
+2026-11-09,DEMO-LAMB,Daging Kambing,g,2930.8,0.0,695.7,2235.1,synthetic_demo,1800
+2026-11-10,DEMO-LAMB,Daging Kambing,g,2235.1,6500,783.4,7951.7,synthetic_demo,1800
+2026-11-11,DEMO-LAMB,Daging Kambing,g,7951.7,0.0,879.3,7072.4,synthetic_demo,1800
+2026-11-12,DEMO-LAMB,Daging Kambing,g,7072.4,0.0,883.1,6189.3,synthetic_demo,1800
+2026-11-13,DEMO-LAMB,Daging Kambing,g,6189.3,0.0,975.3,5214.0,synthetic_demo,1800
+2026-11-14,DEMO-LAMB,Daging Kambing,g,5214.0,0.0,1419.6,3794.4,synthetic_demo,1800
+2026-11-15,DEMO-LAMB,Daging Kambing,g,3794.4,0.0,1026.3,2768.1,synthetic_demo,1800
+2026-11-16,DEMO-LAMB,Daging Kambing,g,2768.1,0.0,579.0,2189.1,synthetic_demo,1800
+2026-11-17,DEMO-LAMB,Daging Kambing,g,2189.1,6500,717.3,7971.8,synthetic_demo,1800
+2026-11-18,DEMO-LAMB,Daging Kambing,g,7971.8,0.0,864.0,7107.8,synthetic_demo,1800
+2026-11-19,DEMO-LAMB,Daging Kambing,g,7107.8,0.0,896.1,6211.7,synthetic_demo,1800
+2026-11-20,DEMO-LAMB,Daging Kambing,g,6211.7,0.0,953.1,5258.6,synthetic_demo,1800
+2026-11-21,DEMO-LAMB,Daging Kambing,g,5258.6,0.0,1156.3,4102.3,synthetic_demo,1800
+2026-11-22,DEMO-LAMB,Daging Kambing,g,4102.3,0.0,1238.7,2863.6,synthetic_demo,1800
+2026-11-23,DEMO-LAMB,Daging Kambing,g,2863.6,0.0,687.8,2175.8,synthetic_demo,1800
+2026-11-24,DEMO-LAMB,Daging Kambing,g,2175.8,6500,815.5,7860.3,synthetic_demo,1800
+2026-11-25,DEMO-LAMB,Daging Kambing,g,7860.3,0.0,733.1,7127.2,synthetic_demo,1800
+2026-11-26,DEMO-LAMB,Daging Kambing,g,7127.2,0.0,979.5,6147.7,synthetic_demo,1800
+2026-11-27,DEMO-LAMB,Daging Kambing,g,6147.7,0.0,1061.6,5086.1,synthetic_demo,1800
+2026-11-28,DEMO-LAMB,Daging Kambing,g,5086.1,0.0,1167.2,3918.9,synthetic_demo,1800
+2026-11-29,DEMO-LAMB,Daging Kambing,g,3918.9,0.0,1194.6,2724.3,synthetic_demo,1800
+2026-11-30,DEMO-LAMB,Daging Kambing,g,2724.3,0.0,625.5,2098.8,synthetic_demo,1800
+2026-12-01,DEMO-LAMB,Daging Kambing,g,2098.8,6500,826.9,7771.9,synthetic_demo,1800
+2026-12-02,DEMO-LAMB,Daging Kambing,g,7771.9,0.0,926.8,6845.1,synthetic_demo,1800
+2026-12-03,DEMO-LAMB,Daging Kambing,g,6845.1,0.0,945.0,5900.1,synthetic_demo,1800
+2026-12-04,DEMO-LAMB,Daging Kambing,g,5900.1,0.0,1080.8,4819.3,synthetic_demo,1800
+2026-12-05,DEMO-LAMB,Daging Kambing,g,4819.3,0.0,1465.8,3353.5,synthetic_demo,1800
+2026-12-06,DEMO-LAMB,Daging Kambing,g,3353.5,0.0,1147.7,2205.8,synthetic_demo,1800
+2026-12-07,DEMO-LAMB,Daging Kambing,g,2205.8,0.0,622.8,1583.0,synthetic_demo,1800
+2026-12-08,DEMO-LAMB,Daging Kambing,g,1583.0,7000,711.0,7872.0,synthetic_demo,1800
+2026-12-09,DEMO-LAMB,Daging Kambing,g,7872.0,0.0,782.2,7089.8,synthetic_demo,1800
+2026-12-10,DEMO-LAMB,Daging Kambing,g,7089.8,0.0,845.9,6243.9,synthetic_demo,1800
+2026-12-11,DEMO-LAMB,Daging Kambing,g,6243.9,0.0,1159.8,5084.1,synthetic_demo,1800
+2026-12-12,DEMO-LAMB,Daging Kambing,g,5084.1,0.0,1172.9,3911.2,synthetic_demo,1800
+2026-12-13,DEMO-LAMB,Daging Kambing,g,3911.2,0.0,1144.6,2766.6,synthetic_demo,1800
+2026-09-21,DEMO-RICE,Beras C4 Premium,g,28400.0,0.0,2226.4,26173.6,synthetic_demo,5000
+2026-09-22,DEMO-RICE,Beras C4 Premium,g,26173.6,0.0,2595.5,23578.1,synthetic_demo,5000
+2026-09-23,DEMO-RICE,Beras C4 Premium,g,23578.1,0.0,2612.7,20965.4,synthetic_demo,5000
+2026-09-24,DEMO-RICE,Beras C4 Premium,g,20965.4,0.0,3037.5,17927.9,synthetic_demo,5000
+2026-09-25,DEMO-RICE,Beras C4 Premium,g,17927.9,20000,3251.9,34676.0,synthetic_demo,5000
+2026-09-26,DEMO-RICE,Beras C4 Premium,g,34676.0,0.0,3928.5,30747.5,synthetic_demo,5000
+2026-09-27,DEMO-RICE,Beras C4 Premium,g,30747.5,0.0,4012.8,26734.7,synthetic_demo,5000
+2026-09-28,DEMO-RICE,Beras C4 Premium,g,26734.7,0.0,2221.4,24513.3,synthetic_demo,5000
+2026-09-29,DEMO-RICE,Beras C4 Premium,g,24513.3,12500,2814.2,34199.1,synthetic_demo,5000
+2026-09-30,DEMO-RICE,Beras C4 Premium,g,34199.1,0.0,2666.1,31533.0,synthetic_demo,5000
+2026-10-01,DEMO-RICE,Beras C4 Premium,g,31533.0,0.0,2748.3,28784.7,synthetic_demo,5000
+2026-10-02,DEMO-RICE,Beras C4 Premium,g,28784.7,0.0,3114.6,25670.1,synthetic_demo,5000
+2026-10-03,DEMO-RICE,Beras C4 Premium,g,25670.1,0.0,3824.2,21845.9,synthetic_demo,5000
+2026-10-04,DEMO-RICE,Beras C4 Premium,g,21845.9,0.0,3567.1,18278.8,synthetic_demo,5000
+2026-10-05,DEMO-RICE,Beras C4 Premium,g,18278.8,0.0,2287.5,15991.3,synthetic_demo,5000
+2026-10-06,DEMO-RICE,Beras C4 Premium,g,15991.3,20000,2669.6,33321.7,synthetic_demo,5000
+2026-10-07,DEMO-RICE,Beras C4 Premium,g,33321.7,0.0,2925.5,30396.2,synthetic_demo,5000
+2026-10-08,DEMO-RICE,Beras C4 Premium,g,30396.2,0.0,3135.5,27260.7,synthetic_demo,5000
+2026-10-09,DEMO-RICE,Beras C4 Premium,g,27260.7,0.0,3728.4,23532.3,synthetic_demo,5000
+2026-10-10,DEMO-RICE,Beras C4 Premium,g,23532.3,0.0,3919.8,19612.5,synthetic_demo,5000
+2026-10-11,DEMO-RICE,Beras C4 Premium,g,19612.5,0.0,3969.6,15642.9,synthetic_demo,5000
+2026-10-12,DEMO-RICE,Beras C4 Premium,g,15642.9,0.0,2081.1,13561.8,synthetic_demo,5000
+2026-10-13,DEMO-RICE,Beras C4 Premium,g,13561.8,22500,2350.0,33711.8,synthetic_demo,5000
+2026-10-14,DEMO-RICE,Beras C4 Premium,g,33711.8,0.0,2547.2,31164.6,synthetic_demo,5000
+2026-10-15,DEMO-RICE,Beras C4 Premium,g,31164.6,0.0,3187.0,27977.6,synthetic_demo,5000
+2026-10-16,DEMO-RICE,Beras C4 Premium,g,27977.6,0.0,3858.0,24119.6,synthetic_demo,5000
+2026-10-17,DEMO-RICE,Beras C4 Premium,g,24119.6,0.0,4866.4,19253.2,synthetic_demo,5000
+2026-10-18,DEMO-RICE,Beras C4 Premium,g,19253.2,0.0,3721.5,15531.7,synthetic_demo,5000
+2026-10-19,DEMO-RICE,Beras C4 Premium,g,15531.7,0.0,2284.8,13246.9,synthetic_demo,5000
+2026-10-20,DEMO-RICE,Beras C4 Premium,g,13246.9,25000,2797.8,35449.1,synthetic_demo,5000
+2026-10-21,DEMO-RICE,Beras C4 Premium,g,35449.1,0.0,3176.6,32272.5,synthetic_demo,5000
+2026-10-22,DEMO-RICE,Beras C4 Premium,g,32272.5,0.0,2956.5,29316.0,synthetic_demo,5000
+2026-10-23,DEMO-RICE,Beras C4 Premium,g,29316.0,0.0,3202.7,26113.3,synthetic_demo,5000
+2026-10-24,DEMO-RICE,Beras C4 Premium,g,26113.3,0.0,4166.1,21947.2,synthetic_demo,5000
+2026-10-25,DEMO-RICE,Beras C4 Premium,g,21947.2,0.0,3393.8,18553.4,synthetic_demo,5000
+2026-10-26,DEMO-RICE,Beras C4 Premium,g,18553.4,0.0,2331.7,16221.7,synthetic_demo,5000
+2026-10-27,DEMO-RICE,Beras C4 Premium,g,16221.7,20000,2658.3,33563.4,synthetic_demo,5000
+2026-10-28,DEMO-RICE,Beras C4 Premium,g,33563.4,0.0,2905.1,30658.3,synthetic_demo,5000
+2026-10-29,DEMO-RICE,Beras C4 Premium,g,30658.3,0.0,2877.5,27780.8,synthetic_demo,5000
+2026-10-30,DEMO-RICE,Beras C4 Premium,g,27780.8,0.0,3908.8,23872.0,synthetic_demo,5000
+2026-10-31,DEMO-RICE,Beras C4 Premium,g,23872.0,0.0,4511.3,19360.7,synthetic_demo,5000
+2026-11-01,DEMO-RICE,Beras C4 Premium,g,19360.7,0.0,3374.5,15986.2,synthetic_demo,5000
+2026-11-02,DEMO-RICE,Beras C4 Premium,g,15986.2,0.0,2298.1,13688.1,synthetic_demo,5000
+2026-11-03,DEMO-RICE,Beras C4 Premium,g,13688.1,22500,2682.1,33506.0,synthetic_demo,5000
+2026-11-04,DEMO-RICE,Beras C4 Premium,g,33506.0,0.0,2453.1,31052.9,synthetic_demo,5000
+2026-11-05,DEMO-RICE,Beras C4 Premium,g,31052.9,0.0,3220.3,27832.6,synthetic_demo,5000
+2026-11-06,DEMO-RICE,Beras C4 Premium,g,27832.6,0.0,3291.3,24541.3,synthetic_demo,5000
+2026-11-07,DEMO-RICE,Beras C4 Premium,g,24541.3,0.0,4765.5,19775.8,synthetic_demo,5000
+2026-11-08,DEMO-RICE,Beras C4 Premium,g,19775.8,0.0,4065.4,15710.4,synthetic_demo,5000
+2026-11-09,DEMO-RICE,Beras C4 Premium,g,15710.4,0.0,2281.6,13428.8,synthetic_demo,5000
+2026-11-10,DEMO-RICE,Beras C4 Premium,g,13428.8,22500,2783.6,33145.2,synthetic_demo,5000
+2026-11-11,DEMO-RICE,Beras C4 Premium,g,33145.2,0.0,2451.0,30694.2,synthetic_demo,5000
+2026-11-12,DEMO-RICE,Beras C4 Premium,g,30694.2,0.0,3063.2,27631.0,synthetic_demo,5000
+2026-11-13,DEMO-RICE,Beras C4 Premium,g,27631.0,0.0,3462.8,24168.2,synthetic_demo,5000
+2026-11-14,DEMO-RICE,Beras C4 Premium,g,24168.2,0.0,5629.8,18538.4,synthetic_demo,5000
+2026-11-15,DEMO-RICE,Beras C4 Premium,g,18538.4,0.0,3701.4,14837.0,synthetic_demo,5000
+2026-11-16,DEMO-RICE,Beras C4 Premium,g,14837.0,0.0,2571.8,12265.2,synthetic_demo,5000
+2026-11-17,DEMO-RICE,Beras C4 Premium,g,12265.2,25000,2535.1,34730.1,synthetic_demo,5000
+2026-11-18,DEMO-RICE,Beras C4 Premium,g,34730.1,0.0,2437.0,32293.1,synthetic_demo,5000
+2026-11-19,DEMO-RICE,Beras C4 Premium,g,32293.1,0.0,2686.5,29606.6,synthetic_demo,5000
+2026-11-20,DEMO-RICE,Beras C4 Premium,g,29606.6,0.0,3374.0,26232.6,synthetic_demo,5000
+2026-11-21,DEMO-RICE,Beras C4 Premium,g,26232.6,0.0,4315.7,21916.9,synthetic_demo,5000
+2026-11-22,DEMO-RICE,Beras C4 Premium,g,21916.9,0.0,3538.6,18378.3,synthetic_demo,5000
+2026-11-23,DEMO-RICE,Beras C4 Premium,g,18378.3,0.0,2291.7,16086.6,synthetic_demo,5000
+2026-11-24,DEMO-RICE,Beras C4 Premium,g,16086.6,20000,2577.9,33508.7,synthetic_demo,5000
+2026-11-25,DEMO-RICE,Beras C4 Premium,g,33508.7,0.0,2586.3,30922.4,synthetic_demo,5000
+2026-11-26,DEMO-RICE,Beras C4 Premium,g,30922.4,0.0,2836.7,28085.7,synthetic_demo,5000
+2026-11-27,DEMO-RICE,Beras C4 Premium,g,28085.7,0.0,3742.3,24343.4,synthetic_demo,5000
+2026-11-28,DEMO-RICE,Beras C4 Premium,g,24343.4,0.0,3732.7,20610.7,synthetic_demo,5000
+2026-11-29,DEMO-RICE,Beras C4 Premium,g,20610.7,0.0,3692.7,16918.0,synthetic_demo,5000
+2026-11-30,DEMO-RICE,Beras C4 Premium,g,16918.0,0.0,1956.0,14962.0,synthetic_demo,5000
+2026-12-01,DEMO-RICE,Beras C4 Premium,g,14962.0,22500,2239.7,35222.3,synthetic_demo,5000
+2026-12-02,DEMO-RICE,Beras C4 Premium,g,35222.3,0.0,3066.6,32155.7,synthetic_demo,5000
+2026-12-03,DEMO-RICE,Beras C4 Premium,g,32155.7,0.0,3334.9,28820.8,synthetic_demo,5000
+2026-12-04,DEMO-RICE,Beras C4 Premium,g,28820.8,0.0,3080.4,25740.4,synthetic_demo,5000
+2026-12-05,DEMO-RICE,Beras C4 Premium,g,25740.4,0.0,4664.0,21076.4,synthetic_demo,5000
+2026-12-06,DEMO-RICE,Beras C4 Premium,g,21076.4,0.0,3649.4,17427.0,synthetic_demo,5000
+2026-12-07,DEMO-RICE,Beras C4 Premium,g,17427.0,0.0,2208.2,15218.8,synthetic_demo,5000
+2026-12-08,DEMO-RICE,Beras C4 Premium,g,15218.8,22500,2218.1,35500.7,synthetic_demo,5000
+2026-12-09,DEMO-RICE,Beras C4 Premium,g,35500.7,0.0,2922.8,32577.9,synthetic_demo,5000
+2026-12-10,DEMO-RICE,Beras C4 Premium,g,32577.9,0.0,2744.9,29833.0,synthetic_demo,5000
+2026-12-11,DEMO-RICE,Beras C4 Premium,g,29833.0,0.0,3157.8,26675.2,synthetic_demo,5000
+2026-12-12,DEMO-RICE,Beras C4 Premium,g,26675.2,0.0,4691.1,21984.1,synthetic_demo,5000
+2026-12-13,DEMO-RICE,Beras C4 Premium,g,21984.1,0.0,4137.8,17846.3,synthetic_demo,5000
+2026-09-21,DEMO-SAFFRON,Saffron,g,44.0,0.0,2.0,42.0,synthetic_demo,12
+2026-09-22,DEMO-SAFFRON,Saffron,g,42.0,0.0,2.3,39.7,synthetic_demo,12
+2026-09-23,DEMO-SAFFRON,Saffron,g,39.7,0.0,2.4,37.3,synthetic_demo,12
+2026-09-24,DEMO-SAFFRON,Saffron,g,37.3,0.0,2.8,34.5,synthetic_demo,12
+2026-09-25,DEMO-SAFFRON,Saffron,g,34.5,20,2.7,51.8,synthetic_demo,12
+2026-09-26,DEMO-SAFFRON,Saffron,g,51.8,0.0,3.3,48.5,synthetic_demo,12
+2026-09-27,DEMO-SAFFRON,Saffron,g,48.5,0.0,3.2,45.3,synthetic_demo,12
+2026-09-28,DEMO-SAFFRON,Saffron,g,45.3,0.0,2.3,43.0,synthetic_demo,12
+2026-09-29,DEMO-SAFFRON,Saffron,g,43.0,0.0,2.3,40.7,synthetic_demo,12
+2026-09-30,DEMO-SAFFRON,Saffron,g,40.7,0.0,2.6,38.1,synthetic_demo,12
+2026-10-01,DEMO-SAFFRON,Saffron,g,38.1,0.0,2.8,35.3,synthetic_demo,12
+2026-10-02,DEMO-SAFFRON,Saffron,g,35.3,20,3.4,51.9,synthetic_demo,12
+2026-10-03,DEMO-SAFFRON,Saffron,g,51.9,0.0,4.1,47.8,synthetic_demo,12
+2026-10-04,DEMO-SAFFRON,Saffron,g,47.8,0.0,3.5,44.3,synthetic_demo,12
+2026-10-05,DEMO-SAFFRON,Saffron,g,44.3,0.0,2.2,42.1,synthetic_demo,12
+2026-10-06,DEMO-SAFFRON,Saffron,g,42.1,0.0,2.6,39.5,synthetic_demo,12
+2026-10-07,DEMO-SAFFRON,Saffron,g,39.5,0.0,2.4,37.1,synthetic_demo,12
+2026-10-08,DEMO-SAFFRON,Saffron,g,37.1,0.0,2.5,34.6,synthetic_demo,12
+2026-10-09,DEMO-SAFFRON,Saffron,g,34.6,20,3.2,51.4,synthetic_demo,12
+2026-10-10,DEMO-SAFFRON,Saffron,g,51.4,0.0,3.9,47.5,synthetic_demo,12
+2026-10-11,DEMO-SAFFRON,Saffron,g,47.5,0.0,3.4,44.1,synthetic_demo,12
+2026-10-12,DEMO-SAFFRON,Saffron,g,44.1,0.0,1.9,42.2,synthetic_demo,12
+2026-10-13,DEMO-SAFFRON,Saffron,g,42.2,0.0,2.0,40.2,synthetic_demo,12
+2026-10-14,DEMO-SAFFRON,Saffron,g,40.2,0.0,2.4,37.8,synthetic_demo,12
+2026-10-15,DEMO-SAFFRON,Saffron,g,37.8,0.0,3.0,34.8,synthetic_demo,12
+2026-10-16,DEMO-SAFFRON,Saffron,g,34.8,20,3.5,51.3,synthetic_demo,12
+2026-10-17,DEMO-SAFFRON,Saffron,g,51.3,0.0,4.1,47.2,synthetic_demo,12
+2026-10-18,DEMO-SAFFRON,Saffron,g,47.2,0.0,3.2,44.0,synthetic_demo,12
+2026-10-19,DEMO-SAFFRON,Saffron,g,44.0,0.0,2.3,41.7,synthetic_demo,12
+2026-10-20,DEMO-SAFFRON,Saffron,g,41.7,0.0,2.0,39.7,synthetic_demo,12
+2026-10-21,DEMO-SAFFRON,Saffron,g,39.7,0.0,2.7,37.0,synthetic_demo,12
+2026-10-22,DEMO-SAFFRON,Saffron,g,37.0,0.0,2.7,34.3,synthetic_demo,12
+2026-10-23,DEMO-SAFFRON,Saffron,g,34.3,20,2.7,51.6,synthetic_demo,12
+2026-10-24,DEMO-SAFFRON,Saffron,g,51.6,0.0,3.8,47.8,synthetic_demo,12
+2026-10-25,DEMO-SAFFRON,Saffron,g,47.8,0.0,3.4,44.4,synthetic_demo,12
+2026-10-26,DEMO-SAFFRON,Saffron,g,44.4,0.0,2.2,42.2,synthetic_demo,12
+2026-10-27,DEMO-SAFFRON,Saffron,g,42.2,0.0,2.2,40.0,synthetic_demo,12
+2026-10-28,DEMO-SAFFRON,Saffron,g,40.0,0.0,2.3,37.7,synthetic_demo,12
+2026-10-29,DEMO-SAFFRON,Saffron,g,37.7,0.0,2.9,34.8,synthetic_demo,12
+2026-10-30,DEMO-SAFFRON,Saffron,g,34.8,20,2.7,52.1,synthetic_demo,12
+2026-10-31,DEMO-SAFFRON,Saffron,g,52.1,0.0,3.4,48.7,synthetic_demo,12
+2026-11-01,DEMO-SAFFRON,Saffron,g,48.7,0.0,3.3,45.4,synthetic_demo,12
+2026-11-02,DEMO-SAFFRON,Saffron,g,45.4,0.0,2.1,43.3,synthetic_demo,12
+2026-11-03,DEMO-SAFFRON,Saffron,g,43.3,0.0,2.6,40.7,synthetic_demo,12
+2026-11-04,DEMO-SAFFRON,Saffron,g,40.7,0.0,2.8,37.9,synthetic_demo,12
+2026-11-05,DEMO-SAFFRON,Saffron,g,37.9,0.0,2.3,35.6,synthetic_demo,12
+2026-11-06,DEMO-SAFFRON,Saffron,g,35.6,20,3.3,52.3,synthetic_demo,12
+2026-11-07,DEMO-SAFFRON,Saffron,g,52.3,0.0,3.7,48.6,synthetic_demo,12
+2026-11-08,DEMO-SAFFRON,Saffron,g,48.6,0.0,3.5,45.1,synthetic_demo,12
+2026-11-09,DEMO-SAFFRON,Saffron,g,45.1,0.0,2.1,43.0,synthetic_demo,12
+2026-11-10,DEMO-SAFFRON,Saffron,g,43.0,0.0,2.5,40.5,synthetic_demo,12
+2026-11-11,DEMO-SAFFRON,Saffron,g,40.5,0.0,2.3,38.2,synthetic_demo,12
+2026-11-12,DEMO-SAFFRON,Saffron,g,38.2,0.0,2.4,35.8,synthetic_demo,12
+2026-11-13,DEMO-SAFFRON,Saffron,g,35.8,20,2.9,52.9,synthetic_demo,12
+2026-11-14,DEMO-SAFFRON,Saffron,g,52.9,0.0,3.9,49.0,synthetic_demo,12
+2026-11-15,DEMO-SAFFRON,Saffron,g,49.0,0.0,3.7,45.3,synthetic_demo,12
+2026-11-16,DEMO-SAFFRON,Saffron,g,45.3,0.0,1.9,43.4,synthetic_demo,12
+2026-11-17,DEMO-SAFFRON,Saffron,g,43.4,0.0,2.0,41.4,synthetic_demo,12
+2026-11-18,DEMO-SAFFRON,Saffron,g,41.4,0.0,2.7,38.7,synthetic_demo,12
+2026-11-19,DEMO-SAFFRON,Saffron,g,38.7,0.0,2.7,36.0,synthetic_demo,12
+2026-11-20,DEMO-SAFFRON,Saffron,g,36.0,20,3.5,52.5,synthetic_demo,12
+2026-11-21,DEMO-SAFFRON,Saffron,g,52.5,0.0,4.3,48.2,synthetic_demo,12
+2026-11-22,DEMO-SAFFRON,Saffron,g,48.2,0.0,3.9,44.3,synthetic_demo,12
+2026-11-23,DEMO-SAFFRON,Saffron,g,44.3,0.0,1.9,42.4,synthetic_demo,12
+2026-11-24,DEMO-SAFFRON,Saffron,g,42.4,0.0,2.2,40.2,synthetic_demo,12
+2026-11-25,DEMO-SAFFRON,Saffron,g,40.2,0.0,2.8,37.4,synthetic_demo,12
+2026-11-26,DEMO-SAFFRON,Saffron,g,37.4,0.0,2.5,34.9,synthetic_demo,12
+2026-11-27,DEMO-SAFFRON,Saffron,g,34.9,20,2.9,52.0,synthetic_demo,12
+2026-11-28,DEMO-SAFFRON,Saffron,g,52.0,0.0,3.8,48.2,synthetic_demo,12
+2026-11-29,DEMO-SAFFRON,Saffron,g,48.2,0.0,3.3,44.9,synthetic_demo,12
+2026-11-30,DEMO-SAFFRON,Saffron,g,44.9,0.0,2.2,42.7,synthetic_demo,12
+2026-12-01,DEMO-SAFFRON,Saffron,g,42.7,0.0,2.0,40.7,synthetic_demo,12
+2026-12-02,DEMO-SAFFRON,Saffron,g,40.7,0.0,2.3,38.4,synthetic_demo,12
+2026-12-03,DEMO-SAFFRON,Saffron,g,38.4,0.0,2.6,35.8,synthetic_demo,12
+2026-12-04,DEMO-SAFFRON,Saffron,g,35.8,20,3.4,52.4,synthetic_demo,12
+2026-12-05,DEMO-SAFFRON,Saffron,g,52.4,0.0,4.0,48.4,synthetic_demo,12
+2026-12-06,DEMO-SAFFRON,Saffron,g,48.4,0.0,3.1,45.3,synthetic_demo,12
+2026-12-07,DEMO-SAFFRON,Saffron,g,45.3,0.0,2.0,43.3,synthetic_demo,12
+2026-12-08,DEMO-SAFFRON,Saffron,g,43.3,0.0,2.1,41.2,synthetic_demo,12
+2026-12-09,DEMO-SAFFRON,Saffron,g,41.2,0.0,2.7,38.5,synthetic_demo,12
+2026-12-10,DEMO-SAFFRON,Saffron,g,38.5,0.0,2.6,35.9,synthetic_demo,12
+2026-12-11,DEMO-SAFFRON,Saffron,g,35.9,20,2.7,53.2,synthetic_demo,12
+2026-12-12,DEMO-SAFFRON,Saffron,g,53.2,0.0,3.8,49.4,synthetic_demo,12
+2026-12-13,DEMO-SAFFRON,Saffron,g,49.4,0.0,3.9,45.5,synthetic_demo,12
+2026-09-21,DEMO-CHICKEN,Daging Ayam,g,9600.0,0.0,1045.4,8554.6,synthetic_demo,7000
+2026-09-22,DEMO-CHICKEN,Daging Ayam,g,8554.6,0.0,1097.4,7457.2,synthetic_demo,7000
+2026-09-23,DEMO-CHICKEN,Daging Ayam,g,7457.2,0.0,1463.9,5993.3,synthetic_demo,7000
+2026-09-24,DEMO-CHICKEN,Daging Ayam,g,5993.3,0.0,1378.6,4614.7,synthetic_demo,7000
+2026-09-25,DEMO-CHICKEN,Daging Ayam,g,4614.7,7500,1508.2,10606.5,synthetic_demo,7000
+2026-09-26,DEMO-CHICKEN,Daging Ayam,g,10606.5,0.0,2059.0,8547.5,synthetic_demo,7000
+2026-09-27,DEMO-CHICKEN,Daging Ayam,g,8547.5,0.0,1638.4,6909.1,synthetic_demo,7000
+2026-09-28,DEMO-CHICKEN,Daging Ayam,g,6909.1,0.0,1079.7,5829.4,synthetic_demo,7000
+2026-09-29,DEMO-CHICKEN,Daging Ayam,g,5829.4,6000,1337.4,10492.0,synthetic_demo,7000
+2026-09-30,DEMO-CHICKEN,Daging Ayam,g,10492.0,0.0,1399.0,9093.0,synthetic_demo,7000
+2026-10-01,DEMO-CHICKEN,Daging Ayam,g,9093.0,0.0,1255.0,7838.0,synthetic_demo,7000
+2026-10-02,DEMO-CHICKEN,Daging Ayam,g,7838.0,4000,1847.5,9990.5,synthetic_demo,7000
+2026-10-03,DEMO-CHICKEN,Daging Ayam,g,9990.5,0.0,2092.0,7898.5,synthetic_demo,7000
+2026-10-04,DEMO-CHICKEN,Daging Ayam,g,7898.5,0.0,1683.1,6215.4,synthetic_demo,7000
+2026-10-05,DEMO-CHICKEN,Daging Ayam,g,6215.4,0.0,1204.7,5010.7,synthetic_demo,7000
+2026-10-06,DEMO-CHICKEN,Daging Ayam,g,5010.7,7000,1114.5,10896.2,synthetic_demo,7000
+2026-10-07,DEMO-CHICKEN,Daging Ayam,g,10896.2,0.0,1251.2,9645.0,synthetic_demo,7000
+2026-10-08,DEMO-CHICKEN,Daging Ayam,g,9645.0,0.0,1435.0,8210.0,synthetic_demo,7000
+2026-10-09,DEMO-CHICKEN,Daging Ayam,g,8210.0,0.0,1514.3,6695.7,synthetic_demo,7000
+2026-10-10,DEMO-CHICKEN,Daging Ayam,g,6695.7,0.0,2100.4,4595.3,synthetic_demo,7000
+2026-10-11,DEMO-CHICKEN,Daging Ayam,g,4595.3,0.0,1977.4,2617.9,synthetic_demo,7000
+2026-10-12,DEMO-CHICKEN,Daging Ayam,g,2617.9,0.0,1233.9,1384.0,synthetic_demo,7000
+2026-10-13,DEMO-CHICKEN,Daging Ayam,g,1384.0,10500,1332.8,10551.2,synthetic_demo,7000
+2026-10-14,DEMO-CHICKEN,Daging Ayam,g,10551.2,0.0,1356.1,9195.1,synthetic_demo,7000
+2026-10-15,DEMO-CHICKEN,Daging Ayam,g,9195.1,0.0,1385.3,7809.8,synthetic_demo,7000
+2026-10-16,DEMO-CHICKEN,Daging Ayam,g,7809.8,4000,1446.4,10363.4,synthetic_demo,7000
+2026-10-17,DEMO-CHICKEN,Daging Ayam,g,10363.4,0.0,2736.9,7626.5,synthetic_demo,7000
+2026-10-18,DEMO-CHICKEN,Daging Ayam,g,7626.5,0.0,2001.1,5625.4,synthetic_demo,7000
+2026-10-19,DEMO-CHICKEN,Daging Ayam,g,5625.4,0.0,1155.2,4470.2,synthetic_demo,7000
+2026-10-20,DEMO-CHICKEN,Daging Ayam,g,4470.2,7500,1126.6,10843.6,synthetic_demo,7000
+2026-10-21,DEMO-CHICKEN,Daging Ayam,g,10843.6,0.0,1441.1,9402.5,synthetic_demo,7000
+2026-10-22,DEMO-CHICKEN,Daging Ayam,g,9402.5,0.0,1337.8,8064.7,synthetic_demo,7000
+2026-10-23,DEMO-CHICKEN,Daging Ayam,g,8064.7,4000,1488.4,10576.3,synthetic_demo,7000
+2026-10-24,DEMO-CHICKEN,Daging Ayam,g,10576.3,0.0,2242.4,8333.9,synthetic_demo,7000
+2026-10-25,DEMO-CHICKEN,Daging Ayam,g,8333.9,0.0,1785.0,6548.9,synthetic_demo,7000
+2026-10-26,DEMO-CHICKEN,Daging Ayam,g,6548.9,0.0,1063.4,5485.5,synthetic_demo,7000
+2026-10-27,DEMO-CHICKEN,Daging Ayam,g,5485.5,6500,1115.2,10870.3,synthetic_demo,7000
+2026-10-28,DEMO-CHICKEN,Daging Ayam,g,10870.3,0.0,1265.3,9605.0,synthetic_demo,7000
+2026-10-29,DEMO-CHICKEN,Daging Ayam,g,9605.0,0.0,1570.1,8034.9,synthetic_demo,7000
+2026-10-30,DEMO-CHICKEN,Daging Ayam,g,8034.9,4000,1662.1,10372.8,synthetic_demo,7000
+2026-10-31,DEMO-CHICKEN,Daging Ayam,g,10372.8,0.0,1758.5,8614.3,synthetic_demo,7000
+2026-11-01,DEMO-CHICKEN,Daging Ayam,g,8614.3,0.0,2006.4,6607.9,synthetic_demo,7000
+2026-11-02,DEMO-CHICKEN,Daging Ayam,g,6607.9,0.0,1010.4,5597.5,synthetic_demo,7000
+2026-11-03,DEMO-CHICKEN,Daging Ayam,g,5597.5,6500,1285.1,10812.4,synthetic_demo,7000
+2026-11-04,DEMO-CHICKEN,Daging Ayam,g,10812.4,0.0,1481.6,9330.8,synthetic_demo,7000
+2026-11-05,DEMO-CHICKEN,Daging Ayam,g,9330.8,0.0,1242.5,8088.3,synthetic_demo,7000
+2026-11-06,DEMO-CHICKEN,Daging Ayam,g,8088.3,4000,1525.3,10563.0,synthetic_demo,7000
+2026-11-07,DEMO-CHICKEN,Daging Ayam,g,10563.0,0.0,2196.3,8366.7,synthetic_demo,7000
+2026-11-08,DEMO-CHICKEN,Daging Ayam,g,8366.7,0.0,1666.6,6700.1,synthetic_demo,7000
+2026-11-09,DEMO-CHICKEN,Daging Ayam,g,6700.1,0.0,1144.8,5555.3,synthetic_demo,7000
+2026-11-10,DEMO-CHICKEN,Daging Ayam,g,5555.3,6500,1184.3,10871.0,synthetic_demo,7000
+2026-11-11,DEMO-CHICKEN,Daging Ayam,g,10871.0,0.0,1514.1,9356.9,synthetic_demo,7000
+2026-11-12,DEMO-CHICKEN,Daging Ayam,g,9356.9,0.0,1513.5,7843.4,synthetic_demo,7000
+2026-11-13,DEMO-CHICKEN,Daging Ayam,g,7843.4,4000,1697.3,10146.1,synthetic_demo,7000
+2026-11-14,DEMO-CHICKEN,Daging Ayam,g,10146.1,0.0,2168.0,7978.1,synthetic_demo,7000
+2026-11-15,DEMO-CHICKEN,Daging Ayam,g,7978.1,0.0,1982.1,5996.0,synthetic_demo,7000
+2026-11-16,DEMO-CHICKEN,Daging Ayam,g,5996.0,0.0,1053.8,4942.2,synthetic_demo,7000
+2026-11-17,DEMO-CHICKEN,Daging Ayam,g,4942.2,7000,1213.7,10728.5,synthetic_demo,7000
+2026-11-18,DEMO-CHICKEN,Daging Ayam,g,10728.5,0.0,1245.0,9483.5,synthetic_demo,7000
+2026-11-19,DEMO-CHICKEN,Daging Ayam,g,9483.5,0.0,1371.5,8112.0,synthetic_demo,7000
+2026-11-20,DEMO-CHICKEN,Daging Ayam,g,8112.0,4000,1456.9,10655.1,synthetic_demo,7000
+2026-11-21,DEMO-CHICKEN,Daging Ayam,g,10655.1,0.0,2014.9,8640.2,synthetic_demo,7000
+2026-11-22,DEMO-CHICKEN,Daging Ayam,g,8640.2,0.0,1823.6,6816.6,synthetic_demo,7000
+2026-11-23,DEMO-CHICKEN,Daging Ayam,g,6816.6,0.0,1236.6,5580.0,synthetic_demo,7000
+2026-11-24,DEMO-CHICKEN,Daging Ayam,g,5580.0,6500,1141.3,10938.7,synthetic_demo,7000
+2026-11-25,DEMO-CHICKEN,Daging Ayam,g,10938.7,0.0,1503.0,9435.7,synthetic_demo,7000
+2026-11-26,DEMO-CHICKEN,Daging Ayam,g,9435.7,0.0,1286.6,8149.1,synthetic_demo,7000
+2026-11-27,DEMO-CHICKEN,Daging Ayam,g,8149.1,4000,1621.7,10527.4,synthetic_demo,7000
+2026-11-28,DEMO-CHICKEN,Daging Ayam,g,10527.4,0.0,1968.6,8558.8,synthetic_demo,7000
+2026-11-29,DEMO-CHICKEN,Daging Ayam,g,8558.8,0.0,1969.7,6589.1,synthetic_demo,7000
+2026-11-30,DEMO-CHICKEN,Daging Ayam,g,6589.1,0.0,974.6,5614.5,synthetic_demo,7000
+2026-12-01,DEMO-CHICKEN,Daging Ayam,g,5614.5,6500,1179.2,10935.3,synthetic_demo,7000
+2026-12-02,DEMO-CHICKEN,Daging Ayam,g,10935.3,0.0,1396.8,9538.5,synthetic_demo,7000
+2026-12-03,DEMO-CHICKEN,Daging Ayam,g,9538.5,0.0,1277.2,8261.3,synthetic_demo,7000
+2026-12-04,DEMO-CHICKEN,Daging Ayam,g,8261.3,0.0,1469.4,6791.9,synthetic_demo,7000
+2026-12-05,DEMO-CHICKEN,Daging Ayam,g,6791.9,0.0,2121.9,4670.0,synthetic_demo,7000
+2026-12-06,DEMO-CHICKEN,Daging Ayam,g,4670.0,0.0,1832.9,2837.1,synthetic_demo,7000
+2026-12-07,DEMO-CHICKEN,Daging Ayam,g,2837.1,0.0,1039.6,1797.5,synthetic_demo,7000
+2026-12-08,DEMO-CHICKEN,Daging Ayam,g,1797.5,10000,1187.2,10610.3,synthetic_demo,7000
+2026-12-09,DEMO-CHICKEN,Daging Ayam,g,10610.3,0.0,1264.0,9346.3,synthetic_demo,7000
+2026-12-10,DEMO-CHICKEN,Daging Ayam,g,9346.3,0.0,1577.9,7768.4,synthetic_demo,7000
+2026-12-11,DEMO-CHICKEN,Daging Ayam,g,7768.4,4000,1499.1,10269.3,synthetic_demo,7000
+2026-12-12,DEMO-CHICKEN,Daging Ayam,g,10269.3,0.0,1833.8,8435.5,synthetic_demo,7000
+2026-12-13,DEMO-CHICKEN,Daging Ayam,g,8435.5,0.0,1751.7,6683.8,synthetic_demo,7000
+2026-09-21,DEMO-BEEF,Daging Sapi,g,6500.0,0.0,456.4,6043.6,synthetic_demo,2000
+2026-09-22,DEMO-BEEF,Daging Sapi,g,6043.6,0.0,629.3,5414.3,synthetic_demo,2000
+2026-09-23,DEMO-BEEF,Daging Sapi,g,5414.3,0.0,658.1,4756.2,synthetic_demo,2000
+2026-09-24,DEMO-BEEF,Daging Sapi,g,4756.2,0.0,708.8,4047.4,synthetic_demo,2000
+2026-09-25,DEMO-BEEF,Daging Sapi,g,4047.4,4500,851.6,7695.8,synthetic_demo,2000
+2026-09-26,DEMO-BEEF,Daging Sapi,g,7695.8,0.0,947.2,6748.6,synthetic_demo,2000
+2026-09-27,DEMO-BEEF,Daging Sapi,g,6748.6,0.0,883.8,5864.8,synthetic_demo,2000
+2026-09-28,DEMO-BEEF,Daging Sapi,g,5864.8,0.0,597.3,5267.5,synthetic_demo,2000
+2026-09-29,DEMO-BEEF,Daging Sapi,g,5267.5,3000,601.6,7665.9,synthetic_demo,2000
+2026-09-30,DEMO-BEEF,Daging Sapi,g,7665.9,0.0,650.1,7015.8,synthetic_demo,2000
+2026-10-01,DEMO-BEEF,Daging Sapi,g,7015.8,0.0,613.7,6402.1,synthetic_demo,2000
+2026-10-02,DEMO-BEEF,Daging Sapi,g,6402.1,0.0,868.2,5533.9,synthetic_demo,2000
+2026-10-03,DEMO-BEEF,Daging Sapi,g,5533.9,0.0,875.8,4658.1,synthetic_demo,2000
+2026-10-04,DEMO-BEEF,Daging Sapi,g,4658.1,0.0,826.8,3831.3,synthetic_demo,2000
+2026-10-05,DEMO-BEEF,Daging Sapi,g,3831.3,0.0,575.2,3256.1,synthetic_demo,2000
+2026-10-06,DEMO-BEEF,Daging Sapi,g,3256.1,5000,646.3,7609.8,synthetic_demo,2000
+2026-10-07,DEMO-BEEF,Daging Sapi,g,7609.8,0.0,617.9,6991.9,synthetic_demo,2000
+2026-10-08,DEMO-BEEF,Daging Sapi,g,6991.9,0.0,721.3,6270.6,synthetic_demo,2000
+2026-10-09,DEMO-BEEF,Daging Sapi,g,6270.6,0.0,842.8,5427.8,synthetic_demo,2000
+2026-10-10,DEMO-BEEF,Daging Sapi,g,5427.8,0.0,964.8,4463.0,synthetic_demo,2000
+2026-10-11,DEMO-BEEF,Daging Sapi,g,4463.0,0.0,950.9,3512.1,synthetic_demo,2000
+2026-10-12,DEMO-BEEF,Daging Sapi,g,3512.1,0.0,510.5,3001.6,synthetic_demo,2000
+2026-10-13,DEMO-BEEF,Daging Sapi,g,3001.6,5500,589.9,7911.7,synthetic_demo,2000
+2026-10-14,DEMO-BEEF,Daging Sapi,g,7911.7,0.0,622.9,7288.8,synthetic_demo,2000
+2026-10-15,DEMO-BEEF,Daging Sapi,g,7288.8,0.0,725.7,6563.1,synthetic_demo,2000
+2026-10-16,DEMO-BEEF,Daging Sapi,g,6563.1,0.0,752.8,5810.3,synthetic_demo,2000
+2026-10-17,DEMO-BEEF,Daging Sapi,g,5810.3,0.0,1273.2,4537.1,synthetic_demo,2000
+2026-10-18,DEMO-BEEF,Daging Sapi,g,4537.1,0.0,879.0,3658.1,synthetic_demo,2000
+2026-10-19,DEMO-BEEF,Daging Sapi,g,3658.1,0.0,502.0,3156.1,synthetic_demo,2000
+2026-10-20,DEMO-BEEF,Daging Sapi,g,3156.1,5500,612.6,8043.5,synthetic_demo,2000
+2026-10-21,DEMO-BEEF,Daging Sapi,g,8043.5,0.0,652.6,7390.9,synthetic_demo,2000
+2026-10-22,DEMO-BEEF,Daging Sapi,g,7390.9,0.0,725.2,6665.7,synthetic_demo,2000
+2026-10-23,DEMO-BEEF,Daging Sapi,g,6665.7,0.0,747.6,5918.1,synthetic_demo,2000
+2026-10-24,DEMO-BEEF,Daging Sapi,g,5918.1,0.0,893.1,5025.0,synthetic_demo,2000
+2026-10-25,DEMO-BEEF,Daging Sapi,g,5025.0,0.0,798.7,4226.3,synthetic_demo,2000
+2026-10-26,DEMO-BEEF,Daging Sapi,g,4226.3,0.0,452.5,3773.8,synthetic_demo,2000
+2026-10-27,DEMO-BEEF,Daging Sapi,g,3773.8,4500,536.7,7737.1,synthetic_demo,2000
+2026-10-28,DEMO-BEEF,Daging Sapi,g,7737.1,0.0,727.6,7009.5,synthetic_demo,2000
+2026-10-29,DEMO-BEEF,Daging Sapi,g,7009.5,0.0,738.9,6270.6,synthetic_demo,2000
+2026-10-30,DEMO-BEEF,Daging Sapi,g,6270.6,0.0,905.3,5365.3,synthetic_demo,2000
+2026-10-31,DEMO-BEEF,Daging Sapi,g,5365.3,0.0,898.6,4466.7,synthetic_demo,2000
+2026-11-01,DEMO-BEEF,Daging Sapi,g,4466.7,0.0,868.0,3598.7,synthetic_demo,2000
+2026-11-02,DEMO-BEEF,Daging Sapi,g,3598.7,0.0,500.2,3098.5,synthetic_demo,2000
+2026-11-03,DEMO-BEEF,Daging Sapi,g,3098.5,5500,586.9,8011.6,synthetic_demo,2000
+2026-11-04,DEMO-BEEF,Daging Sapi,g,8011.6,0.0,699.0,7312.6,synthetic_demo,2000
+2026-11-05,DEMO-BEEF,Daging Sapi,g,7312.6,0.0,629.9,6682.7,synthetic_demo,2000
+2026-11-06,DEMO-BEEF,Daging Sapi,g,6682.7,0.0,782.4,5900.3,synthetic_demo,2000
+2026-11-07,DEMO-BEEF,Daging Sapi,g,5900.3,0.0,901.3,4999.0,synthetic_demo,2000
+2026-11-08,DEMO-BEEF,Daging Sapi,g,4999.0,0.0,930.3,4068.7,synthetic_demo,2000
+2026-11-09,DEMO-BEEF,Daging Sapi,g,4068.7,0.0,574.7,3494.0,synthetic_demo,2000
+2026-11-10,DEMO-BEEF,Daging Sapi,g,3494.0,5000,549.8,7944.2,synthetic_demo,2000
+2026-11-11,DEMO-BEEF,Daging Sapi,g,7944.2,0.0,616.8,7327.4,synthetic_demo,2000
+2026-11-12,DEMO-BEEF,Daging Sapi,g,7327.4,0.0,683.4,6644.0,synthetic_demo,2000
+2026-11-13,DEMO-BEEF,Daging Sapi,g,6644.0,0.0,747.1,5896.9,synthetic_demo,2000
+2026-11-14,DEMO-BEEF,Daging Sapi,g,5896.9,0.0,1058.6,4838.3,synthetic_demo,2000
+2026-11-15,DEMO-BEEF,Daging Sapi,g,4838.3,0.0,782.0,4056.3,synthetic_demo,2000
+2026-11-16,DEMO-BEEF,Daging Sapi,g,4056.3,0.0,544.5,3511.8,synthetic_demo,2000
+2026-11-17,DEMO-BEEF,Daging Sapi,g,3511.8,5000,578.0,7933.8,synthetic_demo,2000
+2026-11-18,DEMO-BEEF,Daging Sapi,g,7933.8,0.0,649.0,7284.8,synthetic_demo,2000
+2026-11-19,DEMO-BEEF,Daging Sapi,g,7284.8,0.0,716.2,6568.6,synthetic_demo,2000
+2026-11-20,DEMO-BEEF,Daging Sapi,g,6568.6,0.0,689.2,5879.4,synthetic_demo,2000
+2026-11-21,DEMO-BEEF,Daging Sapi,g,5879.4,0.0,1030.0,4849.4,synthetic_demo,2000
+2026-11-22,DEMO-BEEF,Daging Sapi,g,4849.4,0.0,825.2,4024.2,synthetic_demo,2000
+2026-11-23,DEMO-BEEF,Daging Sapi,g,4024.2,0.0,582.6,3441.6,synthetic_demo,2000
+2026-11-24,DEMO-BEEF,Daging Sapi,g,3441.6,5000,670.5,7771.1,synthetic_demo,2000
+2026-11-25,DEMO-BEEF,Daging Sapi,g,7771.1,0.0,659.8,7111.3,synthetic_demo,2000
+2026-11-26,DEMO-BEEF,Daging Sapi,g,7111.3,0.0,710.6,6400.7,synthetic_demo,2000
+2026-11-27,DEMO-BEEF,Daging Sapi,g,6400.7,0.0,754.0,5646.7,synthetic_demo,2000
+2026-11-28,DEMO-BEEF,Daging Sapi,g,5646.7,0.0,889.6,4757.1,synthetic_demo,2000
+2026-11-29,DEMO-BEEF,Daging Sapi,g,4757.1,0.0,987.0,3770.1,synthetic_demo,2000
+2026-11-30,DEMO-BEEF,Daging Sapi,g,3770.1,0.0,454.9,3315.2,synthetic_demo,2000
+2026-12-01,DEMO-BEEF,Daging Sapi,g,3315.2,5000,549.5,7765.7,synthetic_demo,2000
+2026-12-02,DEMO-BEEF,Daging Sapi,g,7765.7,0.0,698.4,7067.3,synthetic_demo,2000
+2026-12-03,DEMO-BEEF,Daging Sapi,g,7067.3,0.0,677.7,6389.6,synthetic_demo,2000
+2026-12-04,DEMO-BEEF,Daging Sapi,g,6389.6,0.0,792.3,5597.3,synthetic_demo,2000
+2026-12-05,DEMO-BEEF,Daging Sapi,g,5597.3,0.0,1300.1,4297.2,synthetic_demo,2000
+2026-12-06,DEMO-BEEF,Daging Sapi,g,4297.2,0.0,1024.2,3273.0,synthetic_demo,2000
+2026-12-07,DEMO-BEEF,Daging Sapi,g,3273.0,0.0,568.2,2704.8,synthetic_demo,2000
+2026-12-08,DEMO-BEEF,Daging Sapi,g,2704.8,6000,603.7,8101.1,synthetic_demo,2000
+2026-12-09,DEMO-BEEF,Daging Sapi,g,8101.1,0.0,671.6,7429.5,synthetic_demo,2000
+2026-12-10,DEMO-BEEF,Daging Sapi,g,7429.5,0.0,777.4,6652.1,synthetic_demo,2000
+2026-12-11,DEMO-BEEF,Daging Sapi,g,6652.1,0.0,737.7,5914.4,synthetic_demo,2000
+2026-12-12,DEMO-BEEF,Daging Sapi,g,5914.4,0.0,1100.4,4814.0,synthetic_demo,2000
+2026-12-13,DEMO-BEEF,Daging Sapi,g,4814.0,0.0,940.4,3873.6,synthetic_demo,2000
+2026-09-21,DEMO-BASMATI,Beras Basmati,g,18100.0,0.0,1382.7,16717.3,synthetic_demo,5500
+2026-09-22,DEMO-BASMATI,Beras Basmati,g,16717.3,10000,1793.8,24923.5,synthetic_demo,5500
+2026-09-23,DEMO-BASMATI,Beras Basmati,g,24923.5,0.0,1781.9,23141.6,synthetic_demo,5500
+2026-09-24,DEMO-BASMATI,Beras Basmati,g,23141.6,0.0,1912.0,21229.6,synthetic_demo,5500
+2026-09-25,DEMO-BASMATI,Beras Basmati,g,21229.6,0.0,2547.7,18681.9,synthetic_demo,5500
+2026-09-26,DEMO-BASMATI,Beras Basmati,g,18681.9,0.0,2914.0,15767.9,synthetic_demo,5500
+2026-09-27,DEMO-BASMATI,Beras Basmati,g,15767.9,0.0,2761.0,13006.9,synthetic_demo,5500
+2026-09-28,DEMO-BASMATI,Beras Basmati,g,13006.9,0.0,1723.2,11283.7,synthetic_demo,5500
+2026-09-29,DEMO-BASMATI,Beras Basmati,g,11283.7,15000,1957.3,24326.4,synthetic_demo,5500
+2026-09-30,DEMO-BASMATI,Beras Basmati,g,24326.4,0.0,2070.5,22255.9,synthetic_demo,5500
+2026-10-01,DEMO-BASMATI,Beras Basmati,g,22255.9,0.0,1756.7,20499.2,synthetic_demo,5500
+2026-10-02,DEMO-BASMATI,Beras Basmati,g,20499.2,0.0,2379.5,18119.7,synthetic_demo,5500
+2026-10-03,DEMO-BASMATI,Beras Basmati,g,18119.7,0.0,2794.4,15325.3,synthetic_demo,5500
+2026-10-04,DEMO-BASMATI,Beras Basmati,g,15325.3,0.0,2444.6,12880.7,synthetic_demo,5500
+2026-10-05,DEMO-BASMATI,Beras Basmati,g,12880.7,0.0,1519.0,11361.7,synthetic_demo,5500
+2026-10-06,DEMO-BASMATI,Beras Basmati,g,11361.7,15000,1755.6,24606.1,synthetic_demo,5500
+2026-10-07,DEMO-BASMATI,Beras Basmati,g,24606.1,0.0,1681.7,22924.4,synthetic_demo,5500
+2026-10-08,DEMO-BASMATI,Beras Basmati,g,22924.4,0.0,1942.9,20981.5,synthetic_demo,5500
+2026-10-09,DEMO-BASMATI,Beras Basmati,g,20981.5,0.0,2118.3,18863.2,synthetic_demo,5500
+2026-10-10,DEMO-BASMATI,Beras Basmati,g,18863.2,0.0,2674.5,16188.7,synthetic_demo,5500
+2026-10-11,DEMO-BASMATI,Beras Basmati,g,16188.7,0.0,2885.3,13303.4,synthetic_demo,5500
+2026-10-12,DEMO-BASMATI,Beras Basmati,g,13303.4,0.0,1436.8,11866.6,synthetic_demo,5500
+2026-10-13,DEMO-BASMATI,Beras Basmati,g,11866.6,15000,1816.4,25050.2,synthetic_demo,5500
+2026-10-14,DEMO-BASMATI,Beras Basmati,g,25050.2,0.0,1903.4,23146.8,synthetic_demo,5500
+2026-10-15,DEMO-BASMATI,Beras Basmati,g,23146.8,0.0,2028.0,21118.8,synthetic_demo,5500
+2026-10-16,DEMO-BASMATI,Beras Basmati,g,21118.8,0.0,2382.9,18735.9,synthetic_demo,5500
+2026-10-17,DEMO-BASMATI,Beras Basmati,g,18735.9,0.0,3687.9,15048.0,synthetic_demo,5500
+2026-10-18,DEMO-BASMATI,Beras Basmati,g,15048.0,0.0,2994.5,12053.5,synthetic_demo,5500
+2026-10-19,DEMO-BASMATI,Beras Basmati,g,12053.5,0.0,1677.0,10376.5,synthetic_demo,5500
+2026-10-20,DEMO-BASMATI,Beras Basmati,g,10376.5,15000,1874.9,23501.6,synthetic_demo,5500
+2026-10-21,DEMO-BASMATI,Beras Basmati,g,23501.6,0.0,1997.0,21504.6,synthetic_demo,5500
+2026-10-22,DEMO-BASMATI,Beras Basmati,g,21504.6,0.0,1810.4,19694.2,synthetic_demo,5500
+2026-10-23,DEMO-BASMATI,Beras Basmati,g,19694.2,0.0,2149.8,17544.4,synthetic_demo,5500
+2026-10-24,DEMO-BASMATI,Beras Basmati,g,17544.4,0.0,2779.1,14765.3,synthetic_demo,5500
+2026-10-25,DEMO-BASMATI,Beras Basmati,g,14765.3,0.0,2280.7,12484.6,synthetic_demo,5500
+2026-10-26,DEMO-BASMATI,Beras Basmati,g,12484.6,0.0,1616.9,10867.7,synthetic_demo,5500
+2026-10-27,DEMO-BASMATI,Beras Basmati,g,10867.7,15000,1816.9,24050.8,synthetic_demo,5500
+2026-10-28,DEMO-BASMATI,Beras Basmati,g,24050.8,0.0,1664.4,22386.4,synthetic_demo,5500
+2026-10-29,DEMO-BASMATI,Beras Basmati,g,22386.4,0.0,1829.8,20556.6,synthetic_demo,5500
+2026-10-30,DEMO-BASMATI,Beras Basmati,g,20556.6,0.0,2335.2,18221.4,synthetic_demo,5500
+2026-10-31,DEMO-BASMATI,Beras Basmati,g,18221.4,0.0,3104.4,15117.0,synthetic_demo,5500
+2026-11-01,DEMO-BASMATI,Beras Basmati,g,15117.0,0.0,2691.1,12425.9,synthetic_demo,5500
+2026-11-02,DEMO-BASMATI,Beras Basmati,g,12425.9,0.0,1617.2,10808.7,synthetic_demo,5500
+2026-11-03,DEMO-BASMATI,Beras Basmati,g,10808.7,15000,1615.7,24193.0,synthetic_demo,5500
+2026-11-04,DEMO-BASMATI,Beras Basmati,g,24193.0,0.0,2108.0,22085.0,synthetic_demo,5500
+2026-11-05,DEMO-BASMATI,Beras Basmati,g,22085.0,0.0,2135.0,19950.0,synthetic_demo,5500
+2026-11-06,DEMO-BASMATI,Beras Basmati,g,19950.0,0.0,2028.6,17921.4,synthetic_demo,5500
+2026-11-07,DEMO-BASMATI,Beras Basmati,g,17921.4,0.0,2800.8,15120.6,synthetic_demo,5500
+2026-11-08,DEMO-BASMATI,Beras Basmati,g,15120.6,0.0,2642.1,12478.5,synthetic_demo,5500
+2026-11-09,DEMO-BASMATI,Beras Basmati,g,12478.5,0.0,1528.7,10949.8,synthetic_demo,5500
+2026-11-10,DEMO-BASMATI,Beras Basmati,g,10949.8,15000,1732.9,24216.9,synthetic_demo,5500
+2026-11-11,DEMO-BASMATI,Beras Basmati,g,24216.9,0.0,1850.9,22366.0,synthetic_demo,5500
+2026-11-12,DEMO-BASMATI,Beras Basmati,g,22366.0,0.0,1830.5,20535.5,synthetic_demo,5500
+2026-11-13,DEMO-BASMATI,Beras Basmati,g,20535.5,0.0,2098.1,18437.4,synthetic_demo,5500
+2026-11-14,DEMO-BASMATI,Beras Basmati,g,18437.4,0.0,3368.7,15068.7,synthetic_demo,5500
+2026-11-15,DEMO-BASMATI,Beras Basmati,g,15068.7,0.0,2433.7,12635.0,synthetic_demo,5500
+2026-11-16,DEMO-BASMATI,Beras Basmati,g,12635.0,0.0,1480.4,11154.6,synthetic_demo,5500
+2026-11-17,DEMO-BASMATI,Beras Basmati,g,11154.6,15000,1957.3,24197.3,synthetic_demo,5500
+2026-11-18,DEMO-BASMATI,Beras Basmati,g,24197.3,0.0,1820.7,22376.6,synthetic_demo,5500
+2026-11-19,DEMO-BASMATI,Beras Basmati,g,22376.6,0.0,2042.7,20333.9,synthetic_demo,5500
+2026-11-20,DEMO-BASMATI,Beras Basmati,g,20333.9,0.0,2488.6,17845.3,synthetic_demo,5500
+2026-11-21,DEMO-BASMATI,Beras Basmati,g,17845.3,0.0,3230.6,14614.7,synthetic_demo,5500
+2026-11-22,DEMO-BASMATI,Beras Basmati,g,14614.7,0.0,2326.9,12287.8,synthetic_demo,5500
+2026-11-23,DEMO-BASMATI,Beras Basmati,g,12287.8,0.0,1518.1,10769.7,synthetic_demo,5500
+2026-11-24,DEMO-BASMATI,Beras Basmati,g,10769.7,15000,1596.7,24173.0,synthetic_demo,5500
+2026-11-25,DEMO-BASMATI,Beras Basmati,g,24173.0,0.0,1640.7,22532.3,synthetic_demo,5500
+2026-11-26,DEMO-BASMATI,Beras Basmati,g,22532.3,0.0,1972.9,20559.4,synthetic_demo,5500
+2026-11-27,DEMO-BASMATI,Beras Basmati,g,20559.4,0.0,2564.9,17994.5,synthetic_demo,5500
+2026-11-28,DEMO-BASMATI,Beras Basmati,g,17994.5,0.0,3147.1,14847.4,synthetic_demo,5500
+2026-11-29,DEMO-BASMATI,Beras Basmati,g,14847.4,0.0,2945.8,11901.6,synthetic_demo,5500
+2026-11-30,DEMO-BASMATI,Beras Basmati,g,11901.6,0.0,1392.2,10509.4,synthetic_demo,5500
+2026-12-01,DEMO-BASMATI,Beras Basmati,g,10509.4,15000,1781.8,23727.6,synthetic_demo,5500
+2026-12-02,DEMO-BASMATI,Beras Basmati,g,23727.6,0.0,2071.2,21656.4,synthetic_demo,5500
+2026-12-03,DEMO-BASMATI,Beras Basmati,g,21656.4,0.0,1876.4,19780.0,synthetic_demo,5500
+2026-12-04,DEMO-BASMATI,Beras Basmati,g,19780.0,0.0,2257.7,17522.3,synthetic_demo,5500
+2026-12-05,DEMO-BASMATI,Beras Basmati,g,17522.3,0.0,2991.9,14530.4,synthetic_demo,5500
+2026-12-06,DEMO-BASMATI,Beras Basmati,g,14530.4,0.0,2296.9,12233.5,synthetic_demo,5500
+2026-12-07,DEMO-BASMATI,Beras Basmati,g,12233.5,0.0,1718.6,10514.9,synthetic_demo,5500
+2026-12-08,DEMO-BASMATI,Beras Basmati,g,10514.9,15000,1766.3,23748.6,synthetic_demo,5500
+2026-12-09,DEMO-BASMATI,Beras Basmati,g,23748.6,0.0,1669.6,22079.0,synthetic_demo,5500
+2026-12-10,DEMO-BASMATI,Beras Basmati,g,22079.0,0.0,1835.3,20243.7,synthetic_demo,5500
+2026-12-11,DEMO-BASMATI,Beras Basmati,g,20243.7,0.0,2131.1,18112.6,synthetic_demo,5500
+2026-12-12,DEMO-BASMATI,Beras Basmati,g,18112.6,0.0,2518.6,15594.0,synthetic_demo,5500
+2026-12-13,DEMO-BASMATI,Beras Basmati,g,15594.0,0.0,2989.5,12604.5,synthetic_demo,5500
+2026-09-21,DEMO-GARLIC,Bawang Putih,g,1350.0,0.0,125.8,1224.2,synthetic_demo,390
+2026-09-22,DEMO-GARLIC,Bawang Putih,g,1224.2,0.0,112.0,1112.2,synthetic_demo,390
+2026-09-23,DEMO-GARLIC,Bawang Putih,g,1112.2,0.0,158.8,953.4,synthetic_demo,390
+2026-09-24,DEMO-GARLIC,Bawang Putih,g,953.4,0.0,135.2,818.2,synthetic_demo,390
+2026-09-25,DEMO-GARLIC,Bawang Putih,g,818.2,900,188.9,1529.3,synthetic_demo,390
+2026-09-26,DEMO-GARLIC,Bawang Putih,g,1529.3,0.0,207.8,1321.5,synthetic_demo,390
+2026-09-27,DEMO-GARLIC,Bawang Putih,g,1321.5,0.0,220.4,1101.1,synthetic_demo,390
+2026-09-28,DEMO-GARLIC,Bawang Putih,g,1101.1,0.0,99.6,1001.5,synthetic_demo,390
+2026-09-29,DEMO-GARLIC,Bawang Putih,g,1001.5,700,131.3,1570.2,synthetic_demo,390
+2026-09-30,DEMO-GARLIC,Bawang Putih,g,1570.2,0.0,127.7,1442.5,synthetic_demo,390
+2026-10-01,DEMO-GARLIC,Bawang Putih,g,1442.5,0.0,156.6,1285.9,synthetic_demo,390
+2026-10-02,DEMO-GARLIC,Bawang Putih,g,1285.9,0.0,190.0,1095.9,synthetic_demo,390
+2026-10-03,DEMO-GARLIC,Bawang Putih,g,1095.9,0.0,209.2,886.7,synthetic_demo,390
+2026-10-04,DEMO-GARLIC,Bawang Putih,g,886.7,0.0,210.6,676.1,synthetic_demo,390
+2026-10-05,DEMO-GARLIC,Bawang Putih,g,676.1,0.0,108.2,567.9,synthetic_demo,390
+2026-10-06,DEMO-GARLIC,Bawang Putih,g,567.9,1200,135.5,1632.4,synthetic_demo,390
+2026-10-07,DEMO-GARLIC,Bawang Putih,g,1632.4,0.0,138.4,1494.0,synthetic_demo,390
+2026-10-08,DEMO-GARLIC,Bawang Putih,g,1494.0,0.0,138.9,1355.1,synthetic_demo,390
+2026-10-09,DEMO-GARLIC,Bawang Putih,g,1355.1,0.0,148.6,1206.5,synthetic_demo,390
+2026-10-10,DEMO-GARLIC,Bawang Putih,g,1206.5,0.0,231.5,975.0,synthetic_demo,390
+2026-10-11,DEMO-GARLIC,Bawang Putih,g,975.0,0.0,184.7,790.3,synthetic_demo,390
+2026-10-12,DEMO-GARLIC,Bawang Putih,g,790.3,0.0,106.1,684.2,synthetic_demo,390
+2026-10-13,DEMO-GARLIC,Bawang Putih,g,684.2,1100,138.0,1646.2,synthetic_demo,390
+2026-10-14,DEMO-GARLIC,Bawang Putih,g,1646.2,0.0,153.0,1493.2,synthetic_demo,390
+2026-10-15,DEMO-GARLIC,Bawang Putih,g,1493.2,0.0,157.1,1336.1,synthetic_demo,390
+2026-10-16,DEMO-GARLIC,Bawang Putih,g,1336.1,0.0,154.7,1181.4,synthetic_demo,390
+2026-10-17,DEMO-GARLIC,Bawang Putih,g,1181.4,0.0,245.3,936.1,synthetic_demo,390
+2026-10-18,DEMO-GARLIC,Bawang Putih,g,936.1,0.0,205.5,730.6,synthetic_demo,390
+2026-10-19,DEMO-GARLIC,Bawang Putih,g,730.6,0.0,113.3,617.3,synthetic_demo,390
+2026-10-20,DEMO-GARLIC,Bawang Putih,g,617.3,1100,141.9,1575.4,synthetic_demo,390
+2026-10-21,DEMO-GARLIC,Bawang Putih,g,1575.4,0.0,134.1,1441.3,synthetic_demo,390
+2026-10-22,DEMO-GARLIC,Bawang Putih,g,1441.3,0.0,148.4,1292.9,synthetic_demo,390
+2026-10-23,DEMO-GARLIC,Bawang Putih,g,1292.9,0.0,192.1,1100.8,synthetic_demo,390
+2026-10-24,DEMO-GARLIC,Bawang Putih,g,1100.8,0.0,225.1,875.7,synthetic_demo,390
+2026-10-25,DEMO-GARLIC,Bawang Putih,g,875.7,0.0,171.2,704.5,synthetic_demo,390
+2026-10-26,DEMO-GARLIC,Bawang Putih,g,704.5,0.0,117.9,586.6,synthetic_demo,390
+2026-10-27,DEMO-GARLIC,Bawang Putih,g,586.6,1200,125.4,1661.2,synthetic_demo,390
+2026-10-28,DEMO-GARLIC,Bawang Putih,g,1661.2,0.0,148.6,1512.6,synthetic_demo,390
+2026-10-29,DEMO-GARLIC,Bawang Putih,g,1512.6,0.0,136.7,1375.9,synthetic_demo,390
+2026-10-30,DEMO-GARLIC,Bawang Putih,g,1375.9,0.0,183.9,1192.0,synthetic_demo,390
+2026-10-31,DEMO-GARLIC,Bawang Putih,g,1192.0,0.0,199.3,992.7,synthetic_demo,390
+2026-11-01,DEMO-GARLIC,Bawang Putih,g,992.7,0.0,182.2,810.5,synthetic_demo,390
+2026-11-02,DEMO-GARLIC,Bawang Putih,g,810.5,0.0,116.5,694.0,synthetic_demo,390
+2026-11-03,DEMO-GARLIC,Bawang Putih,g,694.0,1100,137.0,1657.0,synthetic_demo,390
+2026-11-04,DEMO-GARLIC,Bawang Putih,g,1657.0,0.0,130.1,1526.9,synthetic_demo,390
+2026-11-05,DEMO-GARLIC,Bawang Putih,g,1526.9,0.0,161.8,1365.1,synthetic_demo,390
+2026-11-06,DEMO-GARLIC,Bawang Putih,g,1365.1,0.0,157.2,1207.9,synthetic_demo,390
+2026-11-07,DEMO-GARLIC,Bawang Putih,g,1207.9,0.0,229.7,978.2,synthetic_demo,390
+2026-11-08,DEMO-GARLIC,Bawang Putih,g,978.2,0.0,213.7,764.5,synthetic_demo,390
+2026-11-09,DEMO-GARLIC,Bawang Putih,g,764.5,0.0,105.1,659.4,synthetic_demo,390
+2026-11-10,DEMO-GARLIC,Bawang Putih,g,659.4,1100,121.0,1638.4,synthetic_demo,390
+2026-11-11,DEMO-GARLIC,Bawang Putih,g,1638.4,0.0,129.8,1508.6,synthetic_demo,390
+2026-11-12,DEMO-GARLIC,Bawang Putih,g,1508.6,0.0,129.0,1379.6,synthetic_demo,390
+2026-11-13,DEMO-GARLIC,Bawang Putih,g,1379.6,0.0,160.3,1219.3,synthetic_demo,390
+2026-11-14,DEMO-GARLIC,Bawang Putih,g,1219.3,0.0,267.8,951.5,synthetic_demo,390
+2026-11-15,DEMO-GARLIC,Bawang Putih,g,951.5,0.0,174.0,777.5,synthetic_demo,390
+2026-11-16,DEMO-GARLIC,Bawang Putih,g,777.5,0.0,125.6,651.9,synthetic_demo,390
+2026-11-17,DEMO-GARLIC,Bawang Putih,g,651.9,1100,133.2,1618.7,synthetic_demo,390
+2026-11-18,DEMO-GARLIC,Bawang Putih,g,1618.7,0.0,135.2,1483.5,synthetic_demo,390
+2026-11-19,DEMO-GARLIC,Bawang Putih,g,1483.5,0.0,131.2,1352.3,synthetic_demo,390
+2026-11-20,DEMO-GARLIC,Bawang Putih,g,1352.3,0.0,153.9,1198.4,synthetic_demo,390
+2026-11-21,DEMO-GARLIC,Bawang Putih,g,1198.4,0.0,235.7,962.7,synthetic_demo,390
+2026-11-22,DEMO-GARLIC,Bawang Putih,g,962.7,0.0,186.1,776.6,synthetic_demo,390
+2026-11-23,DEMO-GARLIC,Bawang Putih,g,776.6,0.0,99.6,677.0,synthetic_demo,390
+2026-11-24,DEMO-GARLIC,Bawang Putih,g,677.0,1100,133.9,1643.1,synthetic_demo,390
+2026-11-25,DEMO-GARLIC,Bawang Putih,g,1643.1,0.0,146.9,1496.2,synthetic_demo,390
+2026-11-26,DEMO-GARLIC,Bawang Putih,g,1496.2,0.0,138.6,1357.6,synthetic_demo,390
+2026-11-27,DEMO-GARLIC,Bawang Putih,g,1357.6,0.0,182.6,1175.0,synthetic_demo,390
+2026-11-28,DEMO-GARLIC,Bawang Putih,g,1175.0,0.0,191.4,983.6,synthetic_demo,390
+2026-11-29,DEMO-GARLIC,Bawang Putih,g,983.6,0.0,189.0,794.6,synthetic_demo,390
+2026-11-30,DEMO-GARLIC,Bawang Putih,g,794.6,0.0,126.8,667.8,synthetic_demo,390
+2026-12-01,DEMO-GARLIC,Bawang Putih,g,667.8,1100,114.5,1653.3,synthetic_demo,390
+2026-12-02,DEMO-GARLIC,Bawang Putih,g,1653.3,0.0,154.9,1498.4,synthetic_demo,390
+2026-12-03,DEMO-GARLIC,Bawang Putih,g,1498.4,0.0,153.8,1344.6,synthetic_demo,390
+2026-12-04,DEMO-GARLIC,Bawang Putih,g,1344.6,0.0,151.5,1193.1,synthetic_demo,390
+2026-12-05,DEMO-GARLIC,Bawang Putih,g,1193.1,0.0,240.2,952.9,synthetic_demo,390
+2026-12-06,DEMO-GARLIC,Bawang Putih,g,952.9,0.0,204.5,748.4,synthetic_demo,390
+2026-12-07,DEMO-GARLIC,Bawang Putih,g,748.4,0.0,122.5,625.9,synthetic_demo,390
+2026-12-08,DEMO-GARLIC,Bawang Putih,g,625.9,1100,131.7,1594.2,synthetic_demo,390
+2026-12-09,DEMO-GARLIC,Bawang Putih,g,1594.2,0.0,148.6,1445.6,synthetic_demo,390
+2026-12-10,DEMO-GARLIC,Bawang Putih,g,1445.6,0.0,165.1,1280.5,synthetic_demo,390
+2026-12-11,DEMO-GARLIC,Bawang Putih,g,1280.5,0.0,187.9,1092.6,synthetic_demo,390
+2026-12-12,DEMO-GARLIC,Bawang Putih,g,1092.6,0.0,195.9,896.7,synthetic_demo,390
+2026-12-13,DEMO-GARLIC,Bawang Putih,g,896.7,0.0,173.7,723.0,synthetic_demo,390
+2026-09-21,DEMO-CHILI,Cabai Merah,g,900.0,0.0,74.7,825.3,synthetic_demo,800
+2026-09-22,DEMO-CHILI,Cabai Merah,g,825.3,600,88.8,1336.5,synthetic_demo,800
+2026-09-23,DEMO-CHILI,Cabai Merah,g,1336.5,0.0,98.8,1237.7,synthetic_demo,800
+2026-09-24,DEMO-CHILI,Cabai Merah,g,1237.7,0.0,110.0,1127.7,synthetic_demo,800
+2026-09-25,DEMO-CHILI,Cabai Merah,g,1127.7,0.0,130.6,997.1,synthetic_demo,800
+2026-09-26,DEMO-CHILI,Cabai Merah,g,997.1,0.0,155.3,841.8,synthetic_demo,800
+2026-09-27,DEMO-CHILI,Cabai Merah,g,841.8,0.0,129.7,712.1,synthetic_demo,800
+2026-09-28,DEMO-CHILI,Cabai Merah,g,712.1,0.0,86.7,625.4,synthetic_demo,800
+2026-09-29,DEMO-CHILI,Cabai Merah,g,625.4,800,79.9,1345.5,synthetic_demo,800
+2026-09-30,DEMO-CHILI,Cabai Merah,g,1345.5,0.0,107.9,1237.6,synthetic_demo,800
+2026-10-01,DEMO-CHILI,Cabai Merah,g,1237.6,0.0,111.9,1125.7,synthetic_demo,800
+2026-10-02,DEMO-CHILI,Cabai Merah,g,1125.7,0.0,118.3,1007.4,synthetic_demo,800
+2026-10-03,DEMO-CHILI,Cabai Merah,g,1007.4,0.0,135.3,872.1,synthetic_demo,800
+2026-10-04,DEMO-CHILI,Cabai Merah,g,872.1,0.0,140.9,731.2,synthetic_demo,800
+2026-10-05,DEMO-CHILI,Cabai Merah,g,731.2,0.0,72.4,658.8,synthetic_demo,800
+2026-10-06,DEMO-CHILI,Cabai Merah,g,658.8,800,96.4,1362.4,synthetic_demo,800
+2026-10-07,DEMO-CHILI,Cabai Merah,g,1362.4,0.0,109.3,1253.1,synthetic_demo,800
+2026-10-08,DEMO-CHILI,Cabai Merah,g,1253.1,0.0,100.3,1152.8,synthetic_demo,800
+2026-10-09,DEMO-CHILI,Cabai Merah,g,1152.8,0.0,115.8,1037.0,synthetic_demo,800
+2026-10-10,DEMO-CHILI,Cabai Merah,g,1037.0,0.0,167.8,869.2,synthetic_demo,800
+2026-10-11,DEMO-CHILI,Cabai Merah,g,869.2,0.0,147.4,721.8,synthetic_demo,800
+2026-10-12,DEMO-CHILI,Cabai Merah,g,721.8,0.0,78.1,643.7,synthetic_demo,800
+2026-10-13,DEMO-CHILI,Cabai Merah,g,643.7,800,80.2,1363.5,synthetic_demo,800
+2026-10-14,DEMO-CHILI,Cabai Merah,g,1363.5,0.0,96.4,1267.1,synthetic_demo,800
+2026-10-15,DEMO-CHILI,Cabai Merah,g,1267.1,0.0,100.0,1167.1,synthetic_demo,800
+2026-10-16,DEMO-CHILI,Cabai Merah,g,1167.1,0.0,116.2,1050.9,synthetic_demo,800
+2026-10-17,DEMO-CHILI,Cabai Merah,g,1050.9,0.0,152.6,898.3,synthetic_demo,800
+2026-10-18,DEMO-CHILI,Cabai Merah,g,898.3,0.0,127.6,770.7,synthetic_demo,800
+2026-10-19,DEMO-CHILI,Cabai Merah,g,770.7,0.0,70.7,700.0,synthetic_demo,800
+2026-10-20,DEMO-CHILI,Cabai Merah,g,700.0,800,82.5,1417.5,synthetic_demo,800
+2026-10-21,DEMO-CHILI,Cabai Merah,g,1417.5,0.0,112.4,1305.1,synthetic_demo,800
+2026-10-22,DEMO-CHILI,Cabai Merah,g,1305.1,0.0,112.6,1192.5,synthetic_demo,800
+2026-10-23,DEMO-CHILI,Cabai Merah,g,1192.5,0.0,114.9,1077.6,synthetic_demo,800
+2026-10-24,DEMO-CHILI,Cabai Merah,g,1077.6,0.0,143.9,933.7,synthetic_demo,800
+2026-10-25,DEMO-CHILI,Cabai Merah,g,933.7,0.0,126.7,807.0,synthetic_demo,800
+2026-10-26,DEMO-CHILI,Cabai Merah,g,807.0,0.0,79.2,727.8,synthetic_demo,800
+2026-10-27,DEMO-CHILI,Cabai Merah,g,727.8,700,96.9,1330.9,synthetic_demo,800
+2026-10-28,DEMO-CHILI,Cabai Merah,g,1330.9,0.0,87.1,1243.8,synthetic_demo,800
+2026-10-29,DEMO-CHILI,Cabai Merah,g,1243.8,0.0,100.7,1143.1,synthetic_demo,800
+2026-10-30,DEMO-CHILI,Cabai Merah,g,1143.1,0.0,138.9,1004.2,synthetic_demo,800
+2026-10-31,DEMO-CHILI,Cabai Merah,g,1004.2,0.0,151.1,853.1,synthetic_demo,800
+2026-11-01,DEMO-CHILI,Cabai Merah,g,853.1,0.0,139.6,713.5,synthetic_demo,800
+2026-11-02,DEMO-CHILI,Cabai Merah,g,713.5,0.0,79.7,633.8,synthetic_demo,800
+2026-11-03,DEMO-CHILI,Cabai Merah,g,633.8,800,84.4,1349.4,synthetic_demo,800
+2026-11-04,DEMO-CHILI,Cabai Merah,g,1349.4,0.0,112.3,1237.1,synthetic_demo,800
+2026-11-05,DEMO-CHILI,Cabai Merah,g,1237.1,0.0,110.1,1127.0,synthetic_demo,800
+2026-11-06,DEMO-CHILI,Cabai Merah,g,1127.0,0.0,127.1,999.9,synthetic_demo,800
+2026-11-07,DEMO-CHILI,Cabai Merah,g,999.9,0.0,133.5,866.4,synthetic_demo,800
+2026-11-08,DEMO-CHILI,Cabai Merah,g,866.4,0.0,144.0,722.4,synthetic_demo,800
+2026-11-09,DEMO-CHILI,Cabai Merah,g,722.4,0.0,77.2,645.2,synthetic_demo,800
+2026-11-10,DEMO-CHILI,Cabai Merah,g,645.2,800,95.5,1349.7,synthetic_demo,800
+2026-11-11,DEMO-CHILI,Cabai Merah,g,1349.7,0.0,95.7,1254.0,synthetic_demo,800
+2026-11-12,DEMO-CHILI,Cabai Merah,g,1254.0,0.0,99.5,1154.5,synthetic_demo,800
+2026-11-13,DEMO-CHILI,Cabai Merah,g,1154.5,0.0,110.0,1044.5,synthetic_demo,800
+2026-11-14,DEMO-CHILI,Cabai Merah,g,1044.5,0.0,195.7,848.8,synthetic_demo,800
+2026-11-15,DEMO-CHILI,Cabai Merah,g,848.8,0.0,151.4,697.4,synthetic_demo,800
+2026-11-16,DEMO-CHILI,Cabai Merah,g,697.4,0.0,80.9,616.5,synthetic_demo,800
+2026-11-17,DEMO-CHILI,Cabai Merah,g,616.5,800,93.3,1323.2,synthetic_demo,800
+2026-11-18,DEMO-CHILI,Cabai Merah,g,1323.2,0.0,102.2,1221.0,synthetic_demo,800
+2026-11-19,DEMO-CHILI,Cabai Merah,g,1221.0,0.0,110.4,1110.6,synthetic_demo,800
+2026-11-20,DEMO-CHILI,Cabai Merah,g,1110.6,0.0,130.1,980.5,synthetic_demo,800
+2026-11-21,DEMO-CHILI,Cabai Merah,g,980.5,0.0,164.7,815.8,synthetic_demo,800
+2026-11-22,DEMO-CHILI,Cabai Merah,g,815.8,0.0,133.8,682.0,synthetic_demo,800
+2026-11-23,DEMO-CHILI,Cabai Merah,g,682.0,0.0,84.1,597.9,synthetic_demo,800
+2026-11-24,DEMO-CHILI,Cabai Merah,g,597.9,900,87.7,1410.2,synthetic_demo,800
+2026-11-25,DEMO-CHILI,Cabai Merah,g,1410.2,0.0,101.5,1308.7,synthetic_demo,800
+2026-11-26,DEMO-CHILI,Cabai Merah,g,1308.7,0.0,96.7,1212.0,synthetic_demo,800
+2026-11-27,DEMO-CHILI,Cabai Merah,g,1212.0,0.0,106.5,1105.5,synthetic_demo,800
+2026-11-28,DEMO-CHILI,Cabai Merah,g,1105.5,0.0,140.7,964.8,synthetic_demo,800
+2026-11-29,DEMO-CHILI,Cabai Merah,g,964.8,0.0,143.5,821.3,synthetic_demo,800
+2026-11-30,DEMO-CHILI,Cabai Merah,g,821.3,0.0,84.0,737.3,synthetic_demo,800
+2026-12-01,DEMO-CHILI,Cabai Merah,g,737.3,700,92.4,1344.9,synthetic_demo,800
+2026-12-02,DEMO-CHILI,Cabai Merah,g,1344.9,0.0,109.2,1235.7,synthetic_demo,800
+2026-12-03,DEMO-CHILI,Cabai Merah,g,1235.7,0.0,109.0,1126.7,synthetic_demo,800
+2026-12-04,DEMO-CHILI,Cabai Merah,g,1126.7,0.0,124.8,1001.9,synthetic_demo,800
+2026-12-05,DEMO-CHILI,Cabai Merah,g,1001.9,0.0,185.9,816.0,synthetic_demo,800
+2026-12-06,DEMO-CHILI,Cabai Merah,g,816.0,0.0,156.9,659.1,synthetic_demo,800
+2026-12-07,DEMO-CHILI,Cabai Merah,g,659.1,0.0,72.6,586.5,synthetic_demo,800
+2026-12-08,DEMO-CHILI,Cabai Merah,g,586.5,900,101.1,1385.4,synthetic_demo,800
+2026-12-09,DEMO-CHILI,Cabai Merah,g,1385.4,0.0,94.6,1290.8,synthetic_demo,800
+2026-12-10,DEMO-CHILI,Cabai Merah,g,1290.8,0.0,101.3,1189.5,synthetic_demo,800
+2026-12-11,DEMO-CHILI,Cabai Merah,g,1189.5,0.0,117.3,1072.2,synthetic_demo,800
+2026-12-12,DEMO-CHILI,Cabai Merah,g,1072.2,0.0,165.6,906.6,synthetic_demo,800
+2026-12-13,DEMO-CHILI,Cabai Merah,g,906.6,0.0,149.6,757.0,synthetic_demo,800
+2026-09-21,DEMO-CINNAMON,Kayu Manis,g,180.0,0.0,8.3,171.7,synthetic_demo,55
+2026-09-22,DEMO-CINNAMON,Kayu Manis,g,171.7,0.0,10.4,161.3,synthetic_demo,55
+2026-09-23,DEMO-CINNAMON,Kayu Manis,g,161.3,0.0,12.1,149.2,synthetic_demo,55
+2026-09-24,DEMO-CINNAMON,Kayu Manis,g,149.2,0.0,13.5,135.7,synthetic_demo,55
+2026-09-25,DEMO-CINNAMON,Kayu Manis,g,135.7,75,12.7,198.0,synthetic_demo,55
+2026-09-26,DEMO-CINNAMON,Kayu Manis,g,198.0,0.0,16.3,181.7,synthetic_demo,55
+2026-09-27,DEMO-CINNAMON,Kayu Manis,g,181.7,0.0,16.0,165.7,synthetic_demo,55
+2026-09-28,DEMO-CINNAMON,Kayu Manis,g,165.7,0.0,9.2,156.5,synthetic_demo,55
+2026-09-29,DEMO-CINNAMON,Kayu Manis,g,156.5,0.0,10.7,145.8,synthetic_demo,55
+2026-09-30,DEMO-CINNAMON,Kayu Manis,g,145.8,0.0,11.6,134.2,synthetic_demo,55
+2026-10-01,DEMO-CINNAMON,Kayu Manis,g,134.2,0.0,12.0,122.2,synthetic_demo,55
+2026-10-02,DEMO-CINNAMON,Kayu Manis,g,122.2,100,16.1,206.1,synthetic_demo,55
+2026-10-03,DEMO-CINNAMON,Kayu Manis,g,206.1,0.0,18.9,187.2,synthetic_demo,55
+2026-10-04,DEMO-CINNAMON,Kayu Manis,g,187.2,0.0,14.7,172.5,synthetic_demo,55
+2026-10-05,DEMO-CINNAMON,Kayu Manis,g,172.5,0.0,8.4,164.1,synthetic_demo,55
+2026-10-06,DEMO-CINNAMON,Kayu Manis,g,164.1,0.0,11.8,152.3,synthetic_demo,55
+2026-10-07,DEMO-CINNAMON,Kayu Manis,g,152.3,0.0,10.3,142.0,synthetic_demo,55
+2026-10-08,DEMO-CINNAMON,Kayu Manis,g,142.0,0.0,13.2,128.8,synthetic_demo,55
+2026-10-09,DEMO-CINNAMON,Kayu Manis,g,128.8,75,14.6,189.2,synthetic_demo,55
+2026-10-10,DEMO-CINNAMON,Kayu Manis,g,189.2,0.0,19.8,169.4,synthetic_demo,55
+2026-10-11,DEMO-CINNAMON,Kayu Manis,g,169.4,0.0,14.5,154.9,synthetic_demo,55
+2026-10-12,DEMO-CINNAMON,Kayu Manis,g,154.9,0.0,8.8,146.1,synthetic_demo,55
+2026-10-13,DEMO-CINNAMON,Kayu Manis,g,146.1,0.0,10.1,136.0,synthetic_demo,55
+2026-10-14,DEMO-CINNAMON,Kayu Manis,g,136.0,0.0,11.5,124.5,synthetic_demo,55
+2026-10-15,DEMO-CINNAMON,Kayu Manis,g,124.5,0.0,11.4,113.1,synthetic_demo,55
+2026-10-16,DEMO-CINNAMON,Kayu Manis,g,113.1,100,14.6,198.5,synthetic_demo,55
+2026-10-17,DEMO-CINNAMON,Kayu Manis,g,198.5,0.0,19.8,178.7,synthetic_demo,55
+2026-10-18,DEMO-CINNAMON,Kayu Manis,g,178.7,0.0,17.2,161.5,synthetic_demo,55
+2026-10-19,DEMO-CINNAMON,Kayu Manis,g,161.5,0.0,9.4,152.1,synthetic_demo,55
+2026-10-20,DEMO-CINNAMON,Kayu Manis,g,152.1,0.0,10.6,141.5,synthetic_demo,55
+2026-10-21,DEMO-CINNAMON,Kayu Manis,g,141.5,0.0,12.5,129.0,synthetic_demo,55
+2026-10-22,DEMO-CINNAMON,Kayu Manis,g,129.0,0.0,13.8,115.2,synthetic_demo,55
+2026-10-23,DEMO-CINNAMON,Kayu Manis,g,115.2,100,15.5,199.7,synthetic_demo,55
+2026-10-24,DEMO-CINNAMON,Kayu Manis,g,199.7,0.0,17.2,182.5,synthetic_demo,55
+2026-10-25,DEMO-CINNAMON,Kayu Manis,g,182.5,0.0,14.8,167.7,synthetic_demo,55
+2026-10-26,DEMO-CINNAMON,Kayu Manis,g,167.7,0.0,8.6,159.1,synthetic_demo,55
+2026-10-27,DEMO-CINNAMON,Kayu Manis,g,159.1,0.0,10.9,148.2,synthetic_demo,55
+2026-10-28,DEMO-CINNAMON,Kayu Manis,g,148.2,0.0,12.0,136.2,synthetic_demo,55
+2026-10-29,DEMO-CINNAMON,Kayu Manis,g,136.2,0.0,12.9,123.3,synthetic_demo,55
+2026-10-30,DEMO-CINNAMON,Kayu Manis,g,123.3,75,15.9,182.4,synthetic_demo,55
+2026-10-31,DEMO-CINNAMON,Kayu Manis,g,182.4,0.0,16.1,166.3,synthetic_demo,55
+2026-11-01,DEMO-CINNAMON,Kayu Manis,g,166.3,0.0,15.4,150.9,synthetic_demo,55
+2026-11-02,DEMO-CINNAMON,Kayu Manis,g,150.9,0.0,8.4,142.5,synthetic_demo,55
+2026-11-03,DEMO-CINNAMON,Kayu Manis,g,142.5,75,9.7,207.8,synthetic_demo,55
+2026-11-04,DEMO-CINNAMON,Kayu Manis,g,207.8,0.0,13.3,194.5,synthetic_demo,55
+2026-11-05,DEMO-CINNAMON,Kayu Manis,g,194.5,0.0,13.8,180.7,synthetic_demo,55
+2026-11-06,DEMO-CINNAMON,Kayu Manis,g,180.7,0.0,14.1,166.6,synthetic_demo,55
+2026-11-07,DEMO-CINNAMON,Kayu Manis,g,166.6,0.0,15.9,150.7,synthetic_demo,55
+2026-11-08,DEMO-CINNAMON,Kayu Manis,g,150.7,0.0,17.6,133.1,synthetic_demo,55
+2026-11-09,DEMO-CINNAMON,Kayu Manis,g,133.1,0.0,10.6,122.5,synthetic_demo,55
+2026-11-10,DEMO-CINNAMON,Kayu Manis,g,122.5,100,10.5,212.0,synthetic_demo,55
+2026-11-11,DEMO-CINNAMON,Kayu Manis,g,212.0,0.0,13.1,198.9,synthetic_demo,55
+2026-11-12,DEMO-CINNAMON,Kayu Manis,g,198.9,0.0,12.6,186.3,synthetic_demo,55
+2026-11-13,DEMO-CINNAMON,Kayu Manis,g,186.3,0.0,16.2,170.1,synthetic_demo,55
+2026-11-14,DEMO-CINNAMON,Kayu Manis,g,170.1,0.0,19.4,150.7,synthetic_demo,55
+2026-11-15,DEMO-CINNAMON,Kayu Manis,g,150.7,0.0,17.6,133.1,synthetic_demo,55
+2026-11-16,DEMO-CINNAMON,Kayu Manis,g,133.1,0.0,8.2,124.9,synthetic_demo,55
+2026-11-17,DEMO-CINNAMON,Kayu Manis,g,124.9,75,9.4,190.5,synthetic_demo,55
+2026-11-18,DEMO-CINNAMON,Kayu Manis,g,190.5,0.0,10.7,179.8,synthetic_demo,55
+2026-11-19,DEMO-CINNAMON,Kayu Manis,g,179.8,0.0,13.2,166.6,synthetic_demo,55
+2026-11-20,DEMO-CINNAMON,Kayu Manis,g,166.6,0.0,14.9,151.7,synthetic_demo,55
+2026-11-21,DEMO-CINNAMON,Kayu Manis,g,151.7,0.0,19.8,131.9,synthetic_demo,55
+2026-11-22,DEMO-CINNAMON,Kayu Manis,g,131.9,0.0,18.1,113.8,synthetic_demo,55
+2026-11-23,DEMO-CINNAMON,Kayu Manis,g,113.8,0.0,8.6,105.2,synthetic_demo,55
+2026-11-24,DEMO-CINNAMON,Kayu Manis,g,105.2,100,11.5,193.7,synthetic_demo,55
+2026-11-25,DEMO-CINNAMON,Kayu Manis,g,193.7,0.0,11.2,182.5,synthetic_demo,55
+2026-11-26,DEMO-CINNAMON,Kayu Manis,g,182.5,0.0,12.9,169.6,synthetic_demo,55
+2026-11-27,DEMO-CINNAMON,Kayu Manis,g,169.6,0.0,13.6,156.0,synthetic_demo,55
+2026-11-28,DEMO-CINNAMON,Kayu Manis,g,156.0,0.0,18.0,138.0,synthetic_demo,55
+2026-11-29,DEMO-CINNAMON,Kayu Manis,g,138.0,0.0,15.4,122.6,synthetic_demo,55
+2026-11-30,DEMO-CINNAMON,Kayu Manis,g,122.6,0.0,8.6,114.0,synthetic_demo,55
+2026-12-01,DEMO-CINNAMON,Kayu Manis,g,114.0,100,9.6,204.4,synthetic_demo,55
+2026-12-02,DEMO-CINNAMON,Kayu Manis,g,204.4,0.0,11.2,193.2,synthetic_demo,55
+2026-12-03,DEMO-CINNAMON,Kayu Manis,g,193.2,0.0,13.0,180.2,synthetic_demo,55
+2026-12-04,DEMO-CINNAMON,Kayu Manis,g,180.2,0.0,16.4,163.8,synthetic_demo,55
+2026-12-05,DEMO-CINNAMON,Kayu Manis,g,163.8,0.0,18.0,145.8,synthetic_demo,55
+2026-12-06,DEMO-CINNAMON,Kayu Manis,g,145.8,0.0,17.9,127.9,synthetic_demo,55
+2026-12-07,DEMO-CINNAMON,Kayu Manis,g,127.9,0.0,10.1,117.8,synthetic_demo,55
+2026-12-08,DEMO-CINNAMON,Kayu Manis,g,117.8,100,11.6,206.2,synthetic_demo,55
+2026-12-09,DEMO-CINNAMON,Kayu Manis,g,206.2,0.0,12.9,193.3,synthetic_demo,55
+2026-12-10,DEMO-CINNAMON,Kayu Manis,g,193.3,0.0,12.8,180.5,synthetic_demo,55
+2026-12-11,DEMO-CINNAMON,Kayu Manis,g,180.5,0.0,12.8,167.7,synthetic_demo,55
+2026-12-12,DEMO-CINNAMON,Kayu Manis,g,167.7,0.0,17.2,150.5,synthetic_demo,55
+2026-12-13,DEMO-CINNAMON,Kayu Manis,g,150.5,0.0,18.3,132.2,synthetic_demo,55
+2026-09-21,DEMO-CARDAMOM,Kapulaga Hijau,g,100.0,0.0,5.8,94.2,synthetic_demo,28
+2026-09-22,DEMO-CARDAMOM,Kapulaga Hijau,g,94.2,0.0,7.2,87.0,synthetic_demo,28
+2026-09-23,DEMO-CARDAMOM,Kapulaga Hijau,g,87.0,0.0,6.5,80.5,synthetic_demo,28
+2026-09-24,DEMO-CARDAMOM,Kapulaga Hijau,g,80.5,0.0,7.9,72.6,synthetic_demo,28
+2026-09-25,DEMO-CARDAMOM,Kapulaga Hijau,g,72.6,55,10.1,117.5,synthetic_demo,28
+2026-09-26,DEMO-CARDAMOM,Kapulaga Hijau,g,117.5,0.0,11.6,105.9,synthetic_demo,28
+2026-09-27,DEMO-CARDAMOM,Kapulaga Hijau,g,105.9,0.0,9.8,96.1,synthetic_demo,28
+2026-09-28,DEMO-CARDAMOM,Kapulaga Hijau,g,96.1,0.0,5.1,91.0,synthetic_demo,28
+2026-09-29,DEMO-CARDAMOM,Kapulaga Hijau,g,91.0,0.0,7.4,83.6,synthetic_demo,28
+2026-09-30,DEMO-CARDAMOM,Kapulaga Hijau,g,83.6,0.0,7.8,75.8,synthetic_demo,28
+2026-10-01,DEMO-CARDAMOM,Kapulaga Hijau,g,75.8,0.0,7.8,68.0,synthetic_demo,28
+2026-10-02,DEMO-CARDAMOM,Kapulaga Hijau,g,68.0,60,8.4,119.6,synthetic_demo,28
+2026-10-03,DEMO-CARDAMOM,Kapulaga Hijau,g,119.6,0.0,10.6,109.0,synthetic_demo,28
+2026-10-04,DEMO-CARDAMOM,Kapulaga Hijau,g,109.0,0.0,9.5,99.5,synthetic_demo,28
+2026-10-05,DEMO-CARDAMOM,Kapulaga Hijau,g,99.5,0.0,5.8,93.7,synthetic_demo,28
+2026-10-06,DEMO-CARDAMOM,Kapulaga Hijau,g,93.7,0.0,7.3,86.4,synthetic_demo,28
+2026-10-07,DEMO-CARDAMOM,Kapulaga Hijau,g,86.4,0.0,7.6,78.8,synthetic_demo,28
+2026-10-08,DEMO-CARDAMOM,Kapulaga Hijau,g,78.8,0.0,7.8,71.0,synthetic_demo,28
+2026-10-09,DEMO-CARDAMOM,Kapulaga Hijau,g,71.0,55,8.8,117.2,synthetic_demo,28
+2026-10-10,DEMO-CARDAMOM,Kapulaga Hijau,g,117.2,0.0,10.6,106.6,synthetic_demo,28
+2026-10-11,DEMO-CARDAMOM,Kapulaga Hijau,g,106.6,0.0,9.4,97.2,synthetic_demo,28
+2026-10-12,DEMO-CARDAMOM,Kapulaga Hijau,g,97.2,0.0,5.9,91.3,synthetic_demo,28
+2026-10-13,DEMO-CARDAMOM,Kapulaga Hijau,g,91.3,0.0,5.9,85.4,synthetic_demo,28
+2026-10-14,DEMO-CARDAMOM,Kapulaga Hijau,g,85.4,0.0,7.8,77.6,synthetic_demo,28
+2026-10-15,DEMO-CARDAMOM,Kapulaga Hijau,g,77.6,0.0,7.0,70.6,synthetic_demo,28
+2026-10-16,DEMO-CARDAMOM,Kapulaga Hijau,g,70.6,55,8.2,117.4,synthetic_demo,28
+2026-10-17,DEMO-CARDAMOM,Kapulaga Hijau,g,117.4,0.0,14.1,103.3,synthetic_demo,28
+2026-10-18,DEMO-CARDAMOM,Kapulaga Hijau,g,103.3,0.0,9.1,94.2,synthetic_demo,28
+2026-10-19,DEMO-CARDAMOM,Kapulaga Hijau,g,94.2,0.0,5.2,89.0,synthetic_demo,28
+2026-10-20,DEMO-CARDAMOM,Kapulaga Hijau,g,89.0,0.0,6.0,83.0,synthetic_demo,28
+2026-10-21,DEMO-CARDAMOM,Kapulaga Hijau,g,83.0,0.0,7.8,75.2,synthetic_demo,28
+2026-10-22,DEMO-CARDAMOM,Kapulaga Hijau,g,75.2,0.0,7.6,67.6,synthetic_demo,28
+2026-10-23,DEMO-CARDAMOM,Kapulaga Hijau,g,67.6,60,8.7,118.9,synthetic_demo,28
+2026-10-24,DEMO-CARDAMOM,Kapulaga Hijau,g,118.9,0.0,11.1,107.8,synthetic_demo,28
+2026-10-25,DEMO-CARDAMOM,Kapulaga Hijau,g,107.8,0.0,9.3,98.5,synthetic_demo,28
+2026-10-26,DEMO-CARDAMOM,Kapulaga Hijau,g,98.5,0.0,5.9,92.6,synthetic_demo,28
+2026-10-27,DEMO-CARDAMOM,Kapulaga Hijau,g,92.6,0.0,6.4,86.2,synthetic_demo,28
+2026-10-28,DEMO-CARDAMOM,Kapulaga Hijau,g,86.2,0.0,6.4,79.8,synthetic_demo,28
+2026-10-29,DEMO-CARDAMOM,Kapulaga Hijau,g,79.8,0.0,8.0,71.8,synthetic_demo,28
+2026-10-30,DEMO-CARDAMOM,Kapulaga Hijau,g,71.8,55,8.4,118.4,synthetic_demo,28
+2026-10-31,DEMO-CARDAMOM,Kapulaga Hijau,g,118.4,0.0,12.0,106.4,synthetic_demo,28
+2026-11-01,DEMO-CARDAMOM,Kapulaga Hijau,g,106.4,0.0,9.7,96.7,synthetic_demo,28
+2026-11-02,DEMO-CARDAMOM,Kapulaga Hijau,g,96.7,0.0,5.9,90.8,synthetic_demo,28
+2026-11-03,DEMO-CARDAMOM,Kapulaga Hijau,g,90.8,0.0,6.5,84.3,synthetic_demo,28
+2026-11-04,DEMO-CARDAMOM,Kapulaga Hijau,g,84.3,0.0,8.0,76.3,synthetic_demo,28
+2026-11-05,DEMO-CARDAMOM,Kapulaga Hijau,g,76.3,0.0,8.6,67.7,synthetic_demo,28
+2026-11-06,DEMO-CARDAMOM,Kapulaga Hijau,g,67.7,60,8.4,119.3,synthetic_demo,28
+2026-11-07,DEMO-CARDAMOM,Kapulaga Hijau,g,119.3,0.0,11.8,107.5,synthetic_demo,28
+2026-11-08,DEMO-CARDAMOM,Kapulaga Hijau,g,107.5,0.0,9.0,98.5,synthetic_demo,28
+2026-11-09,DEMO-CARDAMOM,Kapulaga Hijau,g,98.5,0.0,5.5,93.0,synthetic_demo,28
+2026-11-10,DEMO-CARDAMOM,Kapulaga Hijau,g,93.0,0.0,6.7,86.3,synthetic_demo,28
+2026-11-11,DEMO-CARDAMOM,Kapulaga Hijau,g,86.3,0.0,6.9,79.4,synthetic_demo,28
+2026-11-12,DEMO-CARDAMOM,Kapulaga Hijau,g,79.4,0.0,7.3,72.1,synthetic_demo,28
+2026-11-13,DEMO-CARDAMOM,Kapulaga Hijau,g,72.1,55,8.4,118.7,synthetic_demo,28
+2026-11-14,DEMO-CARDAMOM,Kapulaga Hijau,g,118.7,0.0,11.6,107.1,synthetic_demo,28
+2026-11-15,DEMO-CARDAMOM,Kapulaga Hijau,g,107.1,0.0,9.0,98.1,synthetic_demo,28
+2026-11-16,DEMO-CARDAMOM,Kapulaga Hijau,g,98.1,0.0,5.5,92.6,synthetic_demo,28
+2026-11-17,DEMO-CARDAMOM,Kapulaga Hijau,g,92.6,0.0,5.8,86.8,synthetic_demo,28
+2026-11-18,DEMO-CARDAMOM,Kapulaga Hijau,g,86.8,0.0,7.1,79.7,synthetic_demo,28
+2026-11-19,DEMO-CARDAMOM,Kapulaga Hijau,g,79.7,0.0,7.9,71.8,synthetic_demo,28
+2026-11-20,DEMO-CARDAMOM,Kapulaga Hijau,g,71.8,55,9.5,117.3,synthetic_demo,28
+2026-11-21,DEMO-CARDAMOM,Kapulaga Hijau,g,117.3,0.0,12.0,105.3,synthetic_demo,28
+2026-11-22,DEMO-CARDAMOM,Kapulaga Hijau,g,105.3,0.0,10.3,95.0,synthetic_demo,28
+2026-11-23,DEMO-CARDAMOM,Kapulaga Hijau,g,95.0,0.0,5.9,89.1,synthetic_demo,28
+2026-11-24,DEMO-CARDAMOM,Kapulaga Hijau,g,89.1,0.0,5.7,83.4,synthetic_demo,28
+2026-11-25,DEMO-CARDAMOM,Kapulaga Hijau,g,83.4,0.0,7.7,75.7,synthetic_demo,28
+2026-11-26,DEMO-CARDAMOM,Kapulaga Hijau,g,75.7,0.0,8.1,67.6,synthetic_demo,28
+2026-11-27,DEMO-CARDAMOM,Kapulaga Hijau,g,67.6,60,9.0,118.6,synthetic_demo,28
+2026-11-28,DEMO-CARDAMOM,Kapulaga Hijau,g,118.6,0.0,11.4,107.2,synthetic_demo,28
+2026-11-29,DEMO-CARDAMOM,Kapulaga Hijau,g,107.2,0.0,9.9,97.3,synthetic_demo,28
+2026-11-30,DEMO-CARDAMOM,Kapulaga Hijau,g,97.3,0.0,5.2,92.1,synthetic_demo,28
+2026-12-01,DEMO-CARDAMOM,Kapulaga Hijau,g,92.1,0.0,5.8,86.3,synthetic_demo,28
+2026-12-02,DEMO-CARDAMOM,Kapulaga Hijau,g,86.3,0.0,7.0,79.3,synthetic_demo,28
+2026-12-03,DEMO-CARDAMOM,Kapulaga Hijau,g,79.3,0.0,7.9,71.4,synthetic_demo,28
+2026-12-04,DEMO-CARDAMOM,Kapulaga Hijau,g,71.4,55,8.0,118.4,synthetic_demo,28
+2026-12-05,DEMO-CARDAMOM,Kapulaga Hijau,g,118.4,0.0,11.9,106.5,synthetic_demo,28
+2026-12-06,DEMO-CARDAMOM,Kapulaga Hijau,g,106.5,0.0,8.7,97.8,synthetic_demo,28
+2026-12-07,DEMO-CARDAMOM,Kapulaga Hijau,g,97.8,0.0,5.9,91.9,synthetic_demo,28
+2026-12-08,DEMO-CARDAMOM,Kapulaga Hijau,g,91.9,0.0,7.2,84.7,synthetic_demo,28
+2026-12-09,DEMO-CARDAMOM,Kapulaga Hijau,g,84.7,0.0,8.2,76.5,synthetic_demo,28
+2026-12-10,DEMO-CARDAMOM,Kapulaga Hijau,g,76.5,0.0,8.6,67.9,synthetic_demo,28
+2026-12-11,DEMO-CARDAMOM,Kapulaga Hijau,g,67.9,60,8.4,119.5,synthetic_demo,28
+2026-12-12,DEMO-CARDAMOM,Kapulaga Hijau,g,119.5,0.0,11.7,107.8,synthetic_demo,28
+2026-12-13,DEMO-CARDAMOM,Kapulaga Hijau,g,107.8,0.0,9.8,98.0,synthetic_demo,28
+2026-09-21,DEMO-CUMIN,Jintan Putih,g,235.0,0.0,13.0,222.0,synthetic_demo,45
+2026-09-22,DEMO-CUMIN,Jintan Putih,g,222.0,0.0,17.6,204.4,synthetic_demo,45
+2026-09-23,DEMO-CUMIN,Jintan Putih,g,204.4,0.0,15.8,188.6,synthetic_demo,45
+2026-09-24,DEMO-CUMIN,Jintan Putih,g,188.6,0.0,19.6,169.0,synthetic_demo,45
+2026-09-25,DEMO-CUMIN,Jintan Putih,g,169.0,100,20.1,248.9,synthetic_demo,45
+2026-09-26,DEMO-CUMIN,Jintan Putih,g,248.9,0.0,23.5,225.4,synthetic_demo,45
+2026-09-27,DEMO-CUMIN,Jintan Putih,g,225.4,0.0,20.6,204.8,synthetic_demo,45
+2026-09-28,DEMO-CUMIN,Jintan Putih,g,204.8,0.0,13.7,191.1,synthetic_demo,45
+2026-09-29,DEMO-CUMIN,Jintan Putih,g,191.1,0.0,16.6,174.5,synthetic_demo,45
+2026-09-30,DEMO-CUMIN,Jintan Putih,g,174.5,0.0,16.6,157.9,synthetic_demo,45
+2026-10-01,DEMO-CUMIN,Jintan Putih,g,157.9,0.0,15.8,142.1,synthetic_demo,45
+2026-10-02,DEMO-CUMIN,Jintan Putih,g,142.1,125,20.3,246.8,synthetic_demo,45
+2026-10-03,DEMO-CUMIN,Jintan Putih,g,246.8,0.0,25.0,221.8,synthetic_demo,45
+2026-10-04,DEMO-CUMIN,Jintan Putih,g,221.8,0.0,25.4,196.4,synthetic_demo,45
+2026-10-05,DEMO-CUMIN,Jintan Putih,g,196.4,0.0,13.1,183.3,synthetic_demo,45
+2026-10-06,DEMO-CUMIN,Jintan Putih,g,183.3,100,13.5,269.8,synthetic_demo,45
+2026-10-07,DEMO-CUMIN,Jintan Putih,g,269.8,0.0,19.1,250.7,synthetic_demo,45
+2026-10-08,DEMO-CUMIN,Jintan Putih,g,250.7,0.0,17.8,232.9,synthetic_demo,45
+2026-10-09,DEMO-CUMIN,Jintan Putih,g,232.9,0.0,22.6,210.3,synthetic_demo,45
+2026-10-10,DEMO-CUMIN,Jintan Putih,g,210.3,0.0,29.4,180.9,synthetic_demo,45
+2026-10-11,DEMO-CUMIN,Jintan Putih,g,180.9,0.0,26.5,154.4,synthetic_demo,45
+2026-10-12,DEMO-CUMIN,Jintan Putih,g,154.4,0.0,13.7,140.7,synthetic_demo,45
+2026-10-13,DEMO-CUMIN,Jintan Putih,g,140.7,125,14.7,251.0,synthetic_demo,45
+2026-10-14,DEMO-CUMIN,Jintan Putih,g,251.0,0.0,16.7,234.3,synthetic_demo,45
+2026-10-15,DEMO-CUMIN,Jintan Putih,g,234.3,0.0,15.8,218.5,synthetic_demo,45
+2026-10-16,DEMO-CUMIN,Jintan Putih,g,218.5,0.0,22.8,195.7,synthetic_demo,45
+2026-10-17,DEMO-CUMIN,Jintan Putih,g,195.7,0.0,27.0,168.7,synthetic_demo,45
+2026-10-18,DEMO-CUMIN,Jintan Putih,g,168.7,0.0,23.8,144.9,synthetic_demo,45
+2026-10-19,DEMO-CUMIN,Jintan Putih,g,144.9,0.0,15.5,129.4,synthetic_demo,45
+2026-10-20,DEMO-CUMIN,Jintan Putih,g,129.4,150,14.9,264.5,synthetic_demo,45
+2026-10-21,DEMO-CUMIN,Jintan Putih,g,264.5,0.0,16.3,248.2,synthetic_demo,45
+2026-10-22,DEMO-CUMIN,Jintan Putih,g,248.2,0.0,18.8,229.4,synthetic_demo,45
+2026-10-23,DEMO-CUMIN,Jintan Putih,g,229.4,0.0,24.0,205.4,synthetic_demo,45
+2026-10-24,DEMO-CUMIN,Jintan Putih,g,205.4,0.0,24.0,181.4,synthetic_demo,45
+2026-10-25,DEMO-CUMIN,Jintan Putih,g,181.4,0.0,23.1,158.3,synthetic_demo,45
+2026-10-26,DEMO-CUMIN,Jintan Putih,g,158.3,0.0,15.0,143.3,synthetic_demo,45
+2026-10-27,DEMO-CUMIN,Jintan Putih,g,143.3,125,13.6,254.7,synthetic_demo,45
+2026-10-28,DEMO-CUMIN,Jintan Putih,g,254.7,0.0,15.1,239.6,synthetic_demo,45
+2026-10-29,DEMO-CUMIN,Jintan Putih,g,239.6,0.0,19.8,219.8,synthetic_demo,45
+2026-10-30,DEMO-CUMIN,Jintan Putih,g,219.8,0.0,22.4,197.4,synthetic_demo,45
+2026-10-31,DEMO-CUMIN,Jintan Putih,g,197.4,0.0,27.4,170.0,synthetic_demo,45
+2026-11-01,DEMO-CUMIN,Jintan Putih,g,170.0,0.0,24.7,145.3,synthetic_demo,45
+2026-11-02,DEMO-CUMIN,Jintan Putih,g,145.3,0.0,13.6,131.7,synthetic_demo,45
+2026-11-03,DEMO-CUMIN,Jintan Putih,g,131.7,150,14.1,267.6,synthetic_demo,45
+2026-11-04,DEMO-CUMIN,Jintan Putih,g,267.6,0.0,14.9,252.7,synthetic_demo,45
+2026-11-05,DEMO-CUMIN,Jintan Putih,g,252.7,0.0,20.2,232.5,synthetic_demo,45
+2026-11-06,DEMO-CUMIN,Jintan Putih,g,232.5,0.0,20.0,212.5,synthetic_demo,45
+2026-11-07,DEMO-CUMIN,Jintan Putih,g,212.5,0.0,24.6,187.9,synthetic_demo,45
+2026-11-08,DEMO-CUMIN,Jintan Putih,g,187.9,0.0,25.3,162.6,synthetic_demo,45
+2026-11-09,DEMO-CUMIN,Jintan Putih,g,162.6,0.0,13.1,149.5,synthetic_demo,45
+2026-11-10,DEMO-CUMIN,Jintan Putih,g,149.5,125,16.8,257.7,synthetic_demo,45
+2026-11-11,DEMO-CUMIN,Jintan Putih,g,257.7,0.0,17.6,240.1,synthetic_demo,45
+2026-11-12,DEMO-CUMIN,Jintan Putih,g,240.1,0.0,18.8,221.3,synthetic_demo,45
+2026-11-13,DEMO-CUMIN,Jintan Putih,g,221.3,0.0,18.5,202.8,synthetic_demo,45
+2026-11-14,DEMO-CUMIN,Jintan Putih,g,202.8,0.0,27.0,175.8,synthetic_demo,45
+2026-11-15,DEMO-CUMIN,Jintan Putih,g,175.8,0.0,21.3,154.5,synthetic_demo,45
+2026-11-16,DEMO-CUMIN,Jintan Putih,g,154.5,0.0,15.1,139.4,synthetic_demo,45
+2026-11-17,DEMO-CUMIN,Jintan Putih,g,139.4,125,16.0,248.4,synthetic_demo,45
+2026-11-18,DEMO-CUMIN,Jintan Putih,g,248.4,0.0,16.9,231.5,synthetic_demo,45
+2026-11-19,DEMO-CUMIN,Jintan Putih,g,231.5,0.0,15.7,215.8,synthetic_demo,45
+2026-11-20,DEMO-CUMIN,Jintan Putih,g,215.8,0.0,23.1,192.7,synthetic_demo,45
+2026-11-21,DEMO-CUMIN,Jintan Putih,g,192.7,0.0,24.4,168.3,synthetic_demo,45
+2026-11-22,DEMO-CUMIN,Jintan Putih,g,168.3,0.0,25.0,143.3,synthetic_demo,45
+2026-11-23,DEMO-CUMIN,Jintan Putih,g,143.3,0.0,13.0,130.3,synthetic_demo,45
+2026-11-24,DEMO-CUMIN,Jintan Putih,g,130.3,150,15.4,264.9,synthetic_demo,45
+2026-11-25,DEMO-CUMIN,Jintan Putih,g,264.9,0.0,15.8,249.1,synthetic_demo,45
+2026-11-26,DEMO-CUMIN,Jintan Putih,g,249.1,0.0,19.0,230.1,synthetic_demo,45
+2026-11-27,DEMO-CUMIN,Jintan Putih,g,230.1,0.0,20.7,209.4,synthetic_demo,45
+2026-11-28,DEMO-CUMIN,Jintan Putih,g,209.4,0.0,28.7,180.7,synthetic_demo,45
+2026-11-29,DEMO-CUMIN,Jintan Putih,g,180.7,0.0,26.8,153.9,synthetic_demo,45
+2026-11-30,DEMO-CUMIN,Jintan Putih,g,153.9,0.0,14.4,139.5,synthetic_demo,45
+2026-12-01,DEMO-CUMIN,Jintan Putih,g,139.5,125,14.1,250.4,synthetic_demo,45
+2026-12-02,DEMO-CUMIN,Jintan Putih,g,250.4,0.0,17.0,233.4,synthetic_demo,45
+2026-12-03,DEMO-CUMIN,Jintan Putih,g,233.4,0.0,20.1,213.3,synthetic_demo,45
+2026-12-04,DEMO-CUMIN,Jintan Putih,g,213.3,0.0,21.8,191.5,synthetic_demo,45
+2026-12-05,DEMO-CUMIN,Jintan Putih,g,191.5,0.0,31.3,160.2,synthetic_demo,45
+2026-12-06,DEMO-CUMIN,Jintan Putih,g,160.2,0.0,22.5,137.7,synthetic_demo,45
+2026-12-07,DEMO-CUMIN,Jintan Putih,g,137.7,0.0,15.0,122.7,synthetic_demo,45
+2026-12-08,DEMO-CUMIN,Jintan Putih,g,122.7,150,16.2,256.5,synthetic_demo,45
+2026-12-09,DEMO-CUMIN,Jintan Putih,g,256.5,0.0,17.0,239.5,synthetic_demo,45
+2026-12-10,DEMO-CUMIN,Jintan Putih,g,239.5,0.0,15.7,223.8,synthetic_demo,45
+2026-12-11,DEMO-CUMIN,Jintan Putih,g,223.8,0.0,22.5,201.3,synthetic_demo,45
+2026-12-12,DEMO-CUMIN,Jintan Putih,g,201.3,0.0,28.7,172.6,synthetic_demo,45
+2026-12-13,DEMO-CUMIN,Jintan Putih,g,172.6,0.0,25.6,147.0,synthetic_demo,45
+2026-09-21,DEMO-TURMERIC,Kunyit Bubuk,g,160.0,0.0,9.4,150.6,synthetic_demo,55
+2026-09-22,DEMO-TURMERIC,Kunyit Bubuk,g,150.6,0.0,12.2,138.4,synthetic_demo,55
+2026-09-23,DEMO-TURMERIC,Kunyit Bubuk,g,138.4,0.0,13.4,125.0,synthetic_demo,55
+2026-09-24,DEMO-TURMERIC,Kunyit Bubuk,g,125.0,0.0,12.1,112.9,synthetic_demo,55
+2026-09-25,DEMO-TURMERIC,Kunyit Bubuk,g,112.9,100,17.6,195.3,synthetic_demo,55
+2026-09-26,DEMO-TURMERIC,Kunyit Bubuk,g,195.3,0.0,20.4,174.9,synthetic_demo,55
+2026-09-27,DEMO-TURMERIC,Kunyit Bubuk,g,174.9,0.0,17.4,157.5,synthetic_demo,55
+2026-09-28,DEMO-TURMERIC,Kunyit Bubuk,g,157.5,0.0,11.0,146.5,synthetic_demo,55
+2026-09-29,DEMO-TURMERIC,Kunyit Bubuk,g,146.5,75,9.9,211.6,synthetic_demo,55
+2026-09-30,DEMO-TURMERIC,Kunyit Bubuk,g,211.6,0.0,13.4,198.2,synthetic_demo,55
+2026-10-01,DEMO-TURMERIC,Kunyit Bubuk,g,198.2,0.0,11.8,186.4,synthetic_demo,55
+2026-10-02,DEMO-TURMERIC,Kunyit Bubuk,g,186.4,0.0,15.4,171.0,synthetic_demo,55
+2026-10-03,DEMO-TURMERIC,Kunyit Bubuk,g,171.0,0.0,19.1,151.9,synthetic_demo,55
+2026-10-04,DEMO-TURMERIC,Kunyit Bubuk,g,151.9,0.0,19.5,132.4,synthetic_demo,55
+2026-10-05,DEMO-TURMERIC,Kunyit Bubuk,g,132.4,0.0,11.4,121.0,synthetic_demo,55
+2026-10-06,DEMO-TURMERIC,Kunyit Bubuk,g,121.0,100,12.8,208.2,synthetic_demo,55
+2026-10-07,DEMO-TURMERIC,Kunyit Bubuk,g,208.2,0.0,14.3,193.9,synthetic_demo,55
+2026-10-08,DEMO-TURMERIC,Kunyit Bubuk,g,193.9,0.0,11.7,182.2,synthetic_demo,55
+2026-10-09,DEMO-TURMERIC,Kunyit Bubuk,g,182.2,0.0,17.2,165.0,synthetic_demo,55
+2026-10-10,DEMO-TURMERIC,Kunyit Bubuk,g,165.0,0.0,18.5,146.5,synthetic_demo,55
+2026-10-11,DEMO-TURMERIC,Kunyit Bubuk,g,146.5,0.0,18.1,128.4,synthetic_demo,55
+2026-10-12,DEMO-TURMERIC,Kunyit Bubuk,g,128.4,0.0,10.7,117.7,synthetic_demo,55
+2026-10-13,DEMO-TURMERIC,Kunyit Bubuk,g,117.7,100,10.1,207.6,synthetic_demo,55
+2026-10-14,DEMO-TURMERIC,Kunyit Bubuk,g,207.6,0.0,11.8,195.8,synthetic_demo,55
+2026-10-15,DEMO-TURMERIC,Kunyit Bubuk,g,195.8,0.0,12.2,183.6,synthetic_demo,55
+2026-10-16,DEMO-TURMERIC,Kunyit Bubuk,g,183.6,0.0,15.2,168.4,synthetic_demo,55
+2026-10-17,DEMO-TURMERIC,Kunyit Bubuk,g,168.4,0.0,24.8,143.6,synthetic_demo,55
+2026-10-18,DEMO-TURMERIC,Kunyit Bubuk,g,143.6,0.0,19.2,124.4,synthetic_demo,55
+2026-10-19,DEMO-TURMERIC,Kunyit Bubuk,g,124.4,0.0,10.6,113.8,synthetic_demo,55
+2026-10-20,DEMO-TURMERIC,Kunyit Bubuk,g,113.8,100,11.4,202.4,synthetic_demo,55
+2026-10-21,DEMO-TURMERIC,Kunyit Bubuk,g,202.4,0.0,14.2,188.2,synthetic_demo,55
+2026-10-22,DEMO-TURMERIC,Kunyit Bubuk,g,188.2,0.0,12.1,176.1,synthetic_demo,55
+2026-10-23,DEMO-TURMERIC,Kunyit Bubuk,g,176.1,0.0,17.0,159.1,synthetic_demo,55
+2026-10-24,DEMO-TURMERIC,Kunyit Bubuk,g,159.1,0.0,16.7,142.4,synthetic_demo,55
+2026-10-25,DEMO-TURMERIC,Kunyit Bubuk,g,142.4,0.0,19.9,122.5,synthetic_demo,55
+2026-10-26,DEMO-TURMERIC,Kunyit Bubuk,g,122.5,0.0,11.1,111.4,synthetic_demo,55
+2026-10-27,DEMO-TURMERIC,Kunyit Bubuk,g,111.4,100,11.0,200.4,synthetic_demo,55
+2026-10-28,DEMO-TURMERIC,Kunyit Bubuk,g,200.4,0.0,11.3,189.1,synthetic_demo,55
+2026-10-29,DEMO-TURMERIC,Kunyit Bubuk,g,189.1,0.0,13.7,175.4,synthetic_demo,55
+2026-10-30,DEMO-TURMERIC,Kunyit Bubuk,g,175.4,0.0,17.0,158.4,synthetic_demo,55
+2026-10-31,DEMO-TURMERIC,Kunyit Bubuk,g,158.4,0.0,20.0,138.4,synthetic_demo,55
+2026-11-01,DEMO-TURMERIC,Kunyit Bubuk,g,138.4,0.0,17.1,121.3,synthetic_demo,55
+2026-11-02,DEMO-TURMERIC,Kunyit Bubuk,g,121.3,0.0,9.4,111.9,synthetic_demo,55
+2026-11-03,DEMO-TURMERIC,Kunyit Bubuk,g,111.9,100,12.6,199.3,synthetic_demo,55
+2026-11-04,DEMO-TURMERIC,Kunyit Bubuk,g,199.3,0.0,11.3,188.0,synthetic_demo,55
+2026-11-05,DEMO-TURMERIC,Kunyit Bubuk,g,188.0,0.0,14.6,173.4,synthetic_demo,55
+2026-11-06,DEMO-TURMERIC,Kunyit Bubuk,g,173.4,0.0,16.4,157.0,synthetic_demo,55
+2026-11-07,DEMO-TURMERIC,Kunyit Bubuk,g,157.0,0.0,18.8,138.2,synthetic_demo,55
+2026-11-08,DEMO-TURMERIC,Kunyit Bubuk,g,138.2,0.0,16.6,121.6,synthetic_demo,55
+2026-11-09,DEMO-TURMERIC,Kunyit Bubuk,g,121.6,0.0,8.9,112.7,synthetic_demo,55
+2026-11-10,DEMO-TURMERIC,Kunyit Bubuk,g,112.7,100,10.9,201.8,synthetic_demo,55
+2026-11-11,DEMO-TURMERIC,Kunyit Bubuk,g,201.8,0.0,14.4,187.4,synthetic_demo,55
+2026-11-12,DEMO-TURMERIC,Kunyit Bubuk,g,187.4,0.0,13.7,173.7,synthetic_demo,55
+2026-11-13,DEMO-TURMERIC,Kunyit Bubuk,g,173.7,0.0,15.1,158.6,synthetic_demo,55
+2026-11-14,DEMO-TURMERIC,Kunyit Bubuk,g,158.6,0.0,25.1,133.5,synthetic_demo,55
+2026-11-15,DEMO-TURMERIC,Kunyit Bubuk,g,133.5,0.0,19.6,113.9,synthetic_demo,55
+2026-11-16,DEMO-TURMERIC,Kunyit Bubuk,g,113.9,0.0,9.2,104.7,synthetic_demo,55
+2026-11-17,DEMO-TURMERIC,Kunyit Bubuk,g,104.7,125,10.5,219.2,synthetic_demo,55
+2026-11-18,DEMO-TURMERIC,Kunyit Bubuk,g,219.2,0.0,11.6,207.6,synthetic_demo,55
+2026-11-19,DEMO-TURMERIC,Kunyit Bubuk,g,207.6,0.0,11.9,195.7,synthetic_demo,55
+2026-11-20,DEMO-TURMERIC,Kunyit Bubuk,g,195.7,0.0,15.6,180.1,synthetic_demo,55
+2026-11-21,DEMO-TURMERIC,Kunyit Bubuk,g,180.1,0.0,18.3,161.8,synthetic_demo,55
+2026-11-22,DEMO-TURMERIC,Kunyit Bubuk,g,161.8,0.0,17.9,143.9,synthetic_demo,55
+2026-11-23,DEMO-TURMERIC,Kunyit Bubuk,g,143.9,0.0,11.3,132.6,synthetic_demo,55
+2026-11-24,DEMO-TURMERIC,Kunyit Bubuk,g,132.6,75,10.1,197.5,synthetic_demo,55
+2026-11-25,DEMO-TURMERIC,Kunyit Bubuk,g,197.5,0.0,11.0,186.5,synthetic_demo,55
+2026-11-26,DEMO-TURMERIC,Kunyit Bubuk,g,186.5,0.0,12.5,174.0,synthetic_demo,55
+2026-11-27,DEMO-TURMERIC,Kunyit Bubuk,g,174.0,0.0,16.2,157.8,synthetic_demo,55
+2026-11-28,DEMO-TURMERIC,Kunyit Bubuk,g,157.8,0.0,19.3,138.5,synthetic_demo,55
+2026-11-29,DEMO-TURMERIC,Kunyit Bubuk,g,138.5,0.0,18.8,119.7,synthetic_demo,55
+2026-11-30,DEMO-TURMERIC,Kunyit Bubuk,g,119.7,0.0,11.6,108.1,synthetic_demo,55
+2026-12-01,DEMO-TURMERIC,Kunyit Bubuk,g,108.1,100,12.7,195.4,synthetic_demo,55
+2026-12-02,DEMO-TURMERIC,Kunyit Bubuk,g,195.4,0.0,14.4,181.0,synthetic_demo,55
+2026-12-03,DEMO-TURMERIC,Kunyit Bubuk,g,181.0,0.0,11.5,169.5,synthetic_demo,55
+2026-12-04,DEMO-TURMERIC,Kunyit Bubuk,g,169.5,0.0,14.8,154.7,synthetic_demo,55
+2026-12-05,DEMO-TURMERIC,Kunyit Bubuk,g,154.7,0.0,20.5,134.2,synthetic_demo,55
+2026-12-06,DEMO-TURMERIC,Kunyit Bubuk,g,134.2,0.0,18.9,115.3,synthetic_demo,55
+2026-12-07,DEMO-TURMERIC,Kunyit Bubuk,g,115.3,0.0,10.9,104.4,synthetic_demo,55
+2026-12-08,DEMO-TURMERIC,Kunyit Bubuk,g,104.4,125,11.6,217.8,synthetic_demo,55
+2026-12-09,DEMO-TURMERIC,Kunyit Bubuk,g,217.8,0.0,10.9,206.9,synthetic_demo,55
+2026-12-10,DEMO-TURMERIC,Kunyit Bubuk,g,206.9,0.0,12.7,194.2,synthetic_demo,55
+2026-12-11,DEMO-TURMERIC,Kunyit Bubuk,g,194.2,0.0,16.9,177.3,synthetic_demo,55
+2026-12-12,DEMO-TURMERIC,Kunyit Bubuk,g,177.3,0.0,18.6,158.7,synthetic_demo,55
+2026-12-13,DEMO-TURMERIC,Kunyit Bubuk,g,158.7,0.0,18.5,140.2,synthetic_demo,55
+2026-09-21,DEMO-GINGER,Jahe,g,690.0,0.0,64.8,625.2,synthetic_demo,210
+2026-09-22,DEMO-GINGER,Jahe,g,625.2,400,72.1,953.1,synthetic_demo,210
+2026-09-23,DEMO-GINGER,Jahe,g,953.1,0.0,89.4,863.7,synthetic_demo,210
+2026-09-24,DEMO-GINGER,Jahe,g,863.7,0.0,74.5,789.2,synthetic_demo,210
+2026-09-25,DEMO-GINGER,Jahe,g,789.2,0.0,108.6,680.6,synthetic_demo,210
+2026-09-26,DEMO-GINGER,Jahe,g,680.6,0.0,120.0,560.6,synthetic_demo,210
+2026-09-27,DEMO-GINGER,Jahe,g,560.6,0.0,117.6,443.0,synthetic_demo,210
+2026-09-28,DEMO-GINGER,Jahe,g,443.0,0.0,61.9,381.1,synthetic_demo,210
+2026-09-29,DEMO-GINGER,Jahe,g,381.1,600,66.2,914.9,synthetic_demo,210
+2026-09-30,DEMO-GINGER,Jahe,g,914.9,0.0,80.8,834.1,synthetic_demo,210
+2026-10-01,DEMO-GINGER,Jahe,g,834.1,0.0,74.0,760.1,synthetic_demo,210
+2026-10-02,DEMO-GINGER,Jahe,g,760.1,0.0,94.6,665.5,synthetic_demo,210
+2026-10-03,DEMO-GINGER,Jahe,g,665.5,0.0,118.5,547.0,synthetic_demo,210
+2026-10-04,DEMO-GINGER,Jahe,g,547.0,0.0,108.1,438.9,synthetic_demo,210
+2026-10-05,DEMO-GINGER,Jahe,g,438.9,0.0,57.2,381.7,synthetic_demo,210
+2026-10-06,DEMO-GINGER,Jahe,g,381.7,600,69.6,912.1,synthetic_demo,210
+2026-10-07,DEMO-GINGER,Jahe,g,912.1,0.0,85.3,826.8,synthetic_demo,210
+2026-10-08,DEMO-GINGER,Jahe,g,826.8,0.0,93.1,733.7,synthetic_demo,210
+2026-10-09,DEMO-GINGER,Jahe,g,733.7,0.0,104.6,629.1,synthetic_demo,210
+2026-10-10,DEMO-GINGER,Jahe,g,629.1,0.0,136.1,493.0,synthetic_demo,210
+2026-10-11,DEMO-GINGER,Jahe,g,493.0,0.0,99.6,393.4,synthetic_demo,210
+2026-10-12,DEMO-GINGER,Jahe,g,393.4,0.0,70.3,323.1,synthetic_demo,210
+2026-10-13,DEMO-GINGER,Jahe,g,323.1,700,73.6,949.5,synthetic_demo,210
+2026-10-14,DEMO-GINGER,Jahe,g,949.5,0.0,79.9,869.6,synthetic_demo,210
+2026-10-15,DEMO-GINGER,Jahe,g,869.6,0.0,85.8,783.8,synthetic_demo,210
+2026-10-16,DEMO-GINGER,Jahe,g,783.8,0.0,101.2,682.6,synthetic_demo,210
+2026-10-17,DEMO-GINGER,Jahe,g,682.6,0.0,159.0,523.6,synthetic_demo,210
+2026-10-18,DEMO-GINGER,Jahe,g,523.6,0.0,99.7,423.9,synthetic_demo,210
+2026-10-19,DEMO-GINGER,Jahe,g,423.9,0.0,71.2,352.7,synthetic_demo,210
+2026-10-20,DEMO-GINGER,Jahe,g,352.7,600,68.0,884.7,synthetic_demo,210
+2026-10-21,DEMO-GINGER,Jahe,g,884.7,0.0,80.7,804.0,synthetic_demo,210
+2026-10-22,DEMO-GINGER,Jahe,g,804.0,0.0,83.3,720.7,synthetic_demo,210
+2026-10-23,DEMO-GINGER,Jahe,g,720.7,0.0,94.3,626.4,synthetic_demo,210
+2026-10-24,DEMO-GINGER,Jahe,g,626.4,0.0,103.0,523.4,synthetic_demo,210
+2026-10-25,DEMO-GINGER,Jahe,g,523.4,0.0,116.5,406.9,synthetic_demo,210
+2026-10-26,DEMO-GINGER,Jahe,g,406.9,0.0,66.7,340.2,synthetic_demo,210
+2026-10-27,DEMO-GINGER,Jahe,g,340.2,600,73.7,866.5,synthetic_demo,210
+2026-10-28,DEMO-GINGER,Jahe,g,866.5,0.0,75.3,791.2,synthetic_demo,210
+2026-10-29,DEMO-GINGER,Jahe,g,791.2,0.0,87.7,703.5,synthetic_demo,210
+2026-10-30,DEMO-GINGER,Jahe,g,703.5,0.0,86.4,617.1,synthetic_demo,210
+2026-10-31,DEMO-GINGER,Jahe,g,617.1,0.0,125.6,491.5,synthetic_demo,210
+2026-11-01,DEMO-GINGER,Jahe,g,491.5,0.0,105.2,386.3,synthetic_demo,210
+2026-11-02,DEMO-GINGER,Jahe,g,386.3,0.0,55.3,331.0,synthetic_demo,210
+2026-11-03,DEMO-GINGER,Jahe,g,331.0,600,82.2,848.8,synthetic_demo,210
+2026-11-04,DEMO-GINGER,Jahe,g,848.8,0.0,75.9,772.9,synthetic_demo,210
+2026-11-05,DEMO-GINGER,Jahe,g,772.9,0.0,91.1,681.8,synthetic_demo,210
+2026-11-06,DEMO-GINGER,Jahe,g,681.8,0.0,95.3,586.5,synthetic_demo,210
+2026-11-07,DEMO-GINGER,Jahe,g,586.5,0.0,110.4,476.1,synthetic_demo,210
+2026-11-08,DEMO-GINGER,Jahe,g,476.1,0.0,112.0,364.1,synthetic_demo,210
+2026-11-09,DEMO-GINGER,Jahe,g,364.1,0.0,67.9,296.2,synthetic_demo,210
+2026-11-10,DEMO-GINGER,Jahe,g,296.2,700,64.4,931.8,synthetic_demo,210
+2026-11-11,DEMO-GINGER,Jahe,g,931.8,0.0,74.3,857.5,synthetic_demo,210
+2026-11-12,DEMO-GINGER,Jahe,g,857.5,0.0,89.4,768.1,synthetic_demo,210
+2026-11-13,DEMO-GINGER,Jahe,g,768.1,0.0,84.0,684.1,synthetic_demo,210
+2026-11-14,DEMO-GINGER,Jahe,g,684.1,0.0,132.5,551.6,synthetic_demo,210
+2026-11-15,DEMO-GINGER,Jahe,g,551.6,0.0,113.5,438.1,synthetic_demo,210
+2026-11-16,DEMO-GINGER,Jahe,g,438.1,0.0,66.1,372.0,synthetic_demo,210
+2026-11-17,DEMO-GINGER,Jahe,g,372.0,600,82.1,889.9,synthetic_demo,210
+2026-11-18,DEMO-GINGER,Jahe,g,889.9,0.0,68.3,821.6,synthetic_demo,210
+2026-11-19,DEMO-GINGER,Jahe,g,821.6,0.0,82.0,739.6,synthetic_demo,210
+2026-11-20,DEMO-GINGER,Jahe,g,739.6,0.0,88.6,651.0,synthetic_demo,210
+2026-11-21,DEMO-GINGER,Jahe,g,651.0,0.0,131.6,519.4,synthetic_demo,210
+2026-11-22,DEMO-GINGER,Jahe,g,519.4,0.0,101.3,418.1,synthetic_demo,210
+2026-11-23,DEMO-GINGER,Jahe,g,418.1,0.0,55.3,362.8,synthetic_demo,210
+2026-11-24,DEMO-GINGER,Jahe,g,362.8,600,76.8,886.0,synthetic_demo,210
+2026-11-25,DEMO-GINGER,Jahe,g,886.0,0.0,72.2,813.8,synthetic_demo,210
+2026-11-26,DEMO-GINGER,Jahe,g,813.8,0.0,72.6,741.2,synthetic_demo,210
+2026-11-27,DEMO-GINGER,Jahe,g,741.2,0.0,97.2,644.0,synthetic_demo,210
+2026-11-28,DEMO-GINGER,Jahe,g,644.0,0.0,104.6,539.4,synthetic_demo,210
+2026-11-29,DEMO-GINGER,Jahe,g,539.4,0.0,116.7,422.7,synthetic_demo,210
+2026-11-30,DEMO-GINGER,Jahe,g,422.7,0.0,70.3,352.4,synthetic_demo,210
+2026-12-01,DEMO-GINGER,Jahe,g,352.4,600,76.4,876.0,synthetic_demo,210
+2026-12-02,DEMO-GINGER,Jahe,g,876.0,0.0,86.6,789.4,synthetic_demo,210
+2026-12-03,DEMO-GINGER,Jahe,g,789.4,0.0,90.2,699.2,synthetic_demo,210
+2026-12-04,DEMO-GINGER,Jahe,g,699.2,0.0,110.4,588.8,synthetic_demo,210
+2026-12-05,DEMO-GINGER,Jahe,g,588.8,0.0,154.3,434.5,synthetic_demo,210
+2026-12-06,DEMO-GINGER,Jahe,g,434.5,0.0,117.1,317.4,synthetic_demo,210
+2026-12-07,DEMO-GINGER,Jahe,g,317.4,0.0,58.0,259.4,synthetic_demo,210
+2026-12-08,DEMO-GINGER,Jahe,g,259.4,700,69.8,889.6,synthetic_demo,210
+2026-12-09,DEMO-GINGER,Jahe,g,889.6,0.0,75.3,814.3,synthetic_demo,210
+2026-12-10,DEMO-GINGER,Jahe,g,814.3,0.0,75.3,739.0,synthetic_demo,210
+2026-12-11,DEMO-GINGER,Jahe,g,739.0,0.0,98.9,640.1,synthetic_demo,210
+2026-12-12,DEMO-GINGER,Jahe,g,640.1,0.0,110.8,529.3,synthetic_demo,210
+2026-12-13,DEMO-GINGER,Jahe,g,529.3,0.0,103.1,426.2,synthetic_demo,210
+2026-09-21,DEMO-NUTMEG,Pala Biji,g,140.0,0.0,5.2,134.8,synthetic_demo,35
+2026-09-22,DEMO-NUTMEG,Pala Biji,g,134.8,0.0,5.3,129.5,synthetic_demo,35
+2026-09-23,DEMO-NUTMEG,Pala Biji,g,129.5,0.0,6.2,123.3,synthetic_demo,35
+2026-09-24,DEMO-NUTMEG,Pala Biji,g,123.3,0.0,5.8,117.5,synthetic_demo,35
+2026-09-25,DEMO-NUTMEG,Pala Biji,g,117.5,0.0,7.5,110.0,synthetic_demo,35
+2026-09-26,DEMO-NUTMEG,Pala Biji,g,110.0,0.0,8.5,101.5,synthetic_demo,35
+2026-09-27,DEMO-NUTMEG,Pala Biji,g,101.5,0.0,8.2,93.3,synthetic_demo,35
+2026-09-28,DEMO-NUTMEG,Pala Biji,g,93.3,0.0,4.8,88.5,synthetic_demo,35
+2026-09-29,DEMO-NUTMEG,Pala Biji,g,88.5,75,5.4,158.1,synthetic_demo,35
+2026-09-30,DEMO-NUTMEG,Pala Biji,g,158.1,0.0,7.1,151.0,synthetic_demo,35
+2026-10-01,DEMO-NUTMEG,Pala Biji,g,151.0,0.0,6.3,144.7,synthetic_demo,35
+2026-10-02,DEMO-NUTMEG,Pala Biji,g,144.7,0.0,8.4,136.3,synthetic_demo,35
+2026-10-03,DEMO-NUTMEG,Pala Biji,g,136.3,0.0,8.5,127.8,synthetic_demo,35
+2026-10-04,DEMO-NUTMEG,Pala Biji,g,127.8,0.0,7.7,120.1,synthetic_demo,35
+2026-10-05,DEMO-NUTMEG,Pala Biji,g,120.1,0.0,5.7,114.4,synthetic_demo,35
+2026-10-06,DEMO-NUTMEG,Pala Biji,g,114.4,0.0,5.8,108.6,synthetic_demo,35
+2026-10-07,DEMO-NUTMEG,Pala Biji,g,108.6,0.0,5.8,102.8,synthetic_demo,35
+2026-10-08,DEMO-NUTMEG,Pala Biji,g,102.8,0.0,5.9,96.9,synthetic_demo,35
+2026-10-09,DEMO-NUTMEG,Pala Biji,g,96.9,70,7.0,159.9,synthetic_demo,35
+2026-10-10,DEMO-NUTMEG,Pala Biji,g,159.9,0.0,9.0,150.9,synthetic_demo,35
+2026-10-11,DEMO-NUTMEG,Pala Biji,g,150.9,0.0,8.4,142.5,synthetic_demo,35
+2026-10-12,DEMO-NUTMEG,Pala Biji,g,142.5,0.0,4.6,137.9,synthetic_demo,35
+2026-10-13,DEMO-NUTMEG,Pala Biji,g,137.9,0.0,5.7,132.2,synthetic_demo,35
+2026-10-14,DEMO-NUTMEG,Pala Biji,g,132.2,0.0,7.1,125.1,synthetic_demo,35
+2026-10-15,DEMO-NUTMEG,Pala Biji,g,125.1,0.0,6.0,119.1,synthetic_demo,35
+2026-10-16,DEMO-NUTMEG,Pala Biji,g,119.1,0.0,8.6,110.5,synthetic_demo,35
+2026-10-17,DEMO-NUTMEG,Pala Biji,g,110.5,0.0,11.0,99.5,synthetic_demo,35
+2026-10-18,DEMO-NUTMEG,Pala Biji,g,99.5,0.0,9.7,89.8,synthetic_demo,35
+2026-10-19,DEMO-NUTMEG,Pala Biji,g,89.8,0.0,5.1,84.7,synthetic_demo,35
+2026-10-20,DEMO-NUTMEG,Pala Biji,g,84.7,80,6.3,158.4,synthetic_demo,35
+2026-10-21,DEMO-NUTMEG,Pala Biji,g,158.4,0.0,5.9,152.5,synthetic_demo,35
+2026-10-22,DEMO-NUTMEG,Pala Biji,g,152.5,0.0,6.4,146.1,synthetic_demo,35
+2026-10-23,DEMO-NUTMEG,Pala Biji,g,146.1,0.0,7.3,138.8,synthetic_demo,35
+2026-10-24,DEMO-NUTMEG,Pala Biji,g,138.8,0.0,9.6,129.2,synthetic_demo,35
+2026-10-25,DEMO-NUTMEG,Pala Biji,g,129.2,0.0,7.7,121.5,synthetic_demo,35
+2026-10-26,DEMO-NUTMEG,Pala Biji,g,121.5,0.0,5.2,116.3,synthetic_demo,35
+2026-10-27,DEMO-NUTMEG,Pala Biji,g,116.3,0.0,6.0,110.3,synthetic_demo,35
+2026-10-28,DEMO-NUTMEG,Pala Biji,g,110.3,0.0,6.0,104.3,synthetic_demo,35
+2026-10-29,DEMO-NUTMEG,Pala Biji,g,104.3,0.0,7.1,97.2,synthetic_demo,35
+2026-10-30,DEMO-NUTMEG,Pala Biji,g,97.2,70,8.6,158.6,synthetic_demo,35
+2026-10-31,DEMO-NUTMEG,Pala Biji,g,158.6,0.0,10.0,148.6,synthetic_demo,35
+2026-11-01,DEMO-NUTMEG,Pala Biji,g,148.6,0.0,9.4,139.2,synthetic_demo,35
+2026-11-02,DEMO-NUTMEG,Pala Biji,g,139.2,0.0,5.5,133.7,synthetic_demo,35
+2026-11-03,DEMO-NUTMEG,Pala Biji,g,133.7,0.0,5.3,128.4,synthetic_demo,35
+2026-11-04,DEMO-NUTMEG,Pala Biji,g,128.4,0.0,5.9,122.5,synthetic_demo,35
+2026-11-05,DEMO-NUTMEG,Pala Biji,g,122.5,0.0,5.9,116.6,synthetic_demo,35
+2026-11-06,DEMO-NUTMEG,Pala Biji,g,116.6,0.0,7.2,109.4,synthetic_demo,35
+2026-11-07,DEMO-NUTMEG,Pala Biji,g,109.4,0.0,9.2,100.2,synthetic_demo,35
+2026-11-08,DEMO-NUTMEG,Pala Biji,g,100.2,0.0,9.5,90.7,synthetic_demo,35
+2026-11-09,DEMO-NUTMEG,Pala Biji,g,90.7,0.0,5.0,85.7,synthetic_demo,35
+2026-11-10,DEMO-NUTMEG,Pala Biji,g,85.7,80,5.9,159.8,synthetic_demo,35
+2026-11-11,DEMO-NUTMEG,Pala Biji,g,159.8,0.0,6.5,153.3,synthetic_demo,35
+2026-11-12,DEMO-NUTMEG,Pala Biji,g,153.3,0.0,6.4,146.9,synthetic_demo,35
+2026-11-13,DEMO-NUTMEG,Pala Biji,g,146.9,0.0,7.0,139.9,synthetic_demo,35
+2026-11-14,DEMO-NUTMEG,Pala Biji,g,139.9,0.0,9.8,130.1,synthetic_demo,35
+2026-11-15,DEMO-NUTMEG,Pala Biji,g,130.1,0.0,9.0,121.1,synthetic_demo,35
+2026-11-16,DEMO-NUTMEG,Pala Biji,g,121.1,0.0,5.2,115.9,synthetic_demo,35
+2026-11-17,DEMO-NUTMEG,Pala Biji,g,115.9,0.0,6.5,109.4,synthetic_demo,35
+2026-11-18,DEMO-NUTMEG,Pala Biji,g,109.4,0.0,6.0,103.4,synthetic_demo,35
+2026-11-19,DEMO-NUTMEG,Pala Biji,g,103.4,0.0,6.2,97.2,synthetic_demo,35
+2026-11-20,DEMO-NUTMEG,Pala Biji,g,97.2,70,6.7,160.5,synthetic_demo,35
+2026-11-21,DEMO-NUTMEG,Pala Biji,g,160.5,0.0,9.7,150.8,synthetic_demo,35
+2026-11-22,DEMO-NUTMEG,Pala Biji,g,150.8,0.0,7.7,143.1,synthetic_demo,35
+2026-11-23,DEMO-NUTMEG,Pala Biji,g,143.1,0.0,4.7,138.4,synthetic_demo,35
+2026-11-24,DEMO-NUTMEG,Pala Biji,g,138.4,0.0,5.7,132.7,synthetic_demo,35
+2026-11-25,DEMO-NUTMEG,Pala Biji,g,132.7,0.0,6.6,126.1,synthetic_demo,35
+2026-11-26,DEMO-NUTMEG,Pala Biji,g,126.1,0.0,6.1,120.0,synthetic_demo,35
+2026-11-27,DEMO-NUTMEG,Pala Biji,g,120.0,0.0,7.4,112.6,synthetic_demo,35
+2026-11-28,DEMO-NUTMEG,Pala Biji,g,112.6,0.0,9.7,102.9,synthetic_demo,35
+2026-11-29,DEMO-NUTMEG,Pala Biji,g,102.9,0.0,9.5,93.4,synthetic_demo,35
+2026-11-30,DEMO-NUTMEG,Pala Biji,g,93.4,0.0,4.5,88.9,synthetic_demo,35
+2026-12-01,DEMO-NUTMEG,Pala Biji,g,88.9,75,5.1,158.8,synthetic_demo,35
+2026-12-02,DEMO-NUTMEG,Pala Biji,g,158.8,0.0,6.2,152.6,synthetic_demo,35
+2026-12-03,DEMO-NUTMEG,Pala Biji,g,152.6,0.0,7.5,145.1,synthetic_demo,35
+2026-12-04,DEMO-NUTMEG,Pala Biji,g,145.1,0.0,7.5,137.6,synthetic_demo,35
+2026-12-05,DEMO-NUTMEG,Pala Biji,g,137.6,0.0,10.3,127.3,synthetic_demo,35
+2026-12-06,DEMO-NUTMEG,Pala Biji,g,127.3,0.0,9.6,117.7,synthetic_demo,35
+2026-12-07,DEMO-NUTMEG,Pala Biji,g,117.7,0.0,4.7,113.0,synthetic_demo,35
+2026-12-08,DEMO-NUTMEG,Pala Biji,g,113.0,0.0,5.9,107.1,synthetic_demo,35
+2026-12-09,DEMO-NUTMEG,Pala Biji,g,107.1,0.0,5.7,101.4,synthetic_demo,35
+2026-12-10,DEMO-NUTMEG,Pala Biji,g,101.4,0.0,6.5,94.9,synthetic_demo,35
+2026-12-11,DEMO-NUTMEG,Pala Biji,g,94.9,70,7.2,157.7,synthetic_demo,35
+2026-12-12,DEMO-NUTMEG,Pala Biji,g,157.7,0.0,9.3,148.4,synthetic_demo,35
+2026-12-13,DEMO-NUTMEG,Pala Biji,g,148.4,0.0,9.1,139.3,synthetic_demo,35
