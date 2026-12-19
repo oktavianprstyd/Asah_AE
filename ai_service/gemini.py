@@ -7,7 +7,7 @@ import re
 from uuid import UUID
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
 
 from ai_service import llm
 from ai_service.limits import upstream_retries, upstream_timeout
@@ -36,12 +36,17 @@ class InterpretedItem(BaseModel):
 
 class Interpretation(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    _provider: str = PrivateAttr(default="gemini")
 
     out_of_scope: bool
     recipe_id: str
     portions: int = Field(ge=0)
     items: list[InterpretedItem]
     unmatched_mentions: list[str]
+
+    @property
+    def provider(self) -> str:
+        return self._provider
 
 
 INSTRUCTION = """Kamu hanya menafsirkan permintaan pengadaan bahan makanan.
@@ -90,12 +95,14 @@ async def interpret_with_gemini(
 ) -> Interpretation:
     # DeepSeek (OpenAI-compatible) goes through the shared provider layer.
     if not api_key and llm.provider() == "deepseek":
-        parsed, _name = await llm.generate_json(
+        parsed, name = await llm.generate_json(
             INSTRUCTION, request_context(request), max_tokens=1024, transport=transport)
         if not parsed:
             raise GeminiError("Respons LLM tidak dapat dipakai")
         try:
-            return Interpretation.model_validate(parsed)
+            result = Interpretation.model_validate(parsed)
+            result._provider = name
+            return result
         except ValidationError as error:
             raise GeminiError("Respons LLM tidak sesuai skema") from error
 

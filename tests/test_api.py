@@ -289,6 +289,28 @@ class ServiceTests(unittest.TestCase):
         self.assertIn("/api/v1/chat/respond", paths)
         self.assertIn("/api/v1/sentiment/analyze", paths)
 
+    def test_supplier_lookup_is_not_an_urgent_stockout(self):
+        response = self.client.post("/api/v1/intent/route", json={"message": "Cari supplier daging kambing"}, headers=TOKEN)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["intent"], "supplier_inquiry")
+
+    def test_intent_fallback_when_neither_provider_has_a_key(self):
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "", "GEMINI_API_KEY": ""}):
+            for message, action, entity in (
+                ("Cari supplier daging kambing", "supplier", "Daging kambing"),
+                ("Cek persediaan cabai di gudang sekarang", "stock", "cabai"),
+                ("Tampilkan bahan dapur dengan jumlah di atas minimum", "safe", ""),
+            ):
+                with self.subTest(message=message):
+                    response = self.client.post("/api/v1/assistant/interpret", json={
+                        "message": message, "routing_mode": "actions", "cart_enabled": True,
+                    }, headers=TOKEN)
+                    self.assertEqual(response.status_code, 200)
+                    result = response.json()
+                    self.assertEqual(result["action"], action)
+                    self.assertEqual(result["message"].casefold(), entity.casefold())
+                    self.assertEqual(result["routing_source"], "intent_classifier")
+
     def test_gemini_payload_sends_no_prices_or_supplier_contacts(self):
         payload = request_payload(GenerateRequest.model_validate(sample_request()))
         encoded = json.dumps(payload)
@@ -324,6 +346,17 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["generation_mode"], "deterministic_fallback")
         self.assertEqual(response.json()["draft_items"][0]["id_bahan"], sample_request()["catalog"][0]["id_bahan"])
+
+    def test_draft_can_use_deepseek_without_a_gemini_key(self):
+        parsed = {"out_of_scope": False, "recipe_id": "nasi-mandhi-sintetis", "portions": 20,
+                  "items": [], "unmatched_mentions": []}
+        provider = AsyncMock(return_value=(parsed, "deepseek"))
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "fake-key", "GEMINI_API_KEY": "", "LLM_PROVIDER": "deepseek"}), \
+             patch("ai_service.llm.generate_json", new=provider):
+            response = self.client.post("/api/v1/procurement/generate", json=sample_request(), headers=TOKEN)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["generation_mode"], "deepseek")
+        provider.assert_awaited_once()
 
     def test_gemini_direct_item_uses_local_unit_conversion(self):
         request = GenerateRequest.model_validate(sample_request())

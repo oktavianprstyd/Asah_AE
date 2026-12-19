@@ -31,12 +31,12 @@ Acuan penomoran adalah tujuh butir Gen AI di **[Asah 2026] Checklist Tech Stack*
 | 1. Masalah model | Masalah pengadaan, pengguna, dan alur draft dijelaskan di atas. |
 | 2. Penyelarasan data DS | [Paket handoff](data_science/handoff/paket_ai_engineer/README.md) berisi katalog, resep, penawaran, dan kalimat intent. ID bahan dan satuan diperiksa sebelum draft dibuat. |
 | 3. Preprocessing | [Normalisasi](ai_service/normalize.py) memakai Unicode NFKC, penyamaan huruf, kamus slang/Inggris, dan pencocokan alias. Pelatihan intent memakai TF-IDF. [Pipeline RAG](ai_service/rag.py) memecah dokumen, mengindeks metadata, dan menggabungkan hasil ChromaDB serta BM25. |
-| 4. Sumber data | Paket, asal, jenis data, dan batas penggunaan ada di bagian data dan [peta bukti](docs/RUBRIK.md). |
+| 4. Sumber data | [Manifest sumber](docs/DATA_SOURCE_MANIFEST.md) mencatat paket data, versi, sumber model/API, lisensi yang tercantum, dan izin yang masih perlu dikonfirmasi. |
 | 5. Fitur generatif | DeepSeek atau Gemini membantu interpretasi permintaan dan jawaban bersumber. Respons terstruktur divalidasi dengan Pydantic. |
 | 6. Perbandingan model | Logistic Regression dan Linear SVM diuji pada split yang sama. Tabel dan alasan pemilihan ada di bawah. |
 | 7. Serving API | FastAPI menyediakan OpenAPI, autentikasi layanan, dan rute yang dapat dipanggil backend. Lihat [kontrak API](docs/API_CONTRACT.md) dan [panduan integrasi](docs/INTEGRATION.md). |
 
-Demo lokal Main Quest tersedia pada dashboard DS **Hasil Model AI → Model AE**, `http://127.0.0.1:18501/ai`. Tab Intent AE memanggil model intent terlatih, menampilkan distribusi data dan preprocessing; tab Evaluasi model menyajikan perbandingan LR/SVM dan alasan pemilihan. Tab Draft menu generatif memanggil FastAPI dengan katalog, resep dan penawaran DS; mode provider aktual ditampilkan agar hasil fallback tidak dianggap bukti generasi cloud. Tab Prediksi stok AE menampilkan model pemakaian harian AE yang terpisah dari estimasi permintaan mingguan DS. Sentimen adalah model tambahan. Integrasi dashboard terbaru masih lokal; verifikasi akses online pada versi ini menunggu persetujuan deploy.
+FastAPI lokal menyediakan uji intent, draft menu dengan data simulasi, dan analisis sentimen. Dashboard AE mandiri tersedia pada branch terpisah agar dapat dirilis sendiri.
 
 ## Evaluasi model
 
@@ -47,9 +47,35 @@ Kedua model intent memakai representasi TF-IDF yang sama. Pengujian memakai 130 
 | Logistic Regression | 0,892 | 0,839 |
 | **Linear SVM** | **0,908** | **0,880** |
 
-Linear SVM dipilih untuk baseline intent karena Macro F1 lebih tinggi. Recall kelas stok mendesak pada model murni adalah 0,50. Angka ini berasal dari [laporan model intent](models/intent/report.json). Routing chat web memakai LLM dengan daftar aksi yang diizinkan dan classifier sebagai fallback bila interpretasi LLM gagal. Evaluasi baseline ini tidak mengukur kualitas router LLM.
+Linear SVM dipilih untuk baseline intent karena Macro F1 lebih tinggi. Recall kelas stok mendesak pada artefak lama adalah 0,50. Angka historis berasal dari [laporan baseline](models/intent/report.json). Web mengutamakan LLM dan menggunakan classifier lokal bila layanan cloud tidak menghasilkan aksi yang dapat digunakan.
 
-Uji lanjutan memakai split sintetis yang sama. **TF-IDF + Linear SVM berbobot kelas** mencapai macro F1 **0,880** dengan median **0,43 ms** per permintaan setelah pemanasan. **DistilBERT multibahasa beku + Logistic Regression** mencapai macro F1 **0,775**, median **17,21 ms**, dan recall stok mendesak **0,80**. Varian Sastrawi mencapai macro F1 **0,838**. Kami mempertahankan SVM sebagai fallback web dan melaporkan kelemahannya pada kelas mendesak. Waktu dan penggunaan memori diukur pada satu lingkungan CPU. [Eksperimen dan metrik per kelas](docs/intent-stack-evaluation.json)
+Uji lanjutan baseline memakai split sintetis yang sama. **TF-IDF + Linear SVM berbobot kelas** mencapai macro F1 **0,880** dengan median **0,43 ms** per permintaan setelah pemanasan. **DistilBERT multibahasa beku + Logistic Regression** mencapai macro F1 **0,775**, median **17,21 ms**, dan recall stok mendesak **0,80**. Varian Sastrawi mencapai macro F1 **0,838**. Waktu dan penggunaan memori diukur pada satu lingkungan CPU. [Eksperimen dan metrik per kelas](docs/intent-stack-evaluation.json)
+
+### Perbaikan classifier dan fallback lokal
+
+Permintaan **“Cari supplier daging kambing”** sebelumnya diprediksi sebagai `urgent_stockout`. Artefak lokal baru mengembalikan `supplier_inquiry`. Pelatihan memakai 528 baris train lama, 57 contoh urgent sintetis DS, dan 138 contoh pembeda antarintent. Kelas baru `inventory_status` memisahkan pengecekan stok biasa dari laporan mendesak. Dua konfigurasi TF-IDF dibandingkan dengan tiga fold berkelompok di train. Model kata dipilih berdasarkan validasi tersebut. [Skrip reproduksi](tools/train_intent_repair.py)
+
+| Evaluasi model murni | Sebelum | Sesudah |
+| --- | ---: | ---: |
+| Macro F1 holdout lama, 130 kasus | 0,880 | 0,965 |
+| Recall urgent pada holdout lama | 10/20 | 20/20 |
+| Macro F1 tantangan DS, 39 kasus | 0,637 | 0,789 |
+| Recall urgent pada tantangan DS | 13/24 | 24/24 |
+| Macro F1 regresi percakapan, 36 kasus | 0,459 | 0,707 |
+
+Set uji tidak dipakai untuk pelatihan atau pemilihan kandidat. Satu kasus tantangan DS (`UC-033`) dikeluarkan dari kedua sisi perbandingan karena pola kalimatnya sudah ada di train lama. Holdout lama dan tantangan DS tidak memuat kelas `inventory_status`, sehingga Macro F1 di sana dirata-ratakan atas kelas yang terwakili. Data sintetis dan tantangan DS yang ditulis penulis yang sama dengan sebagian data latih membatasi klaim performa lapangan. [Metrik dan prediksi per kasus](docs/intent-repair-evaluation.json)
+
+| Alur saat provider cloud timeout | Sebelum | Sesudah |
+| --- | ---: | ---: |
+| Cari supplier | 4/6 | 6/6 |
+| Lapor stok mendesak | 3/6 | 6/6 |
+| Cek stok | 1/6 | 6/6 |
+| Draft pengadaan | 4/6 | 6/6 |
+| Tanya resep/katalog/SOP | 5/6 | 6/6 |
+| Tolak pertanyaan luar domain | 5/6 | 6/6 |
+| **Total** | **22/36** | **36/36** |
+
+Fallback memadukan classifier dengan aturan untuk permintaan eksplisit seperti cek stok bahan, stok aman, dan draft dengan jumlah yang disebut. Skor 36/36 mengukur **aksi fallback**, termasuk aturan yang diperiksa terhadap kasus regresi tersebut. Skor model murni dilaporkan terpisah di tabel atas. Saat hanya DeepSeek gagal dan Gemini tersedia, lapisan provider masih bisa mencoba Gemini. Jika provider tidak dapat dipakai, backend menerima aksi fallback lokal. [Sebelum](docs/intent-outage-before.json) · [Sesudah](docs/intent-outage-after.json)
 
 Checkpoint eksperimen DistilBERT menggunakan lisensi Apache 2.0. Versi dikunci pada revisi `45c032ab32cc946ad88a166f7cb282f58c753c2e`. [Sumber checkpoint](https://huggingface.co/distilbert/distilbert-base-multilingual-cased/tree/45c032ab32cc946ad88a166f7cb282f58c753c2e)
 
@@ -76,7 +102,7 @@ Dataset intent menggabungkan 578 kalimat sintetis dari DS dan 80 kalimat tambaha
 
 Kelas latih terbesar memiliki 222 contoh dan terkecil 34, sehingga classifier diberi bobot kelas berbanding terbalik dengan frekuensi melalui `class_weight="balanced"`. Dalam eksperimen split yang sama, macro F1 SVM naik dari **0,839 tanpa bobot** menjadi **0,880 dengan bobot**. Pemisahan memakai kelompok pola kalimat per label, dengan seed 42 dan nol kelompok yang beririsan. Normalisasi pola mungkin belum menangkap semua parafrasa yang serupa. [Split beku](models/intent/split.csv) · [Pembuat split](tools/train_intent.py) · [Laporan eksperimen](docs/intent-stack-evaluation.json)
 
-Pipeline menormalisasi Unicode, huruf, spasi dan slang sebelum pemodelan. TF-IDF menokenisasi kata, sedangkan RAG memotong dokumen dengan overlap. Eksperimen Sastrawi menyaring kata pengisi dan melakukan stemming, sambil mempertahankan negasi, satuan, dan istilah bahan. Macro F1 varian ini **0,838**, sehingga pipeline SVM berbobot sebelumnya tetap dipakai. Recall urgent SVM **0,50**, sementara encoder DistilBERT beku mencapai **0,80** dengan macro F1 keseluruhan lebih rendah, **0,775**. Hasil ini mengukur dataset sintetis. [Preprocessing eksperimen](tools/evaluate_intent_stack.py)
+Pipeline menormalisasi Unicode, huruf, spasi dan slang sebelum routing. TF-IDF menokenisasi kata, sedangkan RAG memotong dokumen dengan overlap. Eksperimen Sastrawi menyaring kata pengisi dan melakukan stemming sambil mempertahankan negasi, satuan, dan istilah bahan. Macro F1 varian ini **0,838** pada eksperimen baseline. [Preprocessing eksperimen](tools/evaluate_intent_stack.py)
 
 Reproduksi eksperimen dari akar repo AE:
 

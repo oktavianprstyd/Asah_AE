@@ -1373,6 +1373,45 @@
         ],
         "title": "AssistantTurnResponse"
       },
+      "CartContext": {
+        "properties": {
+          "material": {
+            "type": "string",
+            "maxLength": 150,
+            "title": "Material"
+          },
+          "quantity": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Quantity"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Unit"
+          },
+          "supplier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "material",
+          "quantity",
+          "unit"
+        ],
+        "title": "CartContext"
+      },
       "CartIntent": {
         "properties": {
           "material": {
@@ -1778,6 +1817,27 @@
         ],
         "title": "ChatResponse"
       },
+      "ConversationTurn": {
+        "properties": {
+          "user": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "User"
+          },
+          "assistant": {
+            "type": "string",
+            "maxLength": 1200,
+            "title": "Assistant"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "user",
+          "assistant"
+        ],
+        "title": "ConversationTurn"
+      },
       "DraftDisplayItem": {
         "properties": {
           "name": {
@@ -2149,6 +2209,40 @@
             "minLength": 1,
             "title": "Message"
           },
+          "conversation_turns": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationTurn"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Conversation Turns"
+          },
+          "cart_context": {
+            "items": {
+              "$ref": "#/components/schemas/CartContext"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Cart Context"
+          },
+          "pending_materials": {
+            "items": {
+              "type": "string",
+              "maxLength": 150
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Pending Materials"
+          },
+          "reply_language": {
+            "type": "string",
+            "enum": [
+              "id",
+              "en"
+            ],
+            "title": "Reply Language",
+            "default": "id"
+          },
           "recent_requests": {
             "items": {
               "type": "string",
@@ -2230,6 +2324,18 @@
       },
       "Interpretation": {
         "properties": {
+          "clarification": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification"
+          },
           "route": {
             "type": "string",
             "enum": [
@@ -2255,6 +2361,7 @@
                 "enum": [
                   "catalog",
                   "available",
+                  "safe",
                   "empty",
                   "low",
                   "stock",
@@ -3662,13 +3769,6 @@
           "type": {
             "type": "string",
             "title": "Error Type"
-          },
-          "input": {
-            "title": "Input"
-          },
-          "ctx": {
-            "type": "object",
-            "title": "Context"
           }
         },
         "type": "object",

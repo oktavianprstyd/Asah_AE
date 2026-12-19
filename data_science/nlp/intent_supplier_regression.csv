@@ -1,0 +1,37 @@
+id,label,text
+SUP-01,supplier_inquiry,Cari supplier daging kambing
+SUP-02,supplier_inquiry,Toko mana yang jual ketumbar utuh di Sleman?
+SUP-03,supplier_inquiry,Do you know a wholesale supplier for ayam broiler?
+SUP-04,supplier_inquiry,Stok ayam di toko langganan kosong. Ada penjual lain yang bisa dihubungi?
+SUP-05,supplier_inquiry,Kasih kontak pemasok kunyit bubuk yang melayani restoran
+SUP-06,supplier_inquiry,Supplier beras basmati area Bantul siapa aja?
+URG-01,urgent_stockout,"Dapur kehabisan daging kambing, makan siang batal kalau nggak dapat sekarang"
+URG-02,urgent_stockout,Garam buat layanan siang sudah tinggal nol. Tolong tangani sekarang.
+URG-03,urgent_stockout,"Cabai di gudang habis, order katering tertahan, cari supplier pengganti secepatnya"
+URG-04,urgent_stockout,Besok katering tetap jalan tapi persediaan beras di dapur sudah kosong. Tolong segera restock.
+URG-05,urgent_stockout,"Koki bilang minyak goreng habis total, pembelian harus diprioritaskan sekarang"
+URG-06,urgent_stockout,"Stok bawang di dapur sudah nggak ada, pesanan lagi jalan jadi perlu bantuan segera"
+INV-01,inventory_status,Stok bawang merah yang masih ada berapa?
+INV-02,inventory_status,Tampilkan bahan dapur dengan jumlah di atas minimum
+INV-03,inventory_status,Cek persediaan cabai di gudang sekarang
+INV-04,inventory_status,Bawang putih masih tersedia di gudang?
+INV-05,inventory_status,Mau lihat bahan yang stoknya tipis di dapur
+INV-06,inventory_status,Bahan apa aja yang persediaannya masih aman?
+BUY-01,procurement_request,Tolong siapkan draft belanja untuk nasi mandhi ayam 12 porsi
+BUY-02,procurement_request,Buat daftar pembelian 3 kg ayam dan 500 g bawang merah
+BUY-03,procurement_request,Aku mau beli 2 kg cabai merah buat pengadaan minggu depan
+BUY-04,procurement_request,Siapkan pesanan bahan untuk 35 porsi kebuli kambing
+BUY-05,procurement_request,Masukkan 2 kg beras basmati ke draft pembelian
+BUY-06,procurement_request,Bikinin daftar belanja untuk 18 porsi falafel
+FAQ-01,general_faq,Apa saja komposisi resep baba ganoush?
+FAQ-02,general_faq,Bagaimana cara menyimpan minyak samin setelah dibuka?
+FAQ-03,general_faq,Bawang bombay dan bawang merah itu sama atau beda?
+FAQ-04,general_faq,Apa fungsi kapulaga dalam resep nasi kebuli?
+FAQ-05,general_faq,Jelaskan SOP penyimpanan daging ayam di dapur
+FAQ-06,general_faq,Apa komposisi bumbu resep nasi mandhi ayam?
+OOD-01,out_of_scope,Siapa presiden pertama Amerika?
+OOD-02,out_of_scope,Tolong buatkan puisi tentang bulan purnama
+OOD-03,out_of_scope,Berapa harga saham Apple tadi malam?
+OOD-04,out_of_scope,Ajarin cara bikin perulangan dalam Python
+OOD-05,out_of_scope,Jelaskan aturan offside sepak bola
+OOD-06,out_of_scope,Bagaimana sejarah pendaratan manusia di bulan?
